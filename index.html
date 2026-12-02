@@ -684,6 +684,7 @@ const SharedMoveEffects = (() => {
     ['fly','air','flying',90,95],['bounce','air','flying',85,85],
     ['dig','ground','ground',80,100],['dive','water','water',80,100],
   ]) addAdvanced(slug,{semi:phase},type,'physical',power,accuracy);
+  addAdvanced('phantom-force',{semi:'vanish',breakProtect:true},'ghost','physical',90,100);
   for(const [slug,type,power] of [['future-sight','psychic',120],['doom-desire','steel',140]])
     addAdvanced(slug,{delayed:2},type,'special',power,100);
   for(const [slug,type] of [['rollout','rock'],['ice-ball','ice']])
@@ -854,6 +855,7 @@ const SharedMoveEffects = (() => {
     air:{gust:2,twister:2,thunder:1,hurricane:1,skyuppercut:1,'sky-uppercut':1,smackdown:1,'smack-down':1,'thousand-arrows':1},
     ground:{earthquake:2,magnitude:2},
     water:{surf:2,whirlpool:2},
+    vanish:{},
   };
   const semiMultiplier=(slug,phase)=>{
     if(!Object.hasOwn(semiHits,phase))return 1;
@@ -1932,6 +1934,7 @@ function moveExplanation(m){
  m=normalizeMoveSecondary(m);
  const advanced=idleSpecial(m.slug);
  if(advanced.ohko)return 'あいてを いちげきで たおす。じぶんより レベルが たかい あいてには きかない。';
+ if(advanced.breakProtect)return '1ターンめに すがたを けし、ほとんどの こうげきを よける。2ターンめは あいての まもるを やぶって こうげきする。';
  if(advanced.semi)return 'さいしょの ターンは すがたを かくし、つぎの ターンに こうげきする。';
  if(advanced.delayed)return 'わざを つかった 2ターンあとの おわりに、そのときの あいてに みらいの こうげきが あたる。';
  if(advanced.rolling)return 'さいだい 5ターン れんぞくで こうげきし、あたるたびに いりょくが あがる。';
@@ -2673,7 +2676,7 @@ function attack(att,def,m){
  }
  if((rule.requiresSleep||m.slug==='dream-eater')&&def.status!=='sleep'){battle.log.push(`${att.name}の ${m.name}！ あいてが ねむっていないので しっぱいした！`);return}
  const selfStatus=m.category==='status'&&!!(rule.protect||rule.recover||rule.self&&!rule.target&&!rule.status&&!rule.confuse||!hasSharedStatusRule(rule)&&STAGE_EFFECTS[m.slug]?.[2]);
- if(def.protecting&&!selfStatus){att.rollout=null;battle.log.push(def.name+'は こうげきを まもった！');missed();return}
+ if(def.protecting&&!selfStatus&&!advanced.breakProtect){att.rollout=null;battle.log.push(def.name+'は こうげきを まもった！');missed();return}
  const semi=SharedMoveEffects.semiMultiplier(m.slug,def.semiInvulnerable);
  if(!selfStatus&&semi===0){att.rollout=null;battle.log.push(att.name+'の '+m.name+'！ しかし外れた！');missed();return}
  if(advanced.ohko){
@@ -2691,6 +2694,7 @@ function attack(att,def,m){
  }
  let mult=eff(m,def);
  if(mult===0){att.rollout=null;battle.log.push(`${att.name}の ${m.name}！ 効果がない…`);missed();return}
+ if(advanced.breakProtect&&def.protecting){def.protecting=false;battle.log.push(def.name+'の まもりを やぶった！')}
  if(m.slug==='present'){
   const roll=Math.floor(Math.random()*10);
   if(roll<2){
@@ -2885,10 +2889,59 @@ const SIN=(()=>{
  ['テンガンざんの タマゴ',[458]],
  ['キッサキの ゆきみち タマゴ',[459]]
  ].map(([name,ids,weights],after)=>({name,ids,idsByRarity:[],weights:weights||ids.map(()=>1),lv:levels[after],after}));
- const gift=(key,id,where,who,lv,req,more={})=>({key,id,name:names[id],where,who,lv,...req,...more});
+ const giftLines={
+ "fossil1": [
+  "ずがいの カセキから ズガイドスが よみがえったよ。あたまが じまんでね、さっきから かべに あたまを ごつん、ごつん！",
+  "ズガイドスが げんきに あたまを ふった！"
+ ],
+ "fossil2": [
+  "たての カセキから タテトプスが よみがえったよ。かたい かおは たてみたいだけど、おとなしい こなんだ。",
+  "タテトプスが そっと ちかよってきた！"
+ ],
+ "leafeon": [
+  "もりを あるいていたら、リーフィアが ついてきたの。ひなたぼっこが だいすきな こよ。いっしょに いってくれる？",
+  "リーフィアが はっぱの しっぽを ゆらした！"
+ ],
+ "tangrowth": [
+  "モジャンボは、つるを のばして きのみを とるのが とくいなの。ハクタイの もりで みにつけた わざを、たびでも みせてあげてね。"
+ ],
+ "ambipom": [
+  "この エテボース、2ほんの しっぽで ボールを なげるのが じょうずでね。きみを みて、さっきから しっぽを ふってるよ。",
+  "エテボースが 2ほんの しっぽを ふって よろこんだ！"
+ ],
+ "lickilicky": [
+  "ガハハ！ ベロベルトの ながい したを みたか？ だいしつげんで あそんだ なかまを、こんどは きみの たびに つれていってくれ！"
+ ],
+ "riolu": [
+  "こうてつじまでの たたかい、たすかったよ。この タマゴを きみに たくしたい。どんな こが かえるか、たのしみだね。"
+ ],
+ "gliscor": [
+  "テンガンざんの かぜに のって、グライオンが とんできたんだ。きみとなら、もっと とおくまで とんでいけそうだな！"
+ ],
+ "glaceon": [
+  "さむい キッサキでも、グレイシアは とっても げんき！ ゆきみちでも へっちゃらな このこを、たびに つれていってね。",
+  "グレイシアが きらきらした こおりの つぶを ちらした！"
+ ],
+ "mamoswine": [
+  "しんでんの おくで、マンムーが めを さました。その おおきな キバで、ゆきみちも ぐんぐん すすむぞ。"
+ ],
+ "porygonz": [
+  "ポリゴンＺは たまに ふしぎな うごきを するんだ。けんきゅうしつの そとに でたら、どんな うごきを するか みてみたいな。"
+ ],
+ "manaphy": [
+  "うみで みつけた ふしぎな タマゴだ。みずいろに ひかって、なみのように ゆれているよ。きみに あずけても いいかい？"
+ ],
+ "phione": [
+  "マナフィと すごした あとに、この タマゴが みつかったよ。どんな こが かえるか、きみの めで たしかめてごらん。"
+ ],
+ "shaymin": [
+  "きみの ずかんを みてごらん。はなばたけで、さいごの 1ぴきが まっているよ。"
+ ]
+};
+ const gift=(key,id,where,who,lv,req,more={})=>({key,id,name:names[id],where,who,lv,...req,...more,before:giftLines[key][0],received:giftLines[key][1]});
  const gifts=[
- {key:'starter1',starterPool:true,where:'はかせの けんきゅうじょ',who:'ナナカマドはかせ',lv:15,after:1},
- {key:'starter2',starterPool:true,where:'はかせの けんきゅうじょ',who:'ナナカマドはかせ',lv:20,after:2},
+ {key:'starter1',starterPool:true,where:'はかせの けんきゅうじょ',who:'ナナカマドはかせ',lv:15,after:1,before:'はつバッジ おめでとう。けんきゅうじょにも、きみと たびに でたい こが おるぞ。'},
+ {key:'starter2',starterPool:true,where:'はかせの けんきゅうじょ',who:'ナナカマドはかせ',lv:20,after:2,before:'バッジが 2つに なったか。さいごの 1ぴきも、きみの かえりを まっておったぞ。'},
  gift('fossil1',408,'くろがね はくぶつかん','はくぶつかんの けんきゅういん',20,{after:2}),
  gift('fossil2',410,'くろがね はくぶつかん','はくぶつかんの けんきゅういん',20,{after:2}),
  gift('leafeon',470,'ハクタイの もり','モミ',20,{after:2}),
@@ -3057,7 +3110,7 @@ function renderSinnohAdventure(){
 function openSinnohGift(i){
  const e=SIN.gifts[i];if(!isSinnoh()||!e||!sinnohGiftOpen(e))return;
  const ids=e.starterPool?SIN.starters.filter(id=>!sinnohSeen(id)):[e.id];
- const line=e.starterPool?'きみの ぼうけんを みて、もう 1ぴき たびに でたがっておるぞ。':e.key==='shaymin'?'きみの ずかんを みてごらん。はなばたけで、さいごの 1ぴきが まっているよ。':e.egg?'この タマゴを、きみに あずけたいんだ。だいじに そだててね。':'きみと いっしょなら、もっと ひろい せかいを みられそうだ。このこを たのむよ。';
+ const line=e.before;
  const portrait={rowan:'rowan','ナナカマドはかせ':'rowan','モミ':'cheryl','ナタネ':'gardenia','マキシ':'crasherwake','ゲン':'riley','スズナ':'candice','オーキドはかせ':'oak'};
  showModal('<h2>'+esc(e.where)+'</h2>'+sinnohDialogue({name:e.who,trainerKey:portrait[e.who],team:[ids[0]],before:line},'before')+'<div class="'+(ids.length>1?'grid2':'stack')+'">'+ids.map(id=>'<button class="btn wide" onclick="claimSinnohGift('+i+','+id+')">'+(e.egg?'🥚 タマゴを うけとる':(e.starterPool?'<span class="sinnoh-starter-gift-image">'+img(id)+'</span>':'')+esc(name(id))+'<br>うけとる')+'</button>').join('')+'</div>');
 }
@@ -3065,7 +3118,7 @@ function claimSinnohGift(i,id){
  const e=SIN.gifts[i];if(!isSinnoh()||!e||!sinnohGiftOpen(e)||(e.starterPool?!SIN.starters.includes(id)||sinnohSeen(id):e.id!==id))return;
  if(e.egg){state.events['sg_'+e.key]=true;state.events['se_'+e.key]=true;save();render();showSinnohGiftEgg(i);return}
  const p=add(id,e.lv,false);state.events['sg_'+e.key]=true;save();render();
- showModal('<h2>🎁 '+esc(name(id))+'が なかまに なった！</h2>'+rewardPortraits([p].filter(Boolean))+'<p>Lv.'+e.lv+'の '+esc(name(id))+'と ぼうけんに でかけよう！</p><button class="btn wide" onclick="closeModal()">やったー！</button>');
+ showModal('<h2>🎁 '+esc(name(id))+'が なかまに なった！</h2>'+rewardPortraits([p].filter(Boolean))+(e.received?'<p>'+esc(e.received)+'</p>':'')+'<p>Lv.'+e.lv+'の '+esc(name(id))+'と ぼうけんに でかけよう！</p><button class="btn wide" onclick="closeModal()">やったー！</button>');
 }
 function showSinnohGiftEgg(i){const e=SIN.gifts[i];if(!e||!state.events['se_'+e.key])return;showModal('<h2>🥚 タマゴを うけとった！</h2><p>「タマゴ」に おくりものが とどいたよ。</p><button class="btn wide" onclick="closeModal();changeTab(\'eggs\')">タマゴを みに いく</button>')}
 function renderSinnohGiftEggs(){
