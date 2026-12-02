@@ -2357,13 +2357,14 @@ function animateBattleHp(side,from,to,max){
  if(bar){bar.style.transition='none';bar.style.width=`${Math.max(0,100*from/max)}%`;void bar.offsetWidth;bar.style.transition='width .7s ease-out,background-color .4s';bar.style.width=`${Math.max(0,100*to/max)}%`;bar.style.background=to/max<=.2?'#e34848':to/max<=.5?'#efc13b':'#31b39b'}
  if(label){const initial=label.textContent;label.textContent=initial.replace(/HP\s*\d+\s*\/\s*\d+/,`HP ${Math.max(0,to)} / ${max}`)}
 }
+function enemyEntryMessage(b,mon){return b.boss.wild?`${mon.name}が あらわれた！`:`${b.boss.name}は ${mon.name}を くりだした！`;}
 async function battleIntro(b){
  if(battle!==b)return;const seq=++battleSequence;
  b.busy=true;render();
- battleMessage(`${b.boss.name}が しょうぶを しかけてきた！`);await battleWait(850);
+ if(!b.boss.wild){battleMessage(`${b.boss.name}が しょうぶを しかけてきた！`);await battleWait(850);}
  for(const [side,mon] of [['enemies',activeMon('enemies')],['allies',activeMon('allies')]]){
   if(battle!==b||seq!==battleSequence)return;
-  battleMessage(side==='enemies'?`${b.boss.name}は ${mon.name}を くりだした！`:`いけ！ ${mon.name}！`);
+  battleMessage(side==='enemies'?enemyEntryMessage(b,mon):`いけ！ ${mon.name}！`);
   playBattleCry(mon);await battleWait(1050);
  }
  if(battle!==b)return;b.busy=false;battleMessage('わざを えらぼう！');render();
@@ -2410,14 +2411,14 @@ async function resolveVoltSwitch(b,att,def){
  if(i<0)return;
  resetStages(att);att.seeded=false;att.rampage=null;att.confusionTurns=0;att.trapped=null;
  b[key]=i;const incoming=activeMon(side);enterBattleMon(incoming);
- const msg=ally?`いけ！ ${incoming.name}！`:`${b.boss.name}は ${incoming.name}を くりだした！`;
+ const msg=ally?`いけ！ ${incoming.name}！`:enemyEntryMessage(b,incoming);
  b.log.push(msg);render();battleMessage(msg);playBattleCry(incoming);await battleWait(850);
 }
 async function animatedSwitchCheck(b){
  if(battle!==b)return true;
  const oldEnemy=b.ei,oldAlly=b.ai;
  if(endCheck())return true;
- if(b.ei!==oldEnemy){render();battleMessage(`${b.boss.name}は ${activeMon('enemies').name}を くりだした！`);playBattleCry(activeMon('enemies'));await battleWait(1050)}
+ if(b.ei!==oldEnemy){render();battleMessage(enemyEntryMessage(b,activeMon('enemies')));playBattleCry(activeMon('enemies'));await battleWait(1050)}
  if(b.awaitingVictorySwitch){b.busy=true;render();showVictorySwitchPicker();return true;}
  if(b.awaitingReplacement){
   b.busy=true;render();
@@ -2820,7 +2821,7 @@ function battlePriority(m){return Number(normalizeMoveSecondary(m).priority)||0}
 function enterBattleMon(p){p.furyCutterHits=0;p.seeded=false;p.repeatMoveBlocked=null;p.directHit=null;p.rollout=null;p.semiInvulnerable=null;p.defenseCurled=false;idleEndRoost(p);idleBurnUpRestore(p);p.recharging=false;p.chargedMove=null;p.activeActions=0;p.toxicCounter=0;p.protecting=false;p.protectChain=0;p.rampage=null;p.confusionTurns=0;p.fakeOutUsed=false;p.flinched=false;p.actedThisTurn=false;p.trapped=null}
 function resetStages(p){p.furyCutterHits=0;idleEndRoost(p);idleBurnUpRestore(p);p.stages=Object.fromEntries(STAGE_KEYS.map(k=>[k,0]))}
 function nextAlive(arr){return arr.findIndex(p=>p.hp>0)}
-function endCheck(){if(activeMon('enemies').hp<=0){const pivotHandled=battle.voltPivotKoTarget===activeMon('enemies');battle.voltPivotKoTarget=null;let n=nextAlive(battle.enemies);if(n<0){winBattle();return true}activeMon('enemies').seeded=false;battle.ei=n;resetStages(activeMon('enemies'));enterBattleMon(activeMon('enemies'));battle.log.push(`${battle.boss.name}は ${activeMon('enemies').name}をくりだした！`);if(!pivotHandled&&activeMon('allies').hp>0&&!idleSwitchLocked(activeMon('allies')))battle.awaitingVictorySwitch=true;}if(activeMon('allies').hp<=0){let n=nextAlive(battle.allies);if(n<0){loseBattle();return true}battle.awaitingReplacement=true;battle.awaitingVictorySwitch=false;}return false}
+function endCheck(){if(activeMon('enemies').hp<=0){const pivotHandled=battle.voltPivotKoTarget===activeMon('enemies');battle.voltPivotKoTarget=null;let n=nextAlive(battle.enemies);if(n<0){winBattle();return true}activeMon('enemies').seeded=false;battle.ei=n;resetStages(activeMon('enemies'));enterBattleMon(activeMon('enemies'));battle.log.push(enemyEntryMessage(battle,activeMon('enemies')));if(!pivotHandled&&activeMon('allies').hp>0&&!idleSwitchLocked(activeMon('allies')))battle.awaitingVictorySwitch=true;}if(activeMon('allies').hp<=0){let n=nextAlive(battle.allies);if(n<0){loseBattle();return true}battle.awaitingReplacement=true;battle.awaitingVictorySwitch=false;}return false}
 async function playerAttack(i){
  const b=battle;if(!b||b.busy)return;
  await playAttackTurn(i);
