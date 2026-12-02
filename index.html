@@ -1339,7 +1339,7 @@ function renderJohtoStoryRoute(){
  return sharedStoryRoute(route.map(x=>x.name),index,johtoGymCount(),eliteDone,'ジョウト','あかいギャラドスや でんせつポケモンは「ぼうけん」から ちょうせんできるよ！');
 }
 function sharedBadgeCollection(gyms,cleared){return `<div class="card"><h2>🏅 ジムバッジ ${cleared}/8</h2><div class="badge-art-case">${gyms.map((x,j)=>`<div class="badge-art-slot ${j<cleared?'':'locked'}">${badgeSvg(j)}<div>${esc(x.badge)}</div><div class="muted">${esc(x.city)} · ${esc(x.name)}</div></div>`).join('')}</div></div>`}
-function sharedGymIntroduction(b,heading,trainerUrl,action,tag){return `<div class="card"><div class="tag">${esc(tag)}</div><div class="row" style="align-items:center;margin-top:8px"><img src="${trainerUrl}" alt="${esc(b.name)}" style="width:100px;height:110px;object-fit:contain;image-rendering:pixelated" onerror="trainerImageFallback(this,'${esc(b.name)}',${b.team[0]})"><h2>${esc(heading)}</h2></div>${b.faction?`<p class="small">しょぞく：<b>${esc(b.faction)}</b></p>`:b.type?`<p class="small">とくいな タイプ：<b>${esc(b.type)}</b></p>`:''}<p class="small">おすすめレベル：<b>Lv.${b.lv}</b>（あいてみんな同じレベル）</p><p class="small">かつと もらえる：<b>${b.lv*10} ポケエネ</b></p><p class="small">まけても もらえる：<b>${Math.floor(b.lv*5)} ポケエネ</b></p><div class="grid3" style="margin-top:13px">${b.team.map(id=>`<div class="poke">${img(id)}<div class="name">${esc(name(id))}</div><div class="tiny">Lv.${b.lv}</div></div>`).join('')}</div><div class="notice" style="margin:12px 0">1〜3匹で ちょうせん！ まけても しょうりボーナスの はんぶんが もらえるよ！</div><button class="btn gold wide" onclick="${action}">⚔️ ${esc(b.name)}にちょうせん！</button></div>`}
+function sharedGymIntroduction(b,heading,trainerUrl,action,tag){return `<div class="card"><div class="tag">${esc(tag)}</div><div class="row" style="align-items:center;margin-top:8px"><img src="${trainerUrl}" alt="${esc(b.name)}" style="width:100px;height:110px;object-fit:contain;image-rendering:pixelated" onerror="trainerImageFallback(this,'${esc(b.name)}',${b.team[0]})"><h2>${esc(heading)}</h2></div>${b.faction?`<p class="small">しょぞく：<b>${esc(b.faction)}</b></p>`:b.type?`<p class="small">${b.wild?'タイプ':'とくいな タイプ'}：<b>${esc(b.type)}</b></p>`:''}<p class="small">おすすめレベル：<b>Lv.${b.lv}</b>（あいてみんな同じレベル）</p><p class="small">かつと もらえる：<b>${b.lv*10} ポケエネ</b></p><p class="small">まけても もらえる：<b>${Math.floor(b.lv*5)} ポケエネ</b></p><div class="grid3" style="margin-top:13px">${b.team.map(id=>`<div class="poke">${img(id)}<div class="name">${esc(name(id))}</div><div class="tiny">Lv.${b.lv}</div></div>`).join('')}</div><div class="notice" style="margin:12px 0">1〜3匹で ちょうせん！ まけても しょうりボーナスの はんぶんが もらえるよ！</div><button class="btn gold wide" onclick="${action}">⚔️ ${esc(b.name)}にちょうせん！</button></div>`}
 function renderJohtoStory(){const b=johtoCurrent(),g=johtoGymCount(),gymIndex=JOHTO_GYMS.indexOf(b);const current=b?sharedGymIntroduction(b,`${b.city||b.place||'ジョウト'} · ${b.name}`,johtoTrainerImage(b),'startJohtoGym()',gymIndex>=0?`第${gymIndex+1}ジム`:'ジョウト ストーリー'):`<div class="card"><h2>🏆 ジョウト クリア！</h2><p>ワタルに かったよ！</p>${johtoHallRecordButton()||'<p class="muted small">きろく きのうが できるまえの クリアには、パーティーの きろくは ないよ。</p>'}</div>`;return `${johtoCityBanner(g)}${sharedBadgeCollection(JOHTO_GYMS,g)}${current}${renderJohtoStoryRoute()}`}
 // カントーの egg-card / egg-rarity と同じ表示構造をジョウトにも適用。
 function johtoEggRarity(e,id){
@@ -2981,6 +2981,10 @@ const SIN=(()=>{
   "あの しょうぶ、まるで ダンスみたいデシタ！ ムウマージも、あなたと いっしょに もっと おどりたいみたいデス。たびに つれていってくれマスカ？",
   "ムウマージが ひらりと まい、きみの そばに やってきた！"
  ],
+ "honchkrow": [
+  "やりのはしらに ドンカラスが まいおりた。きみを じっと みてから、そっと ちかづいてきた。",
+  "ドンカラスが つばさを ひろげ、きみの となりに ならんだ！"
+ ],
  "probopass": [
   "ジムで みせてくれた ねばりづよさ、みごとだったぞ。この ダイノーズも うたれづよい。やまごえの たびで きっと たよりに なるぞ。",
   "チビノーズが きみの まわりを くるりと まわった！"
@@ -3010,12 +3014,13 @@ const SIN=(()=>{
  gift('gliscor',472,'テンガンざん','やまおとこ',40,{after:6}),
  gift('glaceon',471,'キッサキシティ','スズナ',45,{after:7}),
  gift('mamoswine',473,'キッサキしんでん','しんでんの ばんにん',60,{afterChampion:true}),
+ gift('honchkrow',430,'やりのはしら',null,42,{afterBoss:'cyrus'},{formerReward:'cyrus',wild:true}),
  gift('porygonz',474,'ギンガだんの けんきゅうしつ','けんきゅういん',60,{afterBoss:'cyrus'}),
  gift('manaphy',490,'ミオシティの みなと','ふなのり',60,{afterChampion:true},{egg:true}),
  gift('phione',489,'ズイタウン','あずかりや',60,{afterChampion:true,afterSeen:[490]},{egg:true}),
  gift('shaymin',492,'はなのらくえん','オーキドはかせ',65,{afterChampion:true,afterDex:true})
  ];
- const mainRewards={cyrus:430,aaron:469,bertha:464,flint:467,lucian:475,cynthia:468,dialga:483,palkia:484};
+ const mainRewards={aaron:469,bertha:464,flint:467,lucian:475,cynthia:468,dialga:483,palkia:484};
  const afterLines={
   drifloon:'フワンテが ふわりと ちかづいてきた。もう かぜに ながされないように、いっしょに いこう。',
   spiritomb:'いしの とうの こえが しずまった。ミカルゲが こちらを みて、にやりと わらった……。',
@@ -3204,7 +3209,7 @@ function openSinnohGift(i){
  const ids=e.starterPool?SIN.starters.filter(id=>!sinnohSeen(id)):[e.id];
  const line=e.before;
  const portrait={rowan:'rowan','ナナカマドはかせ':'rowan','モミ':'cheryl','ナタネ':'gardenia','マキシ':'crasherwake','メリッサ':'fantina','トウガン':'byron','デンジ':'volkner','ゲン':'riley','スズナ':'candice','オーキドはかせ':'oak'};
- showModal('<h2>'+esc(e.where)+'</h2>'+sinnohDialogue({name:e.who,trainerKey:portrait[e.who],team:[ids[0]],before:line},'before')+'<div class="'+(ids.length>1?'grid2':'stack')+'">'+ids.map(id=>'<button class="btn wide" onclick="claimSinnohGift('+i+','+id+')">'+(e.egg?'🥚 タマゴを うけとる':(e.starterPool?'<span class="sinnoh-starter-gift-image">'+img(id)+'</span>':'')+esc(name(id))+'<br>うけとる')+'</button>').join('')+'</div>');
+ showModal('<h2>'+esc(e.where)+'</h2>'+sinnohDialogue({name:e.who,trainerKey:portrait[e.who],team:[ids[0]],before:line,wild:e.wild,id:e.id},'before')+'<div class="'+(ids.length>1?'grid2':'stack')+'">'+ids.map(id=>'<button class="btn wide" onclick="claimSinnohGift('+i+','+id+')">'+(e.egg?'🥚 タマゴを うけとる':(e.starterPool?'<span class="sinnoh-starter-gift-image">'+img(id)+'</span>':'')+esc(name(id))+(e.wild?'<br>なかまに する':'<br>うけとる'))+'</button>').join('')+'</div>');
 }
 function claimSinnohGift(i,id){
  const e=SIN.gifts[i];if(!isSinnoh()||!e||!sinnohGiftOpen(e)||(e.starterPool?!SIN.starters.includes(id)||sinnohSeen(id):e.id!==id))return;
@@ -3260,7 +3265,7 @@ function sinnohDexAcquisition(id){
  if(id===448&&SIN.evo[447]?.[2]==='friend')return 'リオルに だいすききのみセット（50 ポケエネ）を つかう。';
  if(SIN.starters.includes(id))return 'ナナカマドはかせから。さいしょに えらぶか、ヒョウタ・ナタネに かったあと。';
  const egg=SIN.eggs.find(e=>e.ids.includes(id));if(egg)return egg.name+'から かえる。';
- const g=SIN.gifts.find(e=>e.id===id);if(g)return g.where+'で '+g.who+'から。'+(g.key==='shaymin'?'ほかの 106ぴきが そろったあと。':g.egg?'タマゴで うけとる。':'');
+ const g=SIN.gifts.find(e=>e.id===id);if(g)return g.wild?g.where+'で あいに いく（アカギに かったあと）。':g.where+'で '+g.who+'から。'+(g.key==='shaymin'?'ほかの 106ぴきが そろったあと。':g.egg?'タマゴで うけとる。':'');
  const main=SIN.story.find(e=>SIN.mainRewards[e.key]===id);if(main)return main.name+'との ストーリーバトルに かつ。';
  const b=SIN.special.find(e=>e.id===id);if(b)return b.city+'の とくべつバトルに かつ。';
  const p=SINNOH_PRE_EVOS[id];return p?name(p)+'から しんか。':'';
