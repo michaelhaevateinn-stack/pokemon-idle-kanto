@@ -2952,7 +2952,8 @@ const SIN=(()=>{
   "ガハハ！ ベロベルトの ながい したを みたか？ だいしつげんで あそんだ なかまを、こんどは きみの たびに つれていってくれ！"
  ],
  "riolu": [
-  "こうてつじまでの たたかい、たすかったよ。この タマゴを きみに たくしたい。どんな こが かえるか、たのしみだね。"
+  "こうてつじまでの たたかい、たすかったよ。この リオルは、きみと いっしょに しゅぎょうが したいみたいだ。たびに つれていってくれるかい？",
+  "リオルは げんきよく うなずき、きみの となりに ならんだ！"
  ],
  "gliscor": [
   "テンガンざんの かぜに のって、グライオンが とんできたんだ。きみとなら、もっと とおくまで とんでいけそうだな！"
@@ -3002,7 +3003,7 @@ const SIN=(()=>{
  gift('mismagius',429,'ヨスガシティ','メリッサ',30,{afterBoss:'fantina'},{formerReward:'fantina'}),
  gift('probopass',476,'ミオシティ','トウガン',35,{afterBoss:'byron'},{formerReward:'byron'}),
  gift('electivire',466,'ナギサシティ','デンジ',45,{afterBoss:'volkner'},{formerReward:'volkner'}),
- gift('riolu',447,'こうてつじま','ゲン',35,{after:5},{egg:true}),
+ gift('riolu',447,'こうてつじま','ゲン',35,{after:5},{directFromEgg:true}),
  gift('gliscor',472,'テンガンざん','やまおとこ',40,{after:6}),
  gift('glaceon',471,'キッサキシティ','スズナ',45,{after:7}),
  gift('mamoswine',473,'キッサキしんでん','しんでんの ばんにん',60,{afterChampion:true}),
@@ -3159,7 +3160,7 @@ function sinnohEligible(e){
  if(e.afterDex&&Object.keys(SIN.names).some(i=>+i!==492&&!sinnohSeen(+i)))return false;
  return true;
 }
-const sinnohGiftClaimed=e=>!!(state.events['sg_'+e.key]||e.formerReward&&(state.events['sr_'+e.formerReward]||sinnohSeen(e.id)));
+const sinnohGiftClaimed=e=>!!((e.directFromEgg||e.formerReward)&&sinnohSeen(e.id)||state.events['sg_'+e.key]&&!(e.directFromEgg&&state.events['se_'+e.key])||e.formerReward&&state.events['sr_'+e.formerReward]);
 const sinnohGiftOpen=e=>sinnohEligible(e)&&!sinnohGiftClaimed(e)&&(!e.starterPool||SIN.starters.some(i=>!sinnohSeen(i)));
 const sinnohSpecialOpen=e=>sinnohEligible(e)&&!state.events['ss_'+e.key];
 function sinnohNoticeCount(){return SIN.gifts.filter(sinnohGiftOpen).length+SIN.special.filter(sinnohSpecialOpen).length}
@@ -3190,15 +3191,15 @@ function openSinnohGift(i){
 function claimSinnohGift(i,id){
  const e=SIN.gifts[i];if(!isSinnoh()||!e||!sinnohGiftOpen(e)||(e.starterPool?!SIN.starters.includes(id)||sinnohSeen(id):e.id!==id))return;
  if(e.egg){state.events['sg_'+e.key]=true;state.events['se_'+e.key]=true;save();render();showSinnohGiftEgg(i);return}
- const p=add(id,e.lv,false);state.events['sg_'+e.key]=true;save();render();
+ const p=add(id,e.lv,false);if(e.directFromEgg)delete state.events['se_'+e.key];state.events['sg_'+e.key]=true;save();render();
  showModal('<h2>🎁 '+esc(name(id))+'が なかまに なった！</h2>'+rewardPortraits([p].filter(Boolean))+(e.received?'<p>'+esc(e.received)+'</p>':'')+'<p>Lv.'+e.lv+'の '+esc(name(id))+'と ぼうけんに でかけよう！</p><button class="btn wide" onclick="closeModal()">やったー！</button>');
 }
 function showSinnohGiftEgg(i){const e=SIN.gifts[i];if(!e||!state.events['se_'+e.key])return;showModal('<h2>🥚 タマゴを うけとった！</h2><p>「タマゴ」に おくりものが とどいたよ。</p><button class="btn wide" onclick="closeModal();changeTab(\'eggs\')">タマゴを みに いく</button>')}
 function renderSinnohGiftEggs(){
- return SIN.gifts.map((e,i)=>state.events['se_'+e.key]?'<div class="card"><h3>🥚 '+esc(e.who)+'の おくりもの</h3><p class="muted">Lv.'+e.lv+' · おくりものの タマゴ</p><button class="btn wide" onclick="hatchSinnohGift('+i+')">タマゴを かえす</button></div>':'').join('');
+ return SIN.gifts.map((e,i)=>e.egg&&state.events['se_'+e.key]?'<div class="card"><h3>🥚 '+esc(e.who)+'の おくりもの</h3><p class="muted">Lv.'+e.lv+' · おくりものの タマゴ</p><button class="btn wide" onclick="hatchSinnohGift('+i+')">タマゴを かえす</button></div>':'').join('');
 }
 function hatchSinnohGift(i){
- const e=SIN.gifts[i];if(!isSinnoh()||!e||!state.events['se_'+e.key])return;
+ const e=SIN.gifts[i];if(!isSinnoh()||!e?.egg||!state.events['se_'+e.key])return;
  const p=add(e.id,e.lv,false);delete state.events['se_'+e.key];save();render();
  showModal('<h2>🥚 '+esc(name(e.id))+'が かえった！</h2>'+rewardPortraits([p].filter(Boolean))+'<p>Lv.'+e.lv+'の '+esc(name(e.id))+'が なかまに なった！</p><button class="btn wide" onclick="closeModal()">やったー！</button>');
 }
