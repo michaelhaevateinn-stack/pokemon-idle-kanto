@@ -2973,6 +2973,18 @@ const SIN=(()=>{
  "phione": [
   "マナフィと すごした あとに、この タマゴが みつかったよ。どんな こが かえるか、きみの めで たしかめてごらん。"
  ],
+ "mismagius": [
+  "あの しょうぶ、まるで ダンスみたいデシタ！ ムウマージも、あなたと いっしょに もっと おどりたいみたいデス。たびに つれていってくれマスカ？",
+  "ムウマージが ひらりと まい、きみの そばに やってきた！"
+ ],
+ "probopass": [
+  "ジムで みせてくれた ねばりづよさ、みごとだったぞ。この ダイノーズも うたれづよい。やまごえの たびで きっと たよりに なるぞ。",
+  "ダイノーズの ちいさな はなが、きみの まわりを くるりと まわった！"
+ ],
+ "electivire": [
+  "きみとの しょうぶで、また ほんきに なれたよ。エレキブルも まだ うずうずしてる。リーグへ いくなら、こいつも つれていってくれ。",
+  "エレキブルが しっぽから ひばなを はじかせた！"
+ ],
  "shaymin": [
   "きみの ずかんを みてごらん。はなばたけで、さいごの 1ぴきが まっているよ。"
  ]
@@ -2987,6 +2999,9 @@ const SIN=(()=>{
  gift('tangrowth',465,'ハクタイの もり','ナタネ',25,{after:3}),
  gift('ambipom',424,'ズイタウン','あずかりや',20,{after:2}),
  gift('lickilicky',463,'だいしつげん','マキシ',30,{after:4}),
+ gift('mismagius',429,'ヨスガシティ','メリッサ',30,{afterBoss:'fantina'},{formerReward:'fantina'}),
+ gift('probopass',476,'ミオシティ','トウガン',35,{afterBoss:'byron'},{formerReward:'byron'}),
+ gift('electivire',466,'ナギサシティ','デンジ',45,{afterBoss:'volkner'},{formerReward:'volkner'}),
  gift('riolu',447,'こうてつじま','ゲン',35,{after:5},{egg:true}),
  gift('gliscor',472,'テンガンざん','やまおとこ',40,{after:6}),
  gift('glaceon',471,'キッサキシティ','スズナ',45,{after:7}),
@@ -2996,7 +3011,7 @@ const SIN=(()=>{
  gift('phione',489,'ズイタウン','あずかりや',60,{afterChampion:true,afterSeen:[490]},{egg:true}),
  gift('shaymin',492,'はなのらくえん','オーキドはかせ',65,{afterChampion:true,afterDex:true})
  ];
- const mainRewards={fantina:429,byron:476,volkner:466,cyrus:430,aaron:469,bertha:464,flint:467,lucian:475,cynthia:468,dialga:483,palkia:484};
+ const mainRewards={cyrus:430,aaron:469,bertha:464,flint:467,lucian:475,cynthia:468,dialga:483,palkia:484};
  const afterLines={
   drifloon:'フワンテが ふわりと ちかづいてきた。もう かぜに ながされないように、いっしょに いこう。',
   spiritomb:'いしの とうの こえが しずまった。ミカルゲが こちらを みて、にやりと わらった……。',
@@ -3144,7 +3159,8 @@ function sinnohEligible(e){
  if(e.afterDex&&Object.keys(SIN.names).some(i=>+i!==492&&!sinnohSeen(+i)))return false;
  return true;
 }
-const sinnohGiftOpen=e=>sinnohEligible(e)&&!state.events['sg_'+e.key]&&(!e.starterPool||SIN.starters.some(i=>!sinnohSeen(i)));
+const sinnohGiftClaimed=e=>!!(state.events['sg_'+e.key]||e.formerReward&&(state.events['sr_'+e.formerReward]||sinnohSeen(e.id)));
+const sinnohGiftOpen=e=>sinnohEligible(e)&&!sinnohGiftClaimed(e)&&(!e.starterPool||SIN.starters.some(i=>!sinnohSeen(i)));
 const sinnohSpecialOpen=e=>sinnohEligible(e)&&!state.events['ss_'+e.key];
 function sinnohNoticeCount(){return SIN.gifts.filter(sinnohGiftOpen).length+SIN.special.filter(sinnohSpecialOpen).length}
 function renderSinnohAdventure(){
@@ -3153,7 +3169,7 @@ function renderSinnohAdventure(){
   const type=gift?'sg_':'ss_',open=gift?sinnohGiftOpen:sinnohSpecialOpen, action=gift?'openSinnohGift':'startSinnohSpecial';
   const available=[],waiting=[],complete=[];
   arr.forEach((e,i)=>{
-   const done=!!state.events[type+e.key],ok=!done&&open(e),detail=done?(gift?'うけとりずみ':'クリアずみ'):ok?'いま いけるよ！':locked(e);
+   const done=gift?sinnohGiftClaimed(e):!!state.events[type+e.key],ok=!done&&open(e),detail=done?(gift?'うけとりずみ':'クリアずみ'):ok?'いま いけるよ！':locked(e);
    const image=e.id?img(e.id):'<span aria-hidden="true" style="font-size:23px">🎁</span>';
    const row='<div class="listline sinnoh-encounter-row"><span class="hoenn-challenge-portraits">'+image+'</span><div class="sinnoh-encounter-copy"><b>'+esc(e.name||'ごさんけの プレゼント')+'</b><p class="muted">'+esc(e.where||e.city)+' · Lv.'+e.lv+'</p><p class="muted">'+esc(detail)+'</p></div><button class="btn alt sm" '+(ok?'':'disabled ')+'onclick="'+action+'('+i+')">'+(done?'✓':ok?(gift?'あいに いく':'ちょうせん'):'🔒')+'</button></div>';
    (done?complete:ok?available:waiting).push(row);
@@ -3168,7 +3184,7 @@ function openSinnohGift(i){
  const e=SIN.gifts[i];if(!isSinnoh()||!e||!sinnohGiftOpen(e))return;
  const ids=e.starterPool?SIN.starters.filter(id=>!sinnohSeen(id)):[e.id];
  const line=e.before;
- const portrait={rowan:'rowan','ナナカマドはかせ':'rowan','モミ':'cheryl','ナタネ':'gardenia','マキシ':'crasherwake','ゲン':'riley','スズナ':'candice','オーキドはかせ':'oak'};
+ const portrait={rowan:'rowan','ナナカマドはかせ':'rowan','モミ':'cheryl','ナタネ':'gardenia','マキシ':'crasherwake','メリッサ':'fantina','トウガン':'byron','デンジ':'volkner','ゲン':'riley','スズナ':'candice','オーキドはかせ':'oak'};
  showModal('<h2>'+esc(e.where)+'</h2>'+sinnohDialogue({name:e.who,trainerKey:portrait[e.who],team:[ids[0]],before:line},'before')+'<div class="'+(ids.length>1?'grid2':'stack')+'">'+ids.map(id=>'<button class="btn wide" onclick="claimSinnohGift('+i+','+id+')">'+(e.egg?'🥚 タマゴを うけとる':(e.starterPool?'<span class="sinnoh-starter-gift-image">'+img(id)+'</span>':'')+esc(name(id))+'<br>うけとる')+'</button>').join('')+'</div>');
 }
 function claimSinnohGift(i,id){
@@ -3215,8 +3231,10 @@ function winSinnohBattle(){
  const reward=sharedAwardVictoryEnergy(b);
  if(!optional){state.sinnohStage=sinnohStage()+1;if(badgeIndex>=0)state.cleared=sinnohBadges();}
  const hall=!optional&&b.key==='cynthia'&&captureHallOfFame();
- const html=sharedVictoryDialog({boss:b,dialogue:sinnohDialogue(b,'after'),badgeIndex,oldIncome,newIncome:currentIncome(),nextEgg:badgeIndex>=0?SIN.eggs[sinnohBadges()]?.name||'':'',reward,gift:giftId?sharedBattleGiftText(giftId,id):'',giftPokemon:giftId?.pokemon?[giftId.pokemon]:[]});
- sharedCompleteBattle({html:html+(hall?'<button class="btn gold wide" onclick="showHallOfFame()">🏆 でんどういりの きろく</button>':'')});
+ const meet=!optional&&SIN.gifts.find(e=>e.formerReward===b.key&&sinnohGiftOpen(e));
+ const notice=meet?`<div class="notice">🎁 ${esc(meet.name)}との であいが かいほうされた！「ぼうけん」で ${esc(meet.who)}に あいに いこう。</div>`:'';
+ const html=sharedVictoryDialog({boss:b,dialogue:sinnohDialogue(b,'after')+notice,badgeIndex,oldIncome,newIncome:currentIncome(),nextEgg:badgeIndex>=0?SIN.eggs[sinnohBadges()]?.name||'':'',reward,gift:giftId?sharedBattleGiftText(giftId,id):'',giftPokemon:giftId?.pokemon?[giftId.pokemon]:[]});
+ sharedCompleteBattle({html:html+(meet?'<button class="btn alt wide" onclick="closeModal();changeTab(\'events\')">🎁 ぼうけんへ</button>':'')+(hall?'<button class="btn gold wide" onclick="showHallOfFame()">🏆 でんどういりの きろく</button>':'')});
 }
 function sinnohDexAcquisition(id){
  if(id===407)return 'ロゼリアに ひかりのいし（50 ポケエネ）を つかう。';
