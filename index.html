@@ -2911,10 +2911,10 @@ const SIN=(()=>{
  ['コール','フォレスト','コボル','フェン','レリック','マイン','グレイシャ','ビーコン'].forEach((b,i)=>gyms[i].badge=b+'バッジ');
  const league=[
  boss('aaron','リョウ','ポケモンリーグ','むし',58,[269,416,452],'むしポケモンの ほんき、みてください！','つぎは キクノさん。きっと あなどれませんよ！'),
- boss('bertha','キクノ','ポケモンリーグ','じめん',60,[195,185,450,464],'あわてずに じっくり。わたしの しょうぶは そういう しょうぶだよ。','いい あしどり だったね。つぎは オーバだよ。'),
- boss('flint','オーバ','ポケモンリーグ','ほのお',62,[78,428,208,392],'もえる しょうぶを みせてやるぜ！','おまえの ねつい、つたわったぜ！ つぎは ゴヨウだ。'),
- boss('lucian','ゴヨウ','ポケモンリーグ','エスパー',64,[122,203,308,437],'きみが ここまで きた りゆうを、しょうぶで しりたいですね。','なるほど。つぎは チャンピオンです。'),
- boss('cynthia','シロナ','ポケモンリーグ','いろいろ',66,[442,407,423,448,350,445],'きみと ポケモンたちが つくった きずな、わたしに みせて！','おめでとう。きみたちの ぼうけんを でんどうに きろくしよう。')];
+ boss('bertha','キクノ','ポケモンリーグ','じめん',60,[195,450,464],'あわてずに じっくり。わたしの しょうぶは そういう しょうぶだよ。','いい あしどり だったね。つぎは オーバだよ。'),
+ boss('flint','オーバ','ポケモンリーグ','ほのお',62,[78,208,392],'もえる しょうぶを みせてやるぜ！','おまえの ねつい、つたわったぜ！ つぎは ゴヨウだ。'),
+ boss('lucian','ゴヨウ','ポケモンリーグ','エスパー',64,[122,308,437],'きみが ここまで きた りゆうを、しょうぶで しりたいですね。','なるほど。つぎは チャンピオンです。'),
+ boss('cynthia','シロナ','ポケモンリーグ','いろいろ',66,[442,448,445],'きみと ポケモンたちが つくった きずな、わたしに みせて！','おめでとう。きみたちの ぼうけんを でんどうに きろくしよう。')];
  const mars={...boss('mars','マーズ','たにまの はつでんしょ',null,13,[41,431,432],'はつでんしょは わたしたちが つかうの！','もう、ひきあげるわ！ そこの ふうせんは しらないからね。'),faction:'ギンガだん'};
  const cyrus={...boss('cyrus','アカギ','やりのはしら',null,42,[430,169,461],'じかんと くうかんの ちからを、このてに。','これほどの きずなが、わたしの けいかくを くずすとは…。'),faction:'ギンガだん'};
  const spears=[{key:'dialga',id:483,city:'やりのはしら',type:'はがね・ドラゴン',lv:50},{key:'palkia',id:484,city:'やりのはしら',type:'みず・ドラゴン',lv:50}].map(e=>({...e,name:names[e.id],team:[e.id],wild:true,before:'くうきが ふるえる。でんせつの ポケモンが たちふさがった！',after:'でんせつの ポケモンが みとめてくれた！'}));
@@ -2985,6 +2985,10 @@ const SIN=(()=>{
   "やりのはしらに ドンカラスが まいおりた。きみを じっと みてから、そっと ちかづいてきた。",
   "ドンカラスが つばさを ひろげ、きみの となりに ならんだ！"
  ],
+ "yanmega": [
+  "いい しょうぶでした！ この メガヤンマも、きみと いっしょに そらを とびたい みたいです。たびに つれていって くれますか？",
+  "メガヤンマが はねを ふるわせ、きみの そばへ とんできた！"
+ ],
  "probopass": [
   "ジムで みせてくれた ねばりづよさ、みごとだったぞ。この ダイノーズも うたれづよい。やまごえの たびで きっと たよりに なるぞ。",
   "チビノーズが きみの まわりを くるりと まわった！"
@@ -3014,13 +3018,14 @@ const SIN=(()=>{
  gift('gliscor',472,'テンガンざん','やまおとこ',40,{after:6}),
  gift('glaceon',471,'キッサキシティ','スズナ',45,{after:7}),
  gift('mamoswine',473,'キッサキしんでん','しんでんの ばんにん',60,{afterChampion:true}),
+ gift('yanmega',469,'ポケモンリーグ','リョウ',58,{afterBoss:'aaron'},{formerReward:'aaron'}),
  gift('honchkrow',430,'やりのはしら',null,42,{afterBoss:'cyrus'},{formerReward:'cyrus',wild:true}),
  gift('porygonz',474,'ギンガだんの けんきゅうしつ','けんきゅういん',60,{afterBoss:'cyrus'}),
  gift('manaphy',490,'ミオシティの みなと','ふなのり',60,{afterChampion:true},{egg:true}),
  gift('phione',489,'ズイタウン','あずかりや',60,{afterChampion:true,afterSeen:[490]},{egg:true}),
  gift('shaymin',492,'はなのらくえん','オーキドはかせ',65,{afterChampion:true,afterDex:true})
  ];
- const mainRewards={aaron:469,bertha:464,flint:467,lucian:475,cynthia:468,dialga:483,palkia:484};
+ const mainRewards={bertha:464,flint:467,lucian:475,cynthia:468,dialga:483,palkia:484};
  const afterLines={
   drifloon:'フワンテが ふわりと ちかづいてきた。もう かぜに ながされないように、いっしょに いこう。',
   spiritomb:'いしの とうの こえが しずまった。ミカルゲが こちらを みて、にやりと わらった……。',
@@ -3208,7 +3213,7 @@ function openSinnohGift(i){
  const e=SIN.gifts[i];if(!isSinnoh()||!e||!sinnohGiftOpen(e))return;
  const ids=e.starterPool?SIN.starters.filter(id=>!sinnohSeen(id)):[e.id];
  const line=e.before;
- const portrait={rowan:'rowan','ナナカマドはかせ':'rowan','モミ':'cheryl','ナタネ':'gardenia','マキシ':'crasherwake','メリッサ':'fantina','トウガン':'byron','デンジ':'volkner','ゲン':'riley','スズナ':'candice','オーキドはかせ':'oak'};
+ const portrait={rowan:'rowan','ナナカマドはかせ':'rowan','モミ':'cheryl','ナタネ':'gardenia','マキシ':'crasherwake','メリッサ':'fantina','トウガン':'byron','デンジ':'volkner','ゲン':'riley','スズナ':'candice','リョウ':'aaron','オーキドはかせ':'oak'};
  showModal('<h2>'+esc(e.where)+'</h2>'+sinnohDialogue({name:e.who,trainerKey:portrait[e.who],team:[ids[0]],before:line,wild:e.wild,id:e.id},'before')+'<div class="'+(ids.length>1?'grid2':'stack')+'">'+ids.map(id=>'<button class="btn wide" onclick="claimSinnohGift('+i+','+id+')">'+(e.egg?'🥚 タマゴを うけとる':(e.starterPool?'<span class="sinnoh-starter-gift-image">'+img(id)+'</span>':'')+esc(name(id))+(e.wild?'<br>なかまに する':'<br>うけとる'))+'</button>').join('')+'</div>');
 }
 function claimSinnohGift(i,id){
