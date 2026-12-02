@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123c51"><title>ポケモン放置冒険 v7.14.9</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123c51"><title>ポケモン放置冒険 v7.14.10</title><style>
 :root{font-family:system-ui,-apple-system,'Hiragino Kaku Gothic ProN',sans-serif;color:#183444;background:#eaf3f3}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}main{max-width:690px;margin:auto;min-height:100dvh;padding:14px 13px 90px}h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:19px;margin-bottom:9px}h3{font-size:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}.muted{color:#68808d;font-size:12px;line-height:1.6}.small{font-size:13px}.card{background:white;border:1px solid #d6e7e9;border-radius:20px;padding:17px;margin-bottom:12px;box-shadow:0 5px 15px #0e4b6510}.hero{background:linear-gradient(130deg,#12475d,#227d80);color:white;border-radius:22px;padding:22px;margin-bottom:14px}.hero .muted{color:#d5eff0}.btn{border:0;border-radius:12px;background:#187e85;color:white;font-weight:800;padding:12px 15px;min-height:43px}.btn.alt{background:#e9f4f5;color:#17606b}.btn.gold{background:#e8ae32;color:#372500}.btn.dark{background:#153e53}.btn.sm{padding:7px 10px;min-height:34px;font-size:12px}.btn:active{transform:scale(.98)}.wide{width:100%}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.stack{display:grid;gap:9px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tag{display:inline-block;background:#e9f3f6;border-radius:99px;padding:4px 9px;color:#276075;font-weight:750;font-size:11px}.stat{background:#f0f7f8;border-radius:13px;padding:11px}.stat b{font-size:22px}.poke{border:1px solid #d8e5e7;border-radius:15px;padding:10px;text-align:center;background:#fff}.poke img{width:90px;height:90px;object-fit:contain;image-rendering:pixelated}.poke .name{font-weight:800;font-size:13px;min-height:23px}.poke.selected{outline:3px solid #1d9a9d;background:#edfcfa}.poke .tiny{font-size:11px;color:#67808c}.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d6e6e7;display:flex;justify-content:center;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom))}.nav-inner{display:flex;max-width:690px;width:100%;gap:3px}.nav button{flex:1;background:transparent;border:0;color:#607c85;font-size:11px;font-weight:800;padding:7px 1px}.nav button.on{color:#127f82;background:#eaf7f6;border-radius:12px}.nav span{display:block;font-size:20px;margin-bottom:2px}.hidden{display:none!important}.dialog{position:fixed;inset:0;z-index:50;background:#102f3ab8;display:grid;place-items:center;padding:15px}.modal{background:white;border-radius:22px;padding:20px;max-width:440px;width:100%;max-height:85dvh;overflow:auto}.modal h2{margin-bottom:10px}.modal p{line-height:1.7;margin-bottom:13px}.input{width:100%;border:2px solid #c5dcde;border-radius:12px;padding:13px;background:#fff}.progress{height:10px;background:#dbe9eb;border-radius:30px;overflow:hidden}.progress i{display:block;height:100%;background:#37b0a4}.log{background:#f0f6f8;border-radius:12px;padding:10px;min-height:70px;max-height:180px;overflow:auto;font-size:12px;line-height:1.7}.battlemon{display:flex;gap:10px;align-items:center;border:1px solid #e1ebec;border-radius:16px;padding:10px;margin:8px 0}.battlemon img{width:94px;height:94px;image-rendering:pixelated}.battlemon>div{flex:1}.move{border:1px solid #d2e4e6;border-radius:11px;padding:10px;background:#f5fafb;text-align:left;min-height:58px}.move b{display:block}.move small{color:#607c86}.separator{border:0;border-top:1px solid #e0ebed;margin:13px 0}.notice{background:#fff7dd;border-radius:12px;padding:11px;font-size:13px;line-height:1.6}.shiny{color:#c3820e}.level{font-weight:900;color:#177e82}.badge{font-size:27px}.listline{padding:10px 0;border-bottom:1px solid #e5eff0}.listline:last-child{border-bottom:0}.choose{border:2px solid #d4e4e5;background:#fff;border-radius:13px;padding:12px;text-align:left}.choose.on{border-color:#14968b;background:#e7faf6}.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#173e4d;color:#fff;padding:12px 18px;border-radius:12px;z-index:90;max-width:90%;font-weight:700;text-align:center;box-shadow:0 8px 30px #0003}.flair{font-size:46px;text-align:center;margin:8px}.screen-center{min-height:85dvh;display:flex;flex-direction:column;justify-content:center}.intro{font-size:15px;line-height:1.85;margin:14px 0}.intro img{display:block;margin:auto;width:150px;height:150px;object-fit:contain}.footer{font-size:11px;color:#77919a;text-align:center;margin:14px 0}.battlemon.enemy{background:#fff4ee}.battlemon.ally{background:#edf9f8}.locked{opacity:.55}
 
 /* v2.8: 親子ポケモンバトルDXの配色・カード・ボタンに寄せたタップUI。十字キーなし */
@@ -936,8 +936,8 @@ function trainerKeyForBoss(b){
 function trainerImage(i){return trainerSpriteUrl(TRAINER_KEYS[i]||'brock')}
 function johtoTrainerImage(b){return trainerSpriteUrl(trainerKeyForBoss(b))}
 // ジョウト全トレーナーの画像を順番に再試行。最後は手持ちポケモンを表示。
-function trainerImageFallback(el,bossName,firstPokemon){
- const key=HOENN_ROUTE.concat(HOENN_SPECIAL).find(b=>b.name===bossName)?.trainerKey||JOHTO_TRAINER_KEYS[bossName]||TRAINER_KEYS[BOSSES.findIndex(b=>b.name===bossName)]||'brock';
+function trainerImageFallback(el,bossName,firstPokemon,trainerKey){
+ const key=trainerKey||HOENN_ROUTE.concat(HOENN_SPECIAL).find(b=>b.name===bossName)?.trainerKey||JOHTO_TRAINER_KEYS[bossName]||TRAINER_KEYS[BOSSES.findIndex(b=>b.name===bossName)]||'brock';
  const candidates=({maxie:['maxie-gen3'],archie:['archie-gen3'],'tate-liza':['tateandliza-gen3']})[key]||[key+'-gen4',key+'-gen2',key+'-gen3',key+'-gen5'];
  const step=Number(el.dataset.fallbackStep||0);
  if(step<candidates.length){el.dataset.fallbackStep=String(step+1);el.src=trainerSpriteUrl(candidates[step]);return}
@@ -956,6 +956,12 @@ function wildBattlePortrait(b){
 }
 function battleIdentity(b,enemy){
  const boss=b.boss;
+ if(b.sinnoh){
+  const city=boss.place||boss.city;
+  const place=city&&SIN.gyms.includes(boss)&&!city.endsWith('ジム')?city+'ジム':city;
+  const types=boss.type?boss.type+'タイプ':!boss.trainerKey?(enemy.types||[]).map(t=>TYPE_JP[t]||t).join('・'):'';
+  return {title:[place,boss.name].filter(Boolean).join(' · '),details:[types,'おすすめLv.'+boss.lv].filter(Boolean).join(' · '),backdrop:sinnohCityScenery(city),portrait:sinnohPortrait(boss.name,boss.trainerKey,boss.team[0])};
+ }
  const gyms=b.johto?JOHTO_GYMS:b.hoenn?HD.gyms:BOSSES;
  const gymIndex=gyms.indexOf(boss),isGym=gymIndex>=0;
  const city=boss.place||boss.city;
@@ -1605,9 +1611,9 @@ function renderTitle(){
  }).join('');
  return `<div class="title-world"><div class="title-emblem">⚡</div><div class="title-sub">POKÉMON IDLE ADVENTURE</div><h1>ポケモン放置冒険</h1><p>なつかしい ちほうで、きみだけの ぼうけんへ！</p></div>
  <div class="card title-regions">${cards}</div>
- <div class="card"><button class="btn alt wide" onclick="changeTab('settings')">⚙️ せってい・セーブ・かんりしゃ</button><p class="small muted" style="text-align:center">${esc(state.player||'トレーナー')} · ${saveMode==='admin'?'🧪 テスト中':'☁️ ほんばん'} · v7.14.9</p></div>`;
+ <div class="card"><button class="btn alt wide" onclick="changeTab('settings')">⚙️ せってい・セーブ・かんりしゃ</button><p class="small muted" style="text-align:center">${esc(state.player||'トレーナー')} · ${saveMode==='admin'?'🧪 テスト中':'☁️ ほんばん'} · v7.14.10</p></div>`;
 }
-function render(){document.body.dataset.scene=battle?'battle':tab;if(!cloudReady){$('#nav').classList.add('hidden');$('#app').innerHTML=cloudGate();return}earn();nav();let a=$('#app');if(!battle&&tab==='title'){a.innerHTML=renderTitle();return}rememberLoginParty();if(battle){a.innerHTML=renderBattle();return}if(state.step<3){a.innerHTML=renderIntro();return}a.innerHTML=`<header class="top"><div><h1>⚡ ポケモン放置冒険</h1><div class="muted">${esc(state.player)}のぼうけん · v7.14.9 ${saveMode==='admin'?'🧪 テスト中':''}</div></div><span class="tag">${activeRegionConfig().badges}/8 バッジ</span></header>`+({home:renderHome,eggs:renderEggs,team:renderTeam,story:renderStory,events:renderAdventure,dex:renderDex,settings:renderSettings}[tab]||renderHome)()+`<div class="footer">ポケモン放置冒険 · ${isSinnoh()?'だい4しょう シンオウ':isHoenn()?'だい3しょう ホウエン':isJohto()?'だい2しょう ジョウト':'だい1しょう カントー'} · v7.14.9</div>`}
+function render(){document.body.dataset.scene=battle?'battle':tab;if(!cloudReady){$('#nav').classList.add('hidden');$('#app').innerHTML=cloudGate();return}earn();nav();let a=$('#app');if(!battle&&tab==='title'){a.innerHTML=renderTitle();return}rememberLoginParty();if(battle){a.innerHTML=renderBattle();return}if(state.step<3){a.innerHTML=renderIntro();return}a.innerHTML=`<header class="top"><div><h1>⚡ ポケモン放置冒険</h1><div class="muted">${esc(state.player)}のぼうけん · v7.14.10 ${saveMode==='admin'?'🧪 テスト中':''}</div></div><span class="tag">${activeRegionConfig().badges}/8 バッジ</span></header>`+({home:renderHome,eggs:renderEggs,team:renderTeam,story:renderStory,events:renderAdventure,dex:renderDex,settings:renderSettings}[tab]||renderHome)()+`<div class="footer">ポケモン放置冒険 · ${isSinnoh()?'だい4しょう シンオウ':isHoenn()?'だい3しょう ホウエン':isJohto()?'だい2しょう ジョウト':'だい1しょう カントー'} · v7.14.10</div>`}
 function renderIntro(){if(state.step===0)return `<div class="screen-center"><div class="hero" style="text-align:center"><div class="opening-symbol">◉</div><h1>ポケモンの世界へ<br>ようこそ！</h1><p class="intro">ここは ふしぎな いきもの<br>ポケモンたちが くらす せかい。<br>きみだけの ぼうけんが いま はじまる！</p><button class="btn gold wide" onclick="advance(1)">ぼうけんを はじめる →</button></div></div>`;
 if(state.step===1)return `<div class="screen-center"><div class="card intro"><div class="professor"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAASFBMVEUBAAAAAACESkq2t8tiY4i+fGLepHtzWk3u7/D/1b1sVnhwcGhSQDY0Li5PRTynh7jcyemhim1LS0R2aFt5b2P///+onaewsKhHTqfJAAAAAXRSTlMAQObYZgAAAkZJREFUeF7t1MmSGkEMhOFOqdbe2Mfv/6ZWUpgmxuFLlcKn+QmuHymaYHr2008L8wSvv6zlyjw4kyi2PMSFkK/oDPLexLc9GfsmJw9xSUbVWml6iKh1SeZRvMIFbN3v6bq4gPd0JxejLXQ5+YFo5+KR0iIeoDzwvNhASfAAU6osuYAsVkYxyuSREKs10nNJjIoiafDeeIhILAJDXpWDhM0TzCcMeKkmeXs6A3I6zxpC6AdjA83Q+SxJzue5BNVOMkY+1WieBjVwfnoEtYTe355UmSgE806nmQOLed1grA0MZTbPxNkmmtcnolr0CJp3triwH0y1JrwGUiNolJZ+MYnAvDcYDCr9oIiUYiA+QZqdYGhL/gFS7AbpNZAYwbGJ30FFYfAA6TVQCfaIGqDfQYV5naAq9xwnP1Noz8kU9R9gcQBP1gtE6TqZwTwUnal9glw5dQVMf4OhXdwbSiB2iPQGwKAa5mPi8ECC2DZgZg0MHuDX15e5pKTWGAZBq4EwMNbnH+8QeLlcVjBwoAdoZXtdUFRqrClhwAufoKokEYEDuL5ARVALDuDawKBuIFkvMOcMgnABKVHM2QMM+gZXn4UKehaQnUB6RmJa/4AhjIH5YhHMeGqBC3uDgYzgBE5k4yA9PzCb5wMyEMwELRCENQ2EvOY3mAEQ9wMz+SFwJfE24A8Oi/4ggU+QYfyZZPiDx81jIHMFb7fbDuAAYfVzuO27iTuOwTcLA/PIbdt2LN6tXhFb6+NIw6y9e2Lr+2fsBL0Cw/Tf+g2+Iy+e+98TJwAAAABJRU5ErkJggg==" alt="オーキド博士" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="professor-fallback" style="display:none">👨‍🔬</div></div><h2>オーキド博士</h2><p>はじめまして！ わしは オーキド。<br>みんなからは ポケモンはかせと よばれておる。</p><p>まずは きみの なまえを おしえてくれるかな？</p><input id="playerName" class="input" maxlength="12" placeholder="トレーナーのなまえ" value="${esc(state.player)}"><button class="btn wide" style="margin-top:12px" onclick="setPlayer()">これで いいよ！</button></div></div>`;
 return `<div class="screen-center"><div class="card"><h2>🌟 パートナーをえらぼう！</h2><p class="intro">この3匹から 1匹を えらぶんじゃ。<br>どのポケモンも Lv.10 から スタート！</p><div class="grid3">${[1,4,7].map(id=>`<button class="poke" onclick="chooseStarter(${id})">${img(id)}<div class="name">${name(id)}</div><div class="tiny">${{1:'くさ',4:'ほのお',7:'みず'}[id]}</div></button>`).join('')}</div></div></div>`}
@@ -1940,6 +1946,7 @@ function moveExplanation(m){
  if(advanced.rolling)return 'さいだい 5ターン れんぞくで こうげきし、あたるたびに いりょくが あがる。';
  if(advanced.stored)return 'じぶんの のうりょくが あがっているほど いりょくが あがる。';
  const moveNotes={
+  'volt-switch':'こうげきが あたると、ひかえの ポケモンに こうたいできる。このまま たたかうことも できるよ。',
   'fell-stinger':'この わざで あいてを たおすと、じぶんの こうげきが 3だんかい あがる。',
   'fury-cutter':'れんぞくで あてると、いりょくが 40 → 80 → 160に あがる。はずれたり、べつの わざを つかったり、こうたいすると 40に もどる。',
   brine:'あいての のこりHPが はんぶんいかなら、いりょくが 2ばい。',
@@ -2125,7 +2132,7 @@ async function openDex(id,shiny=false){
  }catch{let target=$('#dex-data');if(target)target.innerHTML='<p class="muted">くわしくデータを取得できなかったよ。通信状況をかくにんしてね。</p>'}
 }
 
-function renderSettings(){return `<div class="card"><button class="btn alt wide" onclick="openTitle()">← タイトルへ もどる</button><h2>⚙️ せってい</h2><p>プレイヤー：<b>${esc(state.player)}</b></p><p>ほぞん：☁️ Firebase（Googleログイン）</p><div class="notice"><b>${saveMode==='admin'?'🧪 かんりしゃテスト（べつデータ）':'🏠 いつものぼうけん（ほんばんデータ）'}</b><br>ふたつのセーブは べつべつに ほぞんされるよ。</div><p class="muted">${esc(cloudStatus)}</p><hr class="separator"><button class="btn alt wide" onclick="cloudLogout()">Googleから ログアウト</button><hr class="separator"><button class="btn alt wide" onclick="adminLogin()">🔑 かんりしゃモード：${saveMode==='admin'?'ON（テスト）':'OFF'}</button>${saveMode==='admin'?`<div class="card" style="background:#fff5e8"><h3>🧪 テストよう そうさ</h3><p class="small">このへんこうは テストデータだけに はんえいするよ。</p><div class="grid2"><button class="btn gold" onclick="adminSetProgress()">ジムの しんこうを へんこう</button><button class="btn gold" onclick="adminLevelTeam()">パーティーの レベルを へんこう</button></div><button class="btn gold wide" style="margin-top:10px" onclick="adminOpenJohto()">🌸 ジョウトへ すぐいく（テストだけ）</button><button class="btn alt wide" style="margin-top:10px" onclick="resetAdminProgress()">🔄 テストの しんこうを リセット</button><button class="btn gold wide" style="margin-top:10px" onclick="adminGiftEnergy()">🎁 大貴に ポケエネを プレゼント</button><p class="small">送り先は本番セーブの地方。テストデータのポケエネは減らないよ。</p></div>`:''}<hr class="separator"><button class="btn alt wide" onclick="exportSave()">💾 セーブデータをかきだす</button><button class="btn alt wide" style="margin-top:8px" onclick="importSave()">📂 セーブデータをよみこむ</button><hr class="separator"><button class="btn alt wide" onclick="resetGame()">さいしょから やりなおす</button></div><div class="card"><h2>📝 更新履歴（v7.14.9）</h2><p class="small"><b>v7.14.9：</b> シンオウの とくべつバトルで まけたあと、ぼうけんに もどるようにした。アルセウスに「さばきのつぶて」を追加。<br><b>v7.14.7：</b> 管理者のポケエネプレゼントで、本番セーブの送り先の地方をえらべるようにした。<br><b>v7.13.8：</b> ホウエンのストーリー背景と殿堂入り演出、特別バトルの表示・技を更新。レックウザとデオキシスのHPはLv.70の通常値に。<br><b>v7.13.7：</b> バトルの技パネル全体を技のタイプで色分け。相性表示はそのまま。<br><b>v7.13.6：</b> ジョウトのとくべつチャレンジ一覧に ポケモンのすがたを追加。</p><p class="small"><b>v7.13.4：</b> ワタルに勝ったときのジョウト殿堂入り演出と記録を追加。</p><p class="small"><b>v7.13.3：</b> バトルで4ばい弱点を「◎◎」、2ばい弱点を「◎」で表示。</p><p class="small"><b>v7.13.2：</b> デリバードが「プレゼント」を おぼえて つかえるように修正。</p><p class="small"><b>v7.13.1：</b> おいうちが こうたいまえに あたるように変更。あかいギャラドス戦の画像と表示を修正。</p><p class="small"><b>v7.13：</b> スピードスター・つばめがえしなどの必中技を修正。命中率の表示も「必中」に変更。<br><b>v7.12：</b> トリックフラワー・じゃどくのくさり・デカハンマーの効果をバトルDXと共通化。ポケモンの習得技は変更なし。<br><b>v7.11：</b> 「ロケットずつき」を修正。1ターン目にぼうぎょを上げ、2ターン目に攻撃。<br><b>v7.10：</b> 「もえつきる」を追加。命中すると、交代するまで使ったポケモンのほのおタイプがなくなる。<br><b>v7.9：</b> すてみタックルなどの 反動を 整数の割合で 表示。対戦DXと 処理を 統一。</p><p class="small"><b>v7.8：</b> ボックス・パーティー・入れ替え画面に、ポケモンのタイプを表示。<br><b>v7.7：</b> わざの いりょくが あがる じょうけんと、れんぞくわざの めいちゅうを しゅうせい。<br><b>v7.6：</b> しばり・2ターンわざ・あとから あたるわざ・ころがる・アシストパワー・一撃必殺に対応。<br><b>v7.5：</b>いばる・ふいうち・やどりぎのタネの効果を調整。</p><p class="small"><b>v7.4：</b>既存の技の初回条件・相性・溜め・反動・HPによる威力変化などを調整。</p><p class="small"><b>v7.3：</b>バトルDXと共通の技効果。自分の能力変化、もうどく、まもる、HP回復を調整。</p><p class="small"><b>v7.2：</b>はなびらのまいをORASの動きに調整。ジョウトのネイティ・ネイティオがナイトヘッド／あやしいひかりを使用可能に。はかせの初登場画像を見直し。</p><p class="small"><b>v7.1：</b>なかま加入・タマゴふ化の画面でポケモンの画像を大きく中央に表示。複数の仲間も画面幅に合わせて表示。</p><p class="small"><b>v7.0：</b>ジョウトのチャンピオンに勝つとホウエンを解放。初回のジョウトは100ポケエネから開始。ホウエンの技候補はORAS準拠。図鑑の入手条件と進化を見やすく表示。</p><p class="small"><b>v6.68：</b>ジョウトのごさんけイベントを通常は「ごさんけ」とだけ表示し、開くと未入手のパートナーだけを選べるように修正。</p><p class="small"><b>v6.67：</b>ジョウトの技候補が表示されない問題を修正。ジョウトではハートゴールド・ソウルシルバーのレベルアップ習得表を使用。カントーの技候補は変更なし。</p><p class="small"><b>v6.66：</b>地方別の表示設定を共通化。初回のテスト・本番セーブ枠作成時に初期化済みデータを確実に読み込むよう修正。構文・進行データの回帰チェックを追加。</p><p class="small"><b>v6.66：</b>特別バトル敗北後も「ぼうけん」に戻るよう地方共通の敗北処理を修正。ジョウト進行値の上限を明示し、セーブ・地方切替の静的回帰点検を実施。</p><p class="small"><b>v6.66：</b>両地方の画面構造とジョウト進行・勝利報酬を点検。ジョウトの特別バトル勝利時にもLv×10の報酬を付与し、勝利後は「ぼうけん」に戻る。ホーム画面の余分な閉じタグを削除し、進行値の範囲外を防止。</p><p class="small"><b>v6.66：</b>敗北時の報酬・メッセージを地方共通化。トレーナー画像のURL生成と代替画像の処理を共通化。<br><b>v6.36：</b>両地方のジム紹介カード・バッジ一覧・タマゴ一覧の並びとコンプリート表示を同一関数へ統合。地方別のデータとボタン動作は維持。</p><p class="small"><b>v6.66：</b>カントー・ジョウトのパーティー表示、冒険記録、バッジ一覧、勝利演出を共通コンポーネント化。ジョウト勝利時もバッジ獲得・放置収益アップ・タマゴ解禁を案内。</p><h2 style="display:none"></h2><p class="small"><b>v6.66：</b>ジョウト図鑑をカントーと同じ共通画面に統一。未入手シルエット・絞り込み・詳細・進捗バーを追加。</p><h2 style="display:none"></h2><p class="small"><b>v6.66：</b>ジョウトのタマゴ表示をカントーと同じ4段階レア度・入手状況・コンプリート表示に統一。</p><hr class="separator"><p class="small"><b>v6.66：</b>ジョウト100種の日本語名を追加。ホーム・ストーリー・ジムバッジ・手持ち表示・トレーナーの戦闘前後会話をカントーの共通デザインに統一。</p><hr class="separator"><p class="small"><b>v6.66：</b>ジョウト全トレーナーの立ち絵を複数世代の画像で再試行し、ポケモン画像は公式アートへフォールバック。戦闘画面にも適用。</p><hr class="separator"><p class="small"><b>v6.27：</b>管理者テストの進行だけをリセットするボタンを追加。ジョウトのジムリーダー画像を地方別に設定し、ハヤトの立ち絵・ポケモン画像の表示を改善。</p><hr class="separator"><p class="small"><b>v6.66：</b>カントーずかん150種類達成でミュウが受取可能になった際、ぼうけんの通知件数に1件加算。受取後は消え、ほかのイベント件数と合算。</p><hr class="separator"><p class="small"><b>v6.66：</b>あく・はがねタイプの相性表が欠けていた問題を修正。かみくだく等のあく技がエスパーに2倍となるよう改善。</p><hr class="separator"><p class="small"><b>v6.21：</b>げきりん・あばれるは2〜3ターン同じ技を自動使用し、その間は技変更・交代不可。終了後は混乱し、混乱中は1/3で自傷。敵味方共通。</p><hr class="separator"><p class="small"><b>v6.20：</b>ゆめくいは相手がねむり状態のときだけ成功するよう修正。与えたダメージの50%を回復する効果は維持し、技説明にも条件を明記。</p><hr class="separator"><p class="small"><b>v6.21：</b>まひ中は行動順計算のすばやさを半分に、やけど中は物理技の攻撃力を半分に補正。従来のまひ25%行動不能・やけど毎ターン最大HP1/16ダメージは維持。敵味方共通。</p><hr class="separator"><p class="small"><b>v6.21：</b>カントーのロケット団サカキ・四天王・グリーン・ブルー撃破で放置ポケエネ効率が50→55→60→65→70→80→100/時まで上昇。勝利画面にも効率アップを表示。ジョウトは地方別の従来効率を維持。</p><hr class="separator"><p class="small"><b>v6.16：</b>ジョウトのあかいギャラドスを「ぼうけん」の特別チャレンジに移動。ミカン撃破後に通知件数へ追加し、バトル勝利で仲間になることを明記。既存のストーリー進行データは維持。</p><hr class="separator"><p class="small"><b>v6.15：</b>カンナ・キクコ・ブルーのトレーナー画像参照を修正。画像が読み込めない場合は手持ちポケモン画像に切り替えるよう改善。</p><hr class="separator"><p class="small"><b>v6.13：</b>アクアジェットなどの先制技に優先度を説明表示。古い技キャッシュにも優先度を補正し、ふいうちの成功条件を追加。</p><hr class="separator"><p class="small"><b>v6.12：</b>ずつき・かみつく・いわなだれ等のひるみ確率と、かみくだくの防御ダウンを技説明・戦闘処理で統一。古い技キャッシュにも対応。</p><hr class="separator"><p class="small"><b>v6.9：</b>あいてのポケモンを倒した後、次の相手が出る際に手持ちの交代か続行を選択できるように変更。交代時の追加攻撃はなし。</p><hr class="separator"><p class="small"><b>v6.8：</b>ひるみ技の確率と先制時のみの行動阻止、ほのおのうず等の4〜5ターン継続ダメージ・交代解除、かみくだく等の能力変化追加効果を反映。</p><hr class="separator"><p class="small"><b>v6.7：</b>みだれひっかき等の連続攻撃（2〜5回）、とっしん等の反動ダメージ、じばく・だいばくはつの自分ひんしを実装。技説明とHP演出にも反映。</p><hr class="separator"><p class="small"><b>v6.7：</b>管理者テストモードではカントー殿堂入り前でもジョウトを選択可能に。設定画面に「ジョウトへ すぐいく」ボタンを追加。通常セーブの解放条件は変更なし。</p><hr class="separator"><p class="small"><b>v6.7：</b>マリル→マリルリ（Lv18）、ヒマナッツ→キマワリ（たいようのいし・50ポケエネ）を追加。ジョウトの冒険イベント通知を受取条件・受取済みフラグと連動するよう修正。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウトの特別な出会い5件を会話イベントとして実装。御三家は選択・残り1匹の配布に対応。</p><p class="small"><b>v6.7：</b>両地方の8個目ジムクリア後はセキエイこうげん、チャンピオン撃破後は殿堂入り記念の背景へ変更。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウトで御三家選択、地方別パーティー・進行、共通ポケエネ、ジム・シルバー・四天王・伝説戦、仮タマゴ・イベントを遊べる試作版として実装。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウト戦闘の確定仕様（全トレーナー3匹、シルバー固定Lv25、特別戦の再挑戦・仲間化、8匹の優先技）を設計データとプレビューに反映。実戦接続は今後。</p><hr class="separator"><p class="small"><b>v5.8：</b>ジョウトのジム・シルバー・四天王・ワタルの戦闘前後セリフと、伝説イベントの演出文を設計データ・確認画面に追加。</p><hr class="separator"><p class="small"><b>v5.8：</b>シルバーをLv25、ベイリーフ・マグマラシ・アリゲイツの3匹に変更（設計プレビュー）。</p><hr class="separator"><p class="small"><b>v5.6：</b>ジョウトのジム手持ち3組を調整。シルバーの登場位置、赤いギャラドス・三犬・ルギア・ホウオウ・セレビィの出現条件を設計データとプレビューに追加。まだ実戦未対応。</p><hr class="separator"><p class="small"><b>v5.6：</b>ジョウト編の骨子を追加。御三家、ジム8人、四天王・チャンピオン、タマゴ9種類、イベント案をプレビュー表示。実プレイ・地方切替はまだ未実装。</p><hr class="separator"><p class="small"><b>v5.6：</b>タイトル画面と地方選択を追加。ジョウトは殿堂入り後に解放（冒険本編は今後実装）。設定をタイトル画面から開く方式に変更。カントーの既存データは維持。</p><hr class="separator"><p class="small"><b>v5.3：</b>管理者テスト画面から本番データにポケエネをプレゼントできる機能を追加。</p><hr class="separator"><p class="small"><b>v5.3：</b>草原・青空・街の雰囲気を取り入れたゲーム風の背景に刷新。画面ごとの色分け、半透明パネル、立体的なボタンに変更。ゲーム進行とセーブ仕様は維持。</p><hr class="separator"><p class="small"><b>v5.3：</b>タマゴから生まれるポケモンのレベルを次のジムに合わせて変更（Lv.10〜45）。</p><hr class="separator"><p class="small"><b>v5.3：</b>すいとる・メガドレイン・ギガドレインなどの攻撃技にHP吸収効果を追加。</p><hr class="separator"><p class="small"><b>v5.3：</b>ぼうけんで受け取れるポケモンのレベルを次のジム・ボスに合わせて調整。</p><hr class="separator"><p class="small"><b>v5.3：</b>ねこだましの優先度+3、登場後最初の攻撃時だけ成功、命中時100%ひるみを実装。通常のひるみも相手が行動前のときだけ有効に修正。</p><hr class="separator">
+function renderSettings(){return `<div class="card"><button class="btn alt wide" onclick="openTitle()">← タイトルへ もどる</button><h2>⚙️ せってい</h2><p>プレイヤー：<b>${esc(state.player)}</b></p><p>ほぞん：☁️ Firebase（Googleログイン）</p><div class="notice"><b>${saveMode==='admin'?'🧪 かんりしゃテスト（べつデータ）':'🏠 いつものぼうけん（ほんばんデータ）'}</b><br>ふたつのセーブは べつべつに ほぞんされるよ。</div><p class="muted">${esc(cloudStatus)}</p><hr class="separator"><button class="btn alt wide" onclick="cloudLogout()">Googleから ログアウト</button><hr class="separator"><button class="btn alt wide" onclick="adminLogin()">🔑 かんりしゃモード：${saveMode==='admin'?'ON（テスト）':'OFF'}</button>${saveMode==='admin'?`<div class="card" style="background:#fff5e8"><h3>🧪 テストよう そうさ</h3><p class="small">このへんこうは テストデータだけに はんえいするよ。</p><div class="grid2"><button class="btn gold" onclick="adminSetProgress()">ジムの しんこうを へんこう</button><button class="btn gold" onclick="adminLevelTeam()">パーティーの レベルを へんこう</button></div><button class="btn gold wide" style="margin-top:10px" onclick="adminOpenJohto()">🌸 ジョウトへ すぐいく（テストだけ）</button><button class="btn alt wide" style="margin-top:10px" onclick="resetAdminProgress()">🔄 テストの しんこうを リセット</button><button class="btn gold wide" style="margin-top:10px" onclick="adminGiftEnergy()">🎁 大貴に ポケエネを プレゼント</button><p class="small">送り先は本番セーブの地方。テストデータのポケエネは減らないよ。</p></div>`:''}<hr class="separator"><button class="btn alt wide" onclick="exportSave()">💾 セーブデータをかきだす</button><button class="btn alt wide" style="margin-top:8px" onclick="importSave()">📂 セーブデータをよみこむ</button><hr class="separator"><button class="btn alt wide" onclick="resetGame()">さいしょから やりなおす</button></div><div class="card"><h2>📝 更新履歴（v7.14.10）</h2><p class="small"><b>v7.14.10：</b> シンオウの とくべつバトルで まけたあと、ぼうけんに もどるようにした。アルセウスに「さばきのつぶて」を追加。<br><b>v7.14.7：</b> 管理者のポケエネプレゼントで、本番セーブの送り先の地方をえらべるようにした。<br><b>v7.13.8：</b> ホウエンのストーリー背景と殿堂入り演出、特別バトルの表示・技を更新。レックウザとデオキシスのHPはLv.70の通常値に。<br><b>v7.13.7：</b> バトルの技パネル全体を技のタイプで色分け。相性表示はそのまま。<br><b>v7.13.6：</b> ジョウトのとくべつチャレンジ一覧に ポケモンのすがたを追加。</p><p class="small"><b>v7.13.4：</b> ワタルに勝ったときのジョウト殿堂入り演出と記録を追加。</p><p class="small"><b>v7.13.3：</b> バトルで4ばい弱点を「◎◎」、2ばい弱点を「◎」で表示。</p><p class="small"><b>v7.13.2：</b> デリバードが「プレゼント」を おぼえて つかえるように修正。</p><p class="small"><b>v7.13.1：</b> おいうちが こうたいまえに あたるように変更。あかいギャラドス戦の画像と表示を修正。</p><p class="small"><b>v7.13：</b> スピードスター・つばめがえしなどの必中技を修正。命中率の表示も「必中」に変更。<br><b>v7.12：</b> トリックフラワー・じゃどくのくさり・デカハンマーの効果をバトルDXと共通化。ポケモンの習得技は変更なし。<br><b>v7.11：</b> 「ロケットずつき」を修正。1ターン目にぼうぎょを上げ、2ターン目に攻撃。<br><b>v7.10：</b> 「もえつきる」を追加。命中すると、交代するまで使ったポケモンのほのおタイプがなくなる。<br><b>v7.9：</b> すてみタックルなどの 反動を 整数の割合で 表示。対戦DXと 処理を 統一。</p><p class="small"><b>v7.8：</b> ボックス・パーティー・入れ替え画面に、ポケモンのタイプを表示。<br><b>v7.7：</b> わざの いりょくが あがる じょうけんと、れんぞくわざの めいちゅうを しゅうせい。<br><b>v7.6：</b> しばり・2ターンわざ・あとから あたるわざ・ころがる・アシストパワー・一撃必殺に対応。<br><b>v7.5：</b>いばる・ふいうち・やどりぎのタネの効果を調整。</p><p class="small"><b>v7.4：</b>既存の技の初回条件・相性・溜め・反動・HPによる威力変化などを調整。</p><p class="small"><b>v7.3：</b>バトルDXと共通の技効果。自分の能力変化、もうどく、まもる、HP回復を調整。</p><p class="small"><b>v7.2：</b>はなびらのまいをORASの動きに調整。ジョウトのネイティ・ネイティオがナイトヘッド／あやしいひかりを使用可能に。はかせの初登場画像を見直し。</p><p class="small"><b>v7.1：</b>なかま加入・タマゴふ化の画面でポケモンの画像を大きく中央に表示。複数の仲間も画面幅に合わせて表示。</p><p class="small"><b>v7.0：</b>ジョウトのチャンピオンに勝つとホウエンを解放。初回のジョウトは100ポケエネから開始。ホウエンの技候補はORAS準拠。図鑑の入手条件と進化を見やすく表示。</p><p class="small"><b>v6.68：</b>ジョウトのごさんけイベントを通常は「ごさんけ」とだけ表示し、開くと未入手のパートナーだけを選べるように修正。</p><p class="small"><b>v6.67：</b>ジョウトの技候補が表示されない問題を修正。ジョウトではハートゴールド・ソウルシルバーのレベルアップ習得表を使用。カントーの技候補は変更なし。</p><p class="small"><b>v6.66：</b>地方別の表示設定を共通化。初回のテスト・本番セーブ枠作成時に初期化済みデータを確実に読み込むよう修正。構文・進行データの回帰チェックを追加。</p><p class="small"><b>v6.66：</b>特別バトル敗北後も「ぼうけん」に戻るよう地方共通の敗北処理を修正。ジョウト進行値の上限を明示し、セーブ・地方切替の静的回帰点検を実施。</p><p class="small"><b>v6.66：</b>両地方の画面構造とジョウト進行・勝利報酬を点検。ジョウトの特別バトル勝利時にもLv×10の報酬を付与し、勝利後は「ぼうけん」に戻る。ホーム画面の余分な閉じタグを削除し、進行値の範囲外を防止。</p><p class="small"><b>v6.66：</b>敗北時の報酬・メッセージを地方共通化。トレーナー画像のURL生成と代替画像の処理を共通化。<br><b>v6.36：</b>両地方のジム紹介カード・バッジ一覧・タマゴ一覧の並びとコンプリート表示を同一関数へ統合。地方別のデータとボタン動作は維持。</p><p class="small"><b>v6.66：</b>カントー・ジョウトのパーティー表示、冒険記録、バッジ一覧、勝利演出を共通コンポーネント化。ジョウト勝利時もバッジ獲得・放置収益アップ・タマゴ解禁を案内。</p><h2 style="display:none"></h2><p class="small"><b>v6.66：</b>ジョウト図鑑をカントーと同じ共通画面に統一。未入手シルエット・絞り込み・詳細・進捗バーを追加。</p><h2 style="display:none"></h2><p class="small"><b>v6.66：</b>ジョウトのタマゴ表示をカントーと同じ4段階レア度・入手状況・コンプリート表示に統一。</p><hr class="separator"><p class="small"><b>v6.66：</b>ジョウト100種の日本語名を追加。ホーム・ストーリー・ジムバッジ・手持ち表示・トレーナーの戦闘前後会話をカントーの共通デザインに統一。</p><hr class="separator"><p class="small"><b>v6.66：</b>ジョウト全トレーナーの立ち絵を複数世代の画像で再試行し、ポケモン画像は公式アートへフォールバック。戦闘画面にも適用。</p><hr class="separator"><p class="small"><b>v6.27：</b>管理者テストの進行だけをリセットするボタンを追加。ジョウトのジムリーダー画像を地方別に設定し、ハヤトの立ち絵・ポケモン画像の表示を改善。</p><hr class="separator"><p class="small"><b>v6.66：</b>カントーずかん150種類達成でミュウが受取可能になった際、ぼうけんの通知件数に1件加算。受取後は消え、ほかのイベント件数と合算。</p><hr class="separator"><p class="small"><b>v6.66：</b>あく・はがねタイプの相性表が欠けていた問題を修正。かみくだく等のあく技がエスパーに2倍となるよう改善。</p><hr class="separator"><p class="small"><b>v6.21：</b>げきりん・あばれるは2〜3ターン同じ技を自動使用し、その間は技変更・交代不可。終了後は混乱し、混乱中は1/3で自傷。敵味方共通。</p><hr class="separator"><p class="small"><b>v6.20：</b>ゆめくいは相手がねむり状態のときだけ成功するよう修正。与えたダメージの50%を回復する効果は維持し、技説明にも条件を明記。</p><hr class="separator"><p class="small"><b>v6.21：</b>まひ中は行動順計算のすばやさを半分に、やけど中は物理技の攻撃力を半分に補正。従来のまひ25%行動不能・やけど毎ターン最大HP1/16ダメージは維持。敵味方共通。</p><hr class="separator"><p class="small"><b>v6.21：</b>カントーのロケット団サカキ・四天王・グリーン・ブルー撃破で放置ポケエネ効率が50→55→60→65→70→80→100/時まで上昇。勝利画面にも効率アップを表示。ジョウトは地方別の従来効率を維持。</p><hr class="separator"><p class="small"><b>v6.16：</b>ジョウトのあかいギャラドスを「ぼうけん」の特別チャレンジに移動。ミカン撃破後に通知件数へ追加し、バトル勝利で仲間になることを明記。既存のストーリー進行データは維持。</p><hr class="separator"><p class="small"><b>v6.15：</b>カンナ・キクコ・ブルーのトレーナー画像参照を修正。画像が読み込めない場合は手持ちポケモン画像に切り替えるよう改善。</p><hr class="separator"><p class="small"><b>v6.13：</b>アクアジェットなどの先制技に優先度を説明表示。古い技キャッシュにも優先度を補正し、ふいうちの成功条件を追加。</p><hr class="separator"><p class="small"><b>v6.12：</b>ずつき・かみつく・いわなだれ等のひるみ確率と、かみくだくの防御ダウンを技説明・戦闘処理で統一。古い技キャッシュにも対応。</p><hr class="separator"><p class="small"><b>v6.9：</b>あいてのポケモンを倒した後、次の相手が出る際に手持ちの交代か続行を選択できるように変更。交代時の追加攻撃はなし。</p><hr class="separator"><p class="small"><b>v6.8：</b>ひるみ技の確率と先制時のみの行動阻止、ほのおのうず等の4〜5ターン継続ダメージ・交代解除、かみくだく等の能力変化追加効果を反映。</p><hr class="separator"><p class="small"><b>v6.7：</b>みだれひっかき等の連続攻撃（2〜5回）、とっしん等の反動ダメージ、じばく・だいばくはつの自分ひんしを実装。技説明とHP演出にも反映。</p><hr class="separator"><p class="small"><b>v6.7：</b>管理者テストモードではカントー殿堂入り前でもジョウトを選択可能に。設定画面に「ジョウトへ すぐいく」ボタンを追加。通常セーブの解放条件は変更なし。</p><hr class="separator"><p class="small"><b>v6.7：</b>マリル→マリルリ（Lv18）、ヒマナッツ→キマワリ（たいようのいし・50ポケエネ）を追加。ジョウトの冒険イベント通知を受取条件・受取済みフラグと連動するよう修正。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウトの特別な出会い5件を会話イベントとして実装。御三家は選択・残り1匹の配布に対応。</p><p class="small"><b>v6.7：</b>両地方の8個目ジムクリア後はセキエイこうげん、チャンピオン撃破後は殿堂入り記念の背景へ変更。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウトで御三家選択、地方別パーティー・進行、共通ポケエネ、ジム・シルバー・四天王・伝説戦、仮タマゴ・イベントを遊べる試作版として実装。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウト戦闘の確定仕様（全トレーナー3匹、シルバー固定Lv25、特別戦の再挑戦・仲間化、8匹の優先技）を設計データとプレビューに反映。実戦接続は今後。</p><hr class="separator"><p class="small"><b>v5.8：</b>ジョウトのジム・シルバー・四天王・ワタルの戦闘前後セリフと、伝説イベントの演出文を設計データ・確認画面に追加。</p><hr class="separator"><p class="small"><b>v5.8：</b>シルバーをLv25、ベイリーフ・マグマラシ・アリゲイツの3匹に変更（設計プレビュー）。</p><hr class="separator"><p class="small"><b>v5.6：</b>ジョウトのジム手持ち3組を調整。シルバーの登場位置、赤いギャラドス・三犬・ルギア・ホウオウ・セレビィの出現条件を設計データとプレビューに追加。まだ実戦未対応。</p><hr class="separator"><p class="small"><b>v5.6：</b>ジョウト編の骨子を追加。御三家、ジム8人、四天王・チャンピオン、タマゴ9種類、イベント案をプレビュー表示。実プレイ・地方切替はまだ未実装。</p><hr class="separator"><p class="small"><b>v5.6：</b>タイトル画面と地方選択を追加。ジョウトは殿堂入り後に解放（冒険本編は今後実装）。設定をタイトル画面から開く方式に変更。カントーの既存データは維持。</p><hr class="separator"><p class="small"><b>v5.3：</b>管理者テスト画面から本番データにポケエネをプレゼントできる機能を追加。</p><hr class="separator"><p class="small"><b>v5.3：</b>草原・青空・街の雰囲気を取り入れたゲーム風の背景に刷新。画面ごとの色分け、半透明パネル、立体的なボタンに変更。ゲーム進行とセーブ仕様は維持。</p><hr class="separator"><p class="small"><b>v5.3：</b>タマゴから生まれるポケモンのレベルを次のジムに合わせて変更（Lv.10〜45）。</p><hr class="separator"><p class="small"><b>v5.3：</b>すいとる・メガドレイン・ギガドレインなどの攻撃技にHP吸収効果を追加。</p><hr class="separator"><p class="small"><b>v5.3：</b>ぼうけんで受け取れるポケモンのレベルを次のジム・ボスに合わせて調整。</p><hr class="separator"><p class="small"><b>v5.3：</b>ねこだましの優先度+3、登場後最初の攻撃時だけ成功、命中時100%ひるみを実装。通常のひるみも相手が行動前のときだけ有効に修正。</p><hr class="separator">
 <p class="small"><b>v3.8：</b>攻撃技の追加効果（まひ・やけど・こおり・どく・ねむり・ひるみ）を確率で発動するよう修正。</p><hr class="separator"><p class="small"><b>v4.2：</b>倒れたときに次のポケモンを選べるよう変更。<br>すべてのタマゴの価格を10ポケエネに統一。</p>
 <hr class="separator"><p class="small"><b>v3.7：</b>ボックスから直接パーティーを入れ替えるボタンを追加。更新履歴を漢字表記に変更。</p>
 <hr class="separator"><p class="small"><b>v3.6：</b>進化演出が終了しない問題を修正。鳴き声の処理とスキップボタンを改善。</p>
@@ -2325,7 +2332,7 @@ function renderBattle(){
   <div class="battle-field-row player-row"><div class="battle-fighter player" id="allyFighter">${playerImg}</div><div class="battle-stats" id="allyStats"><b>${a.name} Lv.${a.lv}</b>${hpHtml(a)}<div class="muted">みかた ${b.ai+1}/${b.allies.length}匹</div>${compactBattleStats(a,['attack','special-attack'])}</div></div>
  </div>
  <div class="battle-feed" id="battleFeed" role="status" aria-live="polite">${esc(b.log[b.log.length-1]||'わざをえらぼう！')}</div><div class="battle-sound-row"><label><input type="checkbox" ${cryEnabled?'checked':''} onchange="setBattleCry(this.checked)"> 🔊 ポケモンの なきごえ</label><span>こうげき・HPの えんしゅつ ON</span></div>
- ${b.awaitingReplacement?'<button class="btn wide" onclick="showFaintedSwitchPicker()">🔄 つぎの ポケモンを えらぶ</button>':''}${b.awaitingVictorySwitch?'<button class="btn wide" onclick="showVictorySwitchPicker()">🔄 こうたいを えらぶ</button>':''}<div class="card" style="margin-top:12px"><h2>⚡ ${a.rampage||a.rollout?'こうげきが つづいている！':'わざをえらぼう！'}</h2><div class="grid2 battle-moves">${idleBattleMoves(a).map((m,i)=>`<div class="battle-move-card" style="${idleMovePanelTone(m.type)}"><button class="battle-move-attack" ${b.busy||a.recharging||idleMoveOnCooldown(a,m)||a.rollout&&m.slug!==a.rollout.move.slug||a.chargedMove&&m.slug!==a.chargedMove.slug||a.rampage&&m.slug!==a.rampage.slug?'disabled':''} onclick="playerAttack(${i})"><b>${esc(m.name)}</b><small>${m.type==='typeless'?'タイプなし':TYPE_JP[m.type]||m.type} · ${battleCategoryMark(m)}</small><small>${idlePowerLabel(m)} ／ めいちゅう ${idleAccuracyLabel(m)}</small>${(m.power>0||isLevelDamageMove(m)||idleOhko(m))?`<small class="effectiveness ${battleEffectClass(m,e)}">${battleEffectLabel(m,e)}</small>`:''}</button><button class="battle-move-info" onclick="showBattleMoveInfo(${i})" aria-label="${esc(m.name)}のせつめい">ⓘ せつめい</button></div>`).join('')}</div><button class="btn battle-potion wide" ${b.potionUsed||b.busy||idleSwitchLocked(a)?'disabled':''} onclick="openBattlePotion()">🧴 かいふくのくすり ${b.potionUsed?'（つかったよ）':'（あと1こ）'}<small>HPと じょうたいを ぜんかいふく</small></button>
+ ${b.voltPivot?'<button class="btn wide" onclick="showVoltSwitchPicker()">⚡ ボルトチェンジの こうたいを えらぶ</button>':''}${b.awaitingReplacement?'<button class="btn wide" onclick="showFaintedSwitchPicker()">🔄 つぎの ポケモンを えらぶ</button>':''}${b.awaitingVictorySwitch?'<button class="btn wide" onclick="showVictorySwitchPicker()">🔄 こうたいを えらぶ</button>':''}<div class="card" style="margin-top:12px"><h2>⚡ ${a.rampage||a.rollout?'こうげきが つづいている！':'わざをえらぼう！'}</h2><div class="grid2 battle-moves">${idleBattleMoves(a).map((m,i)=>`<div class="battle-move-card" style="${idleMovePanelTone(m.type)}"><button class="battle-move-attack" ${b.busy||a.recharging||idleMoveOnCooldown(a,m)||a.rollout&&m.slug!==a.rollout.move.slug||a.chargedMove&&m.slug!==a.chargedMove.slug||a.rampage&&m.slug!==a.rampage.slug?'disabled':''} onclick="playerAttack(${i})"><b>${esc(m.name)}</b><small>${m.type==='typeless'?'タイプなし':TYPE_JP[m.type]||m.type} · ${battleCategoryMark(m)}</small><small>${idlePowerLabel(m)} ／ めいちゅう ${idleAccuracyLabel(m)}</small>${(m.power>0||isLevelDamageMove(m)||idleOhko(m))?`<small class="effectiveness ${battleEffectClass(m,e)}">${battleEffectLabel(m,e)}</small>`:''}</button><button class="battle-move-info" onclick="showBattleMoveInfo(${i})" aria-label="${esc(m.name)}のせつめい">ⓘ せつめい</button></div>`).join('')}</div><button class="btn battle-potion wide" ${b.potionUsed||b.busy||idleSwitchLocked(a)?'disabled':''} onclick="openBattlePotion()">🧴 かいふくのくすり ${b.potionUsed?'（つかったよ）':'（あと1こ）'}<small>HPと じょうたいを ぜんかいふく</small></button>
  <hr class="separator"><h3>🔄 ポケモンを交代</h3><div class="battle-party" style="margin-top:9px">${b.allies.map((p,i)=>`<button class="poke ${i===b.ai?'selected':''} ${p.hp<=0?'locked':''}" ${p.hp<=0||i===b.ai||b.busy||idleActionLocked(a)?'disabled':''} onclick="switchPoke(${i})">${img(p.id,p.shiny)}<div class="name">${p.name}</div><div class="tiny">HP ${p.hp}/${p.maxHp}</div></button>`).join('')}</div>
  <details style="margin-top:12px"><summary class="small">📜 バトルログを見る</summary><div class="log" id="battleLog">${b.log.slice(-15).map(x=>`<div>${esc(x)}</div>`).join('')}</div></details>
  <button class="btn alt wide" style="margin-top:13px" onclick="retreat()">バトルをやめる（ペナルティなし）</button></div>`;
@@ -2367,7 +2374,7 @@ async function animatedAttack(att,def,move,b){
  const old=def.hp,oldAttHp=att.hp,logStart=b.log.length;
  battleMessage(att.recharging?att.name+'は はんどうで うごけない！':`${att.name}の ${move.name}！`);await battleWait(480);
  if(battle!==b)return false;
- att.rampageAction=false;attack(att,def,move);
+ att.rampageAction=false;const voltHit=attack(att,def,move);
  if(!sharedRule(move.slug).rampage&&att.rampageAction&&att.rampage&&att.rampage.slug===move.slug){att.rampage.remaining--;if(att.rampage.remaining<=0){att.rampage=null;if(att.hp>0){att.confusionTurns=SharedMoveEffects.turns('confusion');b.log.push(`${att.name}は あばれつかれて こんらんした！`)}}}
  updateBattleStageDisplays();
  const entries=b.log.slice(logStart),hit=old-def.hp;
@@ -2375,7 +2382,36 @@ async function animatedAttack(att,def,move,b){
  if(hit!==0)animateBattleHp(side,old,def.hp,def.maxHp);
  if(att.hp!==oldAttHp){const attSide=b.allies.includes(att)?'allies':'enemies';if(att.hp<oldAttHp)battleHitEffect(attSide,oldAttHp-att.hp);animateBattleHp(attSide,oldAttHp,att.hp,att.maxHp)}
  for(const message of entries){if(battle!==b)return false;battleMessage(message);await battleWait(message.includes('たおれた')||message.includes('倒れた')?950:hit>0?780:620)}
+ if(voltHit&&battle===b)await resolveVoltSwitch(b,att,def);
  return battle===b;
+}
+function showVoltSwitchPicker(){
+ const b=battle;if(!b?.voltPivot)return;
+ const choices=b.allies.map((mon,i)=>i!==b.ai&&mon.hp>0?`<button class="battle-heal-choice" onclick="chooseVoltSwitch(${i})">${img(mon.id,mon.shiny)}<span><b>${esc(mon.name)} Lv.${mon.lv}</b><small>HP ${mon.hp} / ${mon.maxHp}</small></span><span>こうたい →</span></button>`:'').join('');
+ showModal(`<h2>⚡ ボルトチェンジ</h2><p>ポケモンを こうたいする？</p><div class="battle-heal-list">${choices}</div><button class="btn alt wide" onclick="chooseVoltSwitch(-1)">このまま たたかう</button>`);
+}
+function chooseVoltSwitch(i){
+ const b=battle,p=b?.voltPivot;
+ if(!p||i!==-1&&(!Number.isInteger(i)||i===b.ai||!b.allies[i]||b.allies[i].hp<=0))return;
+ b.voltPivot=null;closeModal();p.resolve(i);
+}
+async function resolveVoltSwitch(b,att,def){
+ if(att.hp<=0)return;
+ const ally=b.allies.includes(att),side=ally?'allies':'enemies',key=ally?'ai':'ei';
+ if(b[side][b[key]]!==att)return;
+ const spare=b[side].findIndex((p,i)=>i!==b[key]&&p.hp>0);
+ if(spare<0||def.hp<=0&&!(ally?b.enemies:b.allies).some(p=>p.hp>0))return;
+ let i=spare;
+ if(ally){
+  i=await new Promise(resolve=>{b.voltPivot={resolve};render();showVoltSwitchPicker()});
+  if(battle!==b)return;
+  if(def.hp<=0)b.voltPivotKoTarget=def;
+ }
+ if(i<0)return;
+ resetStages(att);att.seeded=false;att.rampage=null;att.confusionTurns=0;att.trapped=null;
+ b[key]=i;const incoming=activeMon(side);enterBattleMon(incoming);
+ const msg=ally?`いけ！ ${incoming.name}！`:`${b.boss.name}は ${incoming.name}を くりだした！`;
+ b.log.push(msg);render();battleMessage(msg);playBattleCry(incoming);await battleWait(850);
 }
 async function animatedSwitchCheck(b){
  if(battle!==b)return true;
@@ -2761,6 +2797,7 @@ function attack(att,def,m){
  if(def.hp<=0)applySharedOnHit(att,def,m);
  if(petalLocked(att)&&petal&&--att.rampage.remaining<=0)endPetalDance(att,true);
  if(att.hp===0&&!selfKoMove(m))battle.log.push(`${att.name}は倒れた！`);
+ return m.slug==='volt-switch'&&total>0;
 }
 function showVictorySwitchPicker(){
  if(!battle||!battle.awaitingVictorySwitch)return;
@@ -2783,7 +2820,7 @@ function battlePriority(m){return Number(normalizeMoveSecondary(m).priority)||0}
 function enterBattleMon(p){p.furyCutterHits=0;p.seeded=false;p.repeatMoveBlocked=null;p.directHit=null;p.rollout=null;p.semiInvulnerable=null;p.defenseCurled=false;idleEndRoost(p);idleBurnUpRestore(p);p.recharging=false;p.chargedMove=null;p.activeActions=0;p.toxicCounter=0;p.protecting=false;p.protectChain=0;p.rampage=null;p.confusionTurns=0;p.fakeOutUsed=false;p.flinched=false;p.actedThisTurn=false;p.trapped=null}
 function resetStages(p){p.furyCutterHits=0;idleEndRoost(p);idleBurnUpRestore(p);p.stages=Object.fromEntries(STAGE_KEYS.map(k=>[k,0]))}
 function nextAlive(arr){return arr.findIndex(p=>p.hp>0)}
-function endCheck(){if(activeMon('enemies').hp<=0){let n=nextAlive(battle.enemies);if(n<0){winBattle();return true}activeMon('enemies').seeded=false;battle.ei=n;resetStages(activeMon('enemies'));enterBattleMon(activeMon('enemies'));battle.log.push(`${battle.boss.name}は ${activeMon('enemies').name}をくりだした！`);if(activeMon('allies').hp>0&&!idleSwitchLocked(activeMon('allies')))battle.awaitingVictorySwitch=true;}if(activeMon('allies').hp<=0){let n=nextAlive(battle.allies);if(n<0){loseBattle();return true}battle.awaitingReplacement=true;battle.awaitingVictorySwitch=false;}return false}
+function endCheck(){if(activeMon('enemies').hp<=0){const pivotHandled=battle.voltPivotKoTarget===activeMon('enemies');battle.voltPivotKoTarget=null;let n=nextAlive(battle.enemies);if(n<0){winBattle();return true}activeMon('enemies').seeded=false;battle.ei=n;resetStages(activeMon('enemies'));enterBattleMon(activeMon('enemies'));battle.log.push(`${battle.boss.name}は ${activeMon('enemies').name}をくりだした！`);if(!pivotHandled&&activeMon('allies').hp>0&&!idleSwitchLocked(activeMon('allies')))battle.awaitingVictorySwitch=true;}if(activeMon('allies').hp<=0){let n=nextAlive(battle.allies);if(n<0){loseBattle();return true}battle.awaitingReplacement=true;battle.awaitingVictorySwitch=false;}return false}
 async function playerAttack(i){
  const b=battle;if(!b||b.busy)return;
  await playAttackTurn(i);
@@ -2803,16 +2840,17 @@ async function playAttackTurn(i){
  b.turnMoveChoices=new Map([[a,m],[e,em]]);
  a.actedThisTurn=false;e.actedThisTurn=false;
  const first=battlePriority(m)>battlePriority(em)||(battlePriority(m)===battlePriority(em)&&(battleSpeed(a)>battleSpeed(e)||(battleSpeed(a)===battleSpeed(e)&&Math.random()<.5)));
- const order=first?[[a,e,m],[e,a,em]]:[[e,a,em],[a,e,m]];
- for(const [att,def,move] of order){
+ const order=first?[[a,'allies','enemies',m],[e,'enemies','allies',em]]:[[e,'enemies','allies',em],[a,'allies','enemies',m]];
+ for(const [att,side,target,move] of order){
   if(battle!==b)return;
-  if(att.hp<=0||def.hp<=0)break;
+  const def=activeMon(target);
+  if(activeMon(side)!==att||att.hp<=0||def.hp<=0)break;
   await animatedAttack(att,def,move,b);
+  if(battle!==b)return;
   att.actedThisTurn=true;
   if(att.hp<=0||def.hp<=0)idleResolveDelayed();
   if(await animatedSwitchCheck(b))return;
-  // ひんし・交代が起きたターンは次の攻撃を行わない
-  if(activeMon('allies')!==a||activeMon('enemies')!==e)break;
+  if(att.hp<=0||def.hp<=0)break;
  }
  if(battle===b&&!b.awaitingReplacement)await animatedTurnEnd(b);
 }
@@ -2844,7 +2882,7 @@ async function switchPoke(i){
  }
  await animatedTurnEnd(b);
 }
-function retreat(){if(!confirm('バトルをやめる？ ペナルティはないよ。'))return;battleSequence++;battle=null;render()}
+function retreat(){if(!confirm('バトルをやめる？ ペナルティはないよ。'))return;const pivot=battle?.voltPivot;if(pivot){closeModal();pivot.resolve(-1)}battleSequence++;battle=null;render()}
 function winBattle(){if(isSinnoh())return winSinnohBattle();if(isHoenn())return winHoennBattle();if(isJohto())return winJohtoBattle();if(battle.extra){winExtraBattle();return}sharedFinishVictory(sharedAdvanceStoryVictory('kanto',battle.boss))}
 // 敗北報酬と表示を地方共通化。特別戦も通常戦も相手Lv×5。
 function sharedDefeatDialog(b,reward,wasAdventure=false){return `<h2>また ちょうせんしよう！</h2><p>${esc(b.name)}には まけてしまった…。<br>でも がんばった ごほうび！</p><div class="notice"><b>✨ ${reward} ポケエネ ゲット！</b><br>まけても なんどでも もらえるよ！</div><p>あと すこしで かてそう！ ポケモンを そだてて また ちょうせんしよう！</p><button class="btn wide" onclick="closeModal()">${wasAdventure?'ぼうけんに もどる':'いくせいにもどる'}</button>`}
@@ -2914,7 +2952,8 @@ const SIN=(()=>{
   "ガハハ！ ベロベルトの ながい したを みたか？ だいしつげんで あそんだ なかまを、こんどは きみの たびに つれていってくれ！"
  ],
  "riolu": [
-  "こうてつじまでの たたかい、たすかったよ。この タマゴを きみに たくしたい。どんな こが かえるか、たのしみだね。"
+  "こうてつじまでの たたかい、たすかったよ。この リオルは、きみと いっしょに しゅぎょうが したいみたいだ。たびに つれていってくれるかい？",
+  "リオルは げんきよく うなずき、きみの となりに ならんだ！"
  ],
  "gliscor": [
   "テンガンざんの かぜに のって、グライオンが とんできたんだ。きみとなら、もっと とおくまで とんでいけそうだな！"
@@ -2935,6 +2974,18 @@ const SIN=(()=>{
  "phione": [
   "マナフィと すごした あとに、この タマゴが みつかったよ。どんな こが かえるか、きみの めで たしかめてごらん。"
  ],
+ "mismagius": [
+  "あの しょうぶ、まるで ダンスみたいデシタ！ ムウマージも、あなたと いっしょに もっと おどりたいみたいデス。たびに つれていってくれマスカ？",
+  "ムウマージが ひらりと まい、きみの そばに やってきた！"
+ ],
+ "probopass": [
+  "ジムで みせてくれた ねばりづよさ、みごとだったぞ。この ダイノーズも うたれづよい。やまごえの たびで きっと たよりに なるぞ。",
+  "ダイノーズの ちいさな はなが、きみの まわりを くるりと まわった！"
+ ],
+ "electivire": [
+  "きみとの しょうぶで、また ほんきに なれたよ。エレキブルも まだ うずうずしてる。リーグへ いくなら、こいつも つれていってくれ。",
+  "エレキブルが しっぽから ひばなを はじかせた！"
+ ],
  "shaymin": [
   "きみの ずかんを みてごらん。はなばたけで、さいごの 1ぴきが まっているよ。"
  ]
@@ -2949,7 +3000,10 @@ const SIN=(()=>{
  gift('tangrowth',465,'ハクタイの もり','ナタネ',25,{after:3}),
  gift('ambipom',424,'ズイタウン','あずかりや',20,{after:2}),
  gift('lickilicky',463,'だいしつげん','マキシ',30,{after:4}),
- gift('riolu',447,'こうてつじま','ゲン',35,{after:5},{egg:true}),
+ gift('mismagius',429,'ヨスガシティ','メリッサ',30,{afterBoss:'fantina'},{formerReward:'fantina'}),
+ gift('probopass',476,'ミオシティ','トウガン',35,{afterBoss:'byron'},{formerReward:'byron'}),
+ gift('electivire',466,'ナギサシティ','デンジ',45,{afterBoss:'volkner'},{formerReward:'volkner'}),
+ gift('riolu',447,'こうてつじま','ゲン',35,{after:5},{directFromEgg:true}),
  gift('gliscor',472,'テンガンざん','やまおとこ',40,{after:6}),
  gift('glaceon',471,'キッサキシティ','スズナ',45,{after:7}),
  gift('mamoswine',473,'キッサキしんでん','しんでんの ばんにん',60,{afterChampion:true}),
@@ -2958,8 +3012,26 @@ const SIN=(()=>{
  gift('phione',489,'ズイタウン','あずかりや',60,{afterChampion:true,afterSeen:[490]},{egg:true}),
  gift('shaymin',492,'はなのらくえん','オーキドはかせ',65,{afterChampion:true,afterDex:true})
  ];
- const mainRewards={fantina:429,byron:476,volkner:466,cyrus:430,aaron:469,bertha:464,flint:467,lucian:475,cynthia:468,dialga:483,palkia:484};
- const challenge=(key,id,city,lv,req,before)=>({key,id,name:names[id],city,lv,team:[id],before,after:'しょうぶの あと、なかまに なってくれた！',...req});
+ const mainRewards={cyrus:430,aaron:469,bertha:464,flint:467,lucian:475,cynthia:468,dialga:483,palkia:484};
+ const afterLines={
+  drifloon:'フワンテが ふわりと ちかづいてきた。もう かぜに ながされないように、いっしょに いこう。',
+  spiritomb:'いしの とうの こえが しずまった。ミカルゲが こちらを みて、にやりと わらった……。',
+  magnezone:'ジバコイルの まわりで、ちいさな ひばなが はじけた。',
+  dusknoir:'ヨノワールは うなずくと、うすぐらい とうの おくから でてきた。',
+  froslass:'ゆきの なかで、ユキメノコが そっと おじぎを した。',
+  weavile:'マニューラが ゆきに つめあとを のこし、こちらへ かけよってきた！',
+  lake480:'ユクシーを つつむ ひかりが、みずうみに ひろがった。',
+  lake481:'エムリットが うれしそうに まいあがり、きみの まわりを ひとまわりした。',
+  lake482:'アグノムは まっすぐ きみを みつめ、ゆっくり うなずいた。',
+  rotom:'テレビの ざつおんが やんだ。ロトムが ひょっこり かおを だした！',
+  heatran:'ヒードランが いわを ふみしめると、あつい くうきが ゆらめいた。',
+  regigigas:'レジギガスが ゆっくりと うでを あげ、しょうぶの おわりを しらせた。',
+  giratina:'ギラティナが つばさを ひろげた。どうくつに しずけさが もどってきた。',
+  cresselia:'クレセリアの はねが ひかり、あたりを やさしく てらした。',
+  darkrai:'やみが うすれていく。ダークライは もう すがたを かくさなかった。',
+  arceus:'アルセウスは きみを みつめた。ひかりの なかで、さいごの しょうぶが おわった。'
+ };
+ const challenge=(key,id,city,lv,req,before)=>({key,id,name:names[id],city,lv,team:[id],before,afterLine:afterLines[key],...req});
  const hall={afterChampion:true};
  const special=[
  challenge('drifloon',425,'たにまの はつでんしょ',18,{afterBoss:'mars'},'ふうせんのような ポケモンが かぜに ゆれている。'),
@@ -3019,11 +3091,11 @@ function sinnohSpecies(id){return window.SINNOH_BDSP?.pokemon[id]}
 function sinnohMove(slug){return window.SINNOH_BDSP?.moves[slug]}
 function sinnohSeen(id){return state.seen.includes(id)}
 function sinnohPortrait(who,key,id){
- return key?'<img src="'+trainerSpriteUrl(key)+'" alt="'+esc(who)+'" onerror="trainerImageFallback(this,\''+esc(who)+'\','+(id||387)+')">':img(id||387);
+ return key?`<img src="${trainerSpriteUrl(key)}" alt="${esc(who)}" onerror="trainerImageFallback(this,'${esc(who)}',${id||387},'${key}')">`:img(id||387);
 }
 function sinnohDialogue(b,when){
  return '<div class="gym-dialogue">'+sinnohPortrait(b.name,b.trainerKey,b.team?.[0])+
- '<div class="gym-dialogue-text"><b>'+esc(b.name)+'</b><p>'+esc(b[when]||(when==='before'?'さあ、しょうぶだ！':'みごとだ！'))+'</p></div></div>';
+ '<div class="gym-dialogue-text"><b>'+esc(b.name)+'</b><p>'+esc((when==='after'?b.afterLine:null)||(typeof b[when]==='string'&&b[when])||(when==='before'?'さあ、しょうぶだ！':'みごとだ！'))+'</p></div></div>';
 }
 function showSinnohProfessor(){
  if(!isSinnoh()||state.starter)return;
@@ -3088,7 +3160,8 @@ function sinnohEligible(e){
  if(e.afterDex&&Object.keys(SIN.names).some(i=>+i!==492&&!sinnohSeen(+i)))return false;
  return true;
 }
-const sinnohGiftOpen=e=>sinnohEligible(e)&&!state.events['sg_'+e.key]&&(!e.starterPool||SIN.starters.some(i=>!sinnohSeen(i)));
+const sinnohGiftClaimed=e=>!!((e.directFromEgg||e.formerReward)&&sinnohSeen(e.id)||state.events['sg_'+e.key]&&!(e.directFromEgg&&state.events['se_'+e.key])||e.formerReward&&state.events['sr_'+e.formerReward]);
+const sinnohGiftOpen=e=>sinnohEligible(e)&&!sinnohGiftClaimed(e)&&(!e.starterPool||SIN.starters.some(i=>!sinnohSeen(i)));
 const sinnohSpecialOpen=e=>sinnohEligible(e)&&!state.events['ss_'+e.key];
 function sinnohNoticeCount(){return SIN.gifts.filter(sinnohGiftOpen).length+SIN.special.filter(sinnohSpecialOpen).length}
 function renderSinnohAdventure(){
@@ -3097,7 +3170,7 @@ function renderSinnohAdventure(){
   const type=gift?'sg_':'ss_',open=gift?sinnohGiftOpen:sinnohSpecialOpen, action=gift?'openSinnohGift':'startSinnohSpecial';
   const available=[],waiting=[],complete=[];
   arr.forEach((e,i)=>{
-   const done=!!state.events[type+e.key],ok=!done&&open(e),detail=done?(gift?'うけとりずみ':'クリアずみ'):ok?'いま いけるよ！':locked(e);
+   const done=gift?sinnohGiftClaimed(e):!!state.events[type+e.key],ok=!done&&open(e),detail=done?(gift?'うけとりずみ':'クリアずみ'):ok?'いま いけるよ！':locked(e);
    const image=e.id?img(e.id):'<span aria-hidden="true" style="font-size:23px">🎁</span>';
    const row='<div class="listline sinnoh-encounter-row"><span class="hoenn-challenge-portraits">'+image+'</span><div class="sinnoh-encounter-copy"><b>'+esc(e.name||'ごさんけの プレゼント')+'</b><p class="muted">'+esc(e.where||e.city)+' · Lv.'+e.lv+'</p><p class="muted">'+esc(detail)+'</p></div><button class="btn alt sm" '+(ok?'':'disabled ')+'onclick="'+action+'('+i+')">'+(done?'✓':ok?(gift?'あいに いく':'ちょうせん'):'🔒')+'</button></div>';
    (done?complete:ok?available:waiting).push(row);
@@ -3112,21 +3185,21 @@ function openSinnohGift(i){
  const e=SIN.gifts[i];if(!isSinnoh()||!e||!sinnohGiftOpen(e))return;
  const ids=e.starterPool?SIN.starters.filter(id=>!sinnohSeen(id)):[e.id];
  const line=e.before;
- const portrait={rowan:'rowan','ナナカマドはかせ':'rowan','モミ':'cheryl','ナタネ':'gardenia','マキシ':'crasherwake','ゲン':'riley','スズナ':'candice','オーキドはかせ':'oak'};
+ const portrait={rowan:'rowan','ナナカマドはかせ':'rowan','モミ':'cheryl','ナタネ':'gardenia','マキシ':'crasherwake','メリッサ':'fantina','トウガン':'byron','デンジ':'volkner','ゲン':'riley','スズナ':'candice','オーキドはかせ':'oak'};
  showModal('<h2>'+esc(e.where)+'</h2>'+sinnohDialogue({name:e.who,trainerKey:portrait[e.who],team:[ids[0]],before:line},'before')+'<div class="'+(ids.length>1?'grid2':'stack')+'">'+ids.map(id=>'<button class="btn wide" onclick="claimSinnohGift('+i+','+id+')">'+(e.egg?'🥚 タマゴを うけとる':(e.starterPool?'<span class="sinnoh-starter-gift-image">'+img(id)+'</span>':'')+esc(name(id))+'<br>うけとる')+'</button>').join('')+'</div>');
 }
 function claimSinnohGift(i,id){
  const e=SIN.gifts[i];if(!isSinnoh()||!e||!sinnohGiftOpen(e)||(e.starterPool?!SIN.starters.includes(id)||sinnohSeen(id):e.id!==id))return;
  if(e.egg){state.events['sg_'+e.key]=true;state.events['se_'+e.key]=true;save();render();showSinnohGiftEgg(i);return}
- const p=add(id,e.lv,false);state.events['sg_'+e.key]=true;save();render();
+ const p=add(id,e.lv,false);if(e.directFromEgg)delete state.events['se_'+e.key];state.events['sg_'+e.key]=true;save();render();
  showModal('<h2>🎁 '+esc(name(id))+'が なかまに なった！</h2>'+rewardPortraits([p].filter(Boolean))+(e.received?'<p>'+esc(e.received)+'</p>':'')+'<p>Lv.'+e.lv+'の '+esc(name(id))+'と ぼうけんに でかけよう！</p><button class="btn wide" onclick="closeModal()">やったー！</button>');
 }
 function showSinnohGiftEgg(i){const e=SIN.gifts[i];if(!e||!state.events['se_'+e.key])return;showModal('<h2>🥚 タマゴを うけとった！</h2><p>「タマゴ」に おくりものが とどいたよ。</p><button class="btn wide" onclick="closeModal();changeTab(\'eggs\')">タマゴを みに いく</button>')}
 function renderSinnohGiftEggs(){
- return SIN.gifts.map((e,i)=>state.events['se_'+e.key]?'<div class="card"><h3>🥚 '+esc(e.who)+'の おくりもの</h3><p class="muted">Lv.'+e.lv+' · おくりものの タマゴ</p><button class="btn wide" onclick="hatchSinnohGift('+i+')">タマゴを かえす</button></div>':'').join('');
+ return SIN.gifts.map((e,i)=>e.egg&&state.events['se_'+e.key]?'<div class="card"><h3>🥚 '+esc(e.who)+'の おくりもの</h3><p class="muted">Lv.'+e.lv+' · おくりものの タマゴ</p><button class="btn wide" onclick="hatchSinnohGift('+i+')">タマゴを かえす</button></div>':'').join('');
 }
 function hatchSinnohGift(i){
- const e=SIN.gifts[i];if(!isSinnoh()||!e||!state.events['se_'+e.key])return;
+ const e=SIN.gifts[i];if(!isSinnoh()||!e?.egg||!state.events['se_'+e.key])return;
  const p=add(e.id,e.lv,false);delete state.events['se_'+e.key];save();render();
  showModal('<h2>🥚 '+esc(name(e.id))+'が かえった！</h2>'+rewardPortraits([p].filter(Boolean))+'<p>Lv.'+e.lv+'の '+esc(name(e.id))+'が なかまに なった！</p><button class="btn wide" onclick="closeModal()">やったー！</button>');
 }
@@ -3159,8 +3232,10 @@ function winSinnohBattle(){
  const reward=sharedAwardVictoryEnergy(b);
  if(!optional){state.sinnohStage=sinnohStage()+1;if(badgeIndex>=0)state.cleared=sinnohBadges();}
  const hall=!optional&&b.key==='cynthia'&&captureHallOfFame();
- const html=sharedVictoryDialog({boss:b,dialogue:sinnohDialogue(b,'after'),badgeIndex,oldIncome,newIncome:currentIncome(),nextEgg:badgeIndex>=0?SIN.eggs[sinnohBadges()]?.name||'':'',reward,gift:giftId?sharedBattleGiftText(giftId,id):'',giftPokemon:giftId?.pokemon?[giftId.pokemon]:[]});
- sharedCompleteBattle({html:html+(hall?'<button class="btn gold wide" onclick="showHallOfFame()">🏆 でんどういりの きろく</button>':'')});
+ const meet=!optional&&SIN.gifts.find(e=>e.formerReward===b.key&&sinnohGiftOpen(e));
+ const notice=meet?`<div class="notice">🎁 ${esc(meet.name)}との であいが かいほうされた！「ぼうけん」で ${esc(meet.who)}に あいに いこう。</div>`:'';
+ const html=sharedVictoryDialog({boss:b,dialogue:sinnohDialogue(b,'after')+notice,badgeIndex,oldIncome,newIncome:currentIncome(),nextEgg:badgeIndex>=0?SIN.eggs[sinnohBadges()]?.name||'':'',reward,gift:giftId?sharedBattleGiftText(giftId,id):'',giftPokemon:giftId?.pokemon?[giftId.pokemon]:[]});
+ sharedCompleteBattle({html:html+(meet?'<button class="btn alt wide" onclick="closeModal();changeTab(\'events\')">🎁 ぼうけんへ</button>':'')+(hall?'<button class="btn gold wide" onclick="showHallOfFame()">🏆 でんどういりの きろく</button>':'')});
 }
 function sinnohDexAcquisition(id){
  if(id===407)return 'ロゼリアに ひかりのいし（50 ポケエネ）を つかう。';
