@@ -1350,7 +1350,7 @@ function sharedEggCard(e,i,unlock,{rarity,level,price,unlockText,hatchAction,com
  const locked=i>unlock,done=complete(e),count=e.ids.filter(eggObtained).length;
  return `<div class="card egg-card ${locked?'locked':''} ${done?'egg-complete':''}"><div class="row between"><div><h3>🥚 ${esc(e.name)}</h3><p class="muted">${esc(unlockText(i))} · Lv.${level(i)} · ${count}/${e.ids.length}しゅるい</p></div><span class="tag">${done?'✅ コンプ！':price(e)+' エネ'}</span></div>
  <div class="progress" style="margin:11px 0"><i style="width:${e.ids.length?count/e.ids.length*100:0}%"></i></div>${done?'<div class="notice" style="margin:9px 0">🎉 このタマゴは コンプリートしたよ！</div>':''}
- ${isSinnoh()&&e.ids.includes(412)?'<p class="muted" style="margin:6px 0 10px">ミノムッチは 2ひき。しんかの まえに、2ひきとも この タマゴから かえるよ。</p>':''}<div class="egg-rarity-list">${EGG_RARITIES.map((r,rank)=>{const ids=e.ids.filter(id=>rarity(i,id,e)===rank);if(!ids.length)return '';return `<details class="egg-rarity egg-${r.className}"><summary><span class="egg-rarity-title">${r.title}</span><span class="egg-rarity-count">${ids.filter(eggObtained).length}/${ids.length}しゅるい</span></summary><div class="egg-rarity-content">${ids.map(id=>`<div class="egg-species ${eggObtained(id)?'egg-obtained':''}"><span>${esc(name(id))}${isSinnoh()&&id===412?'（2ひき）':''}</span><span>${isSinnoh()&&id===412?sinnohBurmyCount()+'/2ひき':eggObtained(id)?'✓ ゲットずみ':'まだ'}</span></div>`).join('')}</div></details>`}).join('')}</div>
+ ${isSinnoh()&&e.ids.length===1?'<p class="muted">この タマゴから かえる ポケモンは 1しゅるいだよ。</p>':''}${isSinnoh()&&e.ids.includes(412)?'<p class="muted" style="margin:6px 0 10px">ミノムッチは 2ひき。しんかの まえに、2ひきとも この タマゴから かえるよ。</p>':''}<div class="egg-rarity-list">${EGG_RARITIES.map((r,rank)=>{const ids=e.ids.filter(id=>rarity(i,id,e)===rank);if(!ids.length)return '';return `<details class="egg-rarity egg-${r.className}"><summary><span class="egg-rarity-title">${r.title}</span><span class="egg-rarity-count">${ids.filter(eggObtained).length}/${ids.length}しゅるい</span></summary><div class="egg-rarity-content">${ids.map(id=>`<div class="egg-species ${eggObtained(id)?'egg-obtained':''}"><span>${esc(name(id))}${isSinnoh()&&id===412?'（2ひき）':''}</span><span>${isSinnoh()&&id===412?sinnohBurmyCount()+'/2ひき':eggObtained(id)?'✓ ゲットずみ':'まだ'}</span></div>`).join('')}</div></details>`}).join('')}</div>
  <button class="btn ${locked||done?'alt':''} wide" style="margin-top:12px" ${locked||done?'disabled':''} onclick="${hatchAction}(${i})">${locked?'🔒 まだ かいほうされていない':done?'✅ コンプずみ':'🥚 このタマゴを かえす'}</button></div>`;
 }
 function johtoEggCard(e,i,unlock){return sharedEggCard(e,i,unlock,{
@@ -2879,16 +2879,17 @@ const SIN=(()=>{
  const spears=[{key:'dialga',id:483,city:'やりのはしら',type:'はがね・ドラゴン',lv:43},{key:'palkia',id:484,city:'やりのはしら',type:'みず・ドラゴン',lv:44}].map(e=>({...e,name:names[e.id],team:[e.id],before:'くうきが ふるえる。でんせつの ポケモンが たちふさがった！',after:'でんせつの ポケモンが みとめてくれた！'}));
  const story=[gyms[0],mars,...gyms.slice(1,7),cyrus,...spears,gyms[7],...league];
  const levels=[10,15,20,25,30,35,40,45];
+ // [ずかん番号, レア度（0〜3）, 未入手候補としての抽選重み]
  const eggs=[
- ['はじめの みちの タマゴ',[396,399,403,406,401],[28,23,19,25,5]],
- ['ソノオ・ハクタイの タマゴ',[412,415,417,418]],
- ['ズイと みずべの タマゴ',[420,422,427,431,433]],
- ['だいしつげんの タマゴ',[434,453,451,455,456,441]],
- ['ヨスガの おくりもの タマゴ',[438,439,440]],
- ['ミオの どうくつ タマゴ',[436,449,446,443]],
- ['テンガンざんの タマゴ',[458]],
- ['キッサキの ゆきみち タマゴ',[459]]
- ].map(([name,ids,weights],after)=>({name,ids,idsByRarity:[],weights:weights||ids.map(()=>1),lv:levels[after],after}));
+ ['はじめの みちの タマゴ',[[396,0,28],[399,0,23],[403,1,19],[406,0,25],[401,2,5]]],
+ ['ソノオ・ハクタイの タマゴ',[[412,0,38],[415,1,24],[417,2,10],[418,0,28]]],
+ ['ズイと みずべの タマゴ',[[420,1,20],[422,0,31],[427,0,31],[431,2,12],[433,3,6]]],
+ ['だいしつげんの タマゴ',[[434,0,25],[453,0,25],[451,1,18],[455,2,10],[456,1,17],[441,3,5]]],
+ ['ヨスガの おくりもの タマゴ',[[438,0,48],[439,1,32],[440,2,20]]],
+ ['ミオの どうくつ タマゴ',[[436,0,40],[449,1,30],[446,2,22],[443,3,8]]],
+ ['テンガンざんの タマゴ',[[458,0,100]]],
+ ['キッサキの ゆきみち タマゴ',[[459,0,100]]]
+ ].map(([name,entries],after)=>({name,ids:entries.map(([id])=>id),ranks:Object.fromEntries(entries.map(([id,rank])=>[id,rank])),weights:entries.map(([, ,weight])=>weight),lv:levels[after],after}));
  const giftLines={
  "fossil1": [
   "ずがいの カセキから ズガイドスが よみがえったよ。あたまが じまんでね、さっきから かべに あたまを ごつん、ごつん！",
@@ -3074,7 +3075,7 @@ function renderSinnohStory(){
 }
 function renderSinnohEggs(){
  const g=sinnohBadges();
- return sharedEggCollection('シンオウの タマゴ',SIN.eggs,g,eggComplete,(e,i,u)=>sharedEggCard(e,i,u,{rarity:(_,id)=>id===401&&i===0?2:0,level:()=>e.lv,price:()=>10,unlockText:j=>j===0?'はじめから':SIN.gyms[j-1].name+'に かったら かいほう',hatchAction:'hatchSinnoh',complete:eggComplete}));
+ return sharedEggCollection('シンオウの タマゴ',SIN.eggs,g,eggComplete,(e,i,u)=>sharedEggCard(e,i,u,{rarity:(_,id)=>e.ranks[id],level:()=>e.lv,price:()=>10,unlockText:j=>j===0?'はじめから':SIN.gyms[j-1].name+'に かったら かいほう',hatchAction:'hatchSinnoh',complete:eggComplete}));
 }
 function hatchSinnoh(i){if(!isSinnoh()||!state.starter)return toast('さきに パートナーを えらんでね');return sharedHatchEgg(i,{plans:SIN.eggs,unlocked:sinnohBadges(),price:()=>10,level:j=>SIN.eggs[j].lv,weighted:true,region:'sinnoh'})}
 function sinnohEligible(e){
