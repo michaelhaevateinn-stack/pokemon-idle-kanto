@@ -1172,7 +1172,7 @@ function validLoginParty(entries){
  const seen=new Set();
  return entries.slice(0,3).flatMap(p=>{
   const id=p?.id;
-  if(!Number.isInteger(id)||id<1||id>386||seen.has(id))return [];
+  if(!Number.isInteger(id)||id<1||(id>649&&!Object.hasOwn(UNOVA_KYUREM_FORMS,id))||seen.has(id))return [];
   seen.add(id);
   return [{id,shiny:p.shiny===true}];
  });
