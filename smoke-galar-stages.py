@@ -1,0 +1,56 @@
+"""Inspect all story, special-battle and move preview layouts in the isolated trial."""
+from pathlib import Path
+import os
+from playwright.sync_api import sync_playwright
+out=Path(os.environ.get("GAL_TEST_DIR","."))
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv("CHROMIUM","/usr/bin/chromium"),args=["--no-sandbox"])
+ p=b.new_page(viewport={"width":320,"height":700},reduced_motion="reduce")
+ p.set_default_timeout(4500)
+ errors=[];network=[]
+ p.on("pageerror",lambda e:errors.append(str(e)))
+ p.on("request",lambda r:network.append(r.url) if r.url.startswith("http") else None)
+ p.goto((out/"Galar-v8-beta3-Offline.html").resolve().as_uri())
+ js=p.evaluate
+ def shot(k):p.screenshot(path=str(out/(k+".png")))
+ try:
+  js("openGalar();chooseSinnohStarter();pickSinnohStarter(810);add(813,10,false);add(816,10,false);state.energy=15;changeTab('story')")
+  for k in range(27):
+   info=js("""async k=>{
+    state.galarStage=k;render();const boss=sinnohCurrent();
+    document.querySelector('.gal-guide').open=true;
+    const entries=[...document.querySelectorAll('.alola-totem-team .poke')];
+    const pics=[...document.querySelectorAll('.gal-icon,.gal-trainer')];
+    for(const pic of pics){pic.loading='eager';await pic.decode()}
+    const missing=pics.filter(pic=>!pic.naturalWidth||!pic.width||!pic.alt).length;
+    return [boss.key,document.documentElement.scrollWidth-innerWidth,missing,
+      entries.length===boss.team.length&&entries.every((el,j)=>el.innerText.includes(name(boss.team[j]))&&el.querySelector('img').src===galarSprite(boss.team[j])),
+      document.querySelector('.gal-prize').innerText.includes(GAL.income[k]+' → '+GAL.income[k+1]),
+      document.body.innerText.includes(boss.before),
+      /undefined|NaN|#undefined/.test(document.body.innerText)];
+   }""",k)
+   assert info[1:]==[0,0,True,True,True,False],info
+   if k in (4,20,26):
+    p.locator(".gal-guide").scroll_into_view_if_needed();shot("guide-"+str(k))
+  print("PASS all 27 stories at width 320, lineup names and icon IDs, dialogue, training guide, next income")
+  js("state.galarStage=27;changeTab('events')")
+  assert js("""async()=>{
+    const list=[...document.getElementById('sinnoh-battle-list').querySelectorAll('img')];
+    await Promise.all(list.map(el=>{el.loading='eager';return el.decode()}));
+    return GAL.special.every(x=>list.some(el=>el.src===galarSprite(x.id)))&&document.documentElement.scrollWidth<=innerWidth;
+  }""")
+  print("PASS 23 special battle portraits")
+  js("openTitle()")
+  for k in p.locator("#preview-max option").evaluate_all("opts=>opts.map(o=>o.value)"):
+   p.select_option("#preview-max",k);p.locator('[onclick="previewMax()"]').click()
+   assert js("""async k=>{
+     const pic=document.querySelector('.gal-star img'),word=document.querySelector('.gal-title strong');await pic.decode();
+     const r=word.getBoundingClientRect();
+     return pic.naturalWidth>0&&word.innerText.includes(GAL_MAX[k][0])&&word.scrollWidth<=word.clientWidth&&r.top>0&&r.bottom<innerHeight;
+   }""",k),k
+   p.locator('.gal-cut button').click()
+  assert not errors and not network,(errors,network)
+  print("PASS 19 move previews, no uncaught errors or remote requests")
+ except Exception:
+  shot("stage-issue");print(errors,network,p.locator("body").inner_text()[:220]);raise
+ finally:b.close()

@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p.set_default_timeout(2300);errors=[];req=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('request',lambda r:req.append(r.url) if r.url.startswith('http') else None)
- p.goto((out/'Galar-v8-beta2-Offline.html').resolve().as_uri())
+ p.goto((out/'Galar-v8-beta3-Offline.html').resolve().as_uri())
  def click(s):p.locator('button[onclick^="'+s+'"]').first.click()
  def shot(s):p.screenshot(path=str(out/(s+'.png')))
  def first(id):p.evaluate("openPoke(own("+str(id)+").uid)")
