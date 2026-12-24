@@ -12,7 +12,7 @@ const merge=(old,patch)=>{
 };
 const snap=()=>({exists:()=>true,data:()=>JSON.parse(localStorage.getItem('mockDoc')||'{}')});
 export const initializeApp=()=>({}),getAuth=()=>({currentUser:user}),getFirestore=()=>({}),GoogleAuthProvider=class{},doc=()=>({}),
-signInWithPopup=()=>{},signInWithRedirect=()=>{},signOut=()=>{},getRedirectResult=async()=>{},
+signInWithPopup=()=>{},signInWithRedirect=()=>{},signOut=()=>{window.signedOut=true},getRedirectResult=async()=>{},
 getDoc=async()=>{if(window.failRead)throw Error('mock read');return snap()},
 setDoc=async(_,patch,options)=>{
  window.writes++;
@@ -45,6 +45,7 @@ with sync_playwright() as pw:
  p.add_init_script("""window.writes=0;Date.now=()=>1800000000000;
  window.readMock=()=>JSON.parse(localStorage.getItem('mockDoc')||'{}');
  const timer=setTimeout;window.setTimeout=(fn,ms,...args)=>timer(fn,ms===1000?80:ms,...args)""")
+ p.on("dialog",lambda d:d.accept())
  js=p.evaluate
  def reload():
   p.goto(entry);p.wait_for_function("cloudReady&&!!window.listener")
@@ -104,6 +105,14 @@ with sync_playwright() as pw:
  assert js("state.energy===432")
  js("window.dispatchEvent(new Event('pagehide'))")
  assert js("readMock().save.energy===432"),'pending save not started before page exit'
- assert not errors,errors
  print('PASS snapshot, pending local change and pagehide flush')
+ p.wait_for_function('!cloudBusy')
+ js("window.listener({metadata:{hasPendingWrites:true},exists:()=>true,data:()=>({save:{...state,energy:123}})})")
+ assert js("state.energy===432")
+ js("window.failWrite=true;state.energy=445;save();cloudLogout()")
+ assert js("cloudDirty&&!logoutPending&&!window.signedOut&&state.energy===445&&readMock().save.energy===432")
+ js("window.failWrite=false;cloudLogout()")
+ assert js("!cloudDirty&&!logoutPending&&window.signedOut&&readMock().save.energy===445")
+ print('PASS ignore pending snapshots, prevent logout on failed save, allow logout after retry')
+ assert not errors,errors
  browser.close()

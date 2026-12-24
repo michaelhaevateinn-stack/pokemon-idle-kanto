@@ -28,6 +28,13 @@ for(const b of [...GAL.story,...GAL.special])for(const id of b.team){
 }
 const initial=state.energy;hatchSinnoh(1);assert.equal(state.energy,initial);
 stamp+=3600000;earn();assert.equal(state.energy,101);
+// Reload, switch away for two hours and return at the same timestamp.
+resume();assert.equal(state.energy,101);
+openAlola();const alolaWallet=state.energy,alolaRate=currentIncome();
+stamp+=2*3600000;openGalar();assert.equal(state.energy,103);
+assert.equal(state.regions.alolaSave.energy,alolaWallet+alolaRate*2);
+resume();earn();save();assert.equal(state.energy,103);
+console.log('Idle income for two regions, reload and repeated save PASS');
 function collect(){
  for(const [i,e] of GAL.eggs.entries()){
   if(i>sinnohStage())continue;
@@ -66,8 +73,12 @@ for(const [index,b] of GAL.story.entries()){
   const a=activeMon('allies'),e=activeMon('enemies'),i=a.moves.findIndex(m=>m.power);
   assert.ok(i>=0);const hp=e.hp;await playerAttack(i);assert.ok(e.hp<hp);
  }
+ const wallet=state.energy;stamp+=3600000;
  for(const enemy of battle.enemies)enemy.hp=0;
  assert.equal(endCheck(),true);assert.equal(battle,null);assert.equal(sinnohStage(),index+1);
+ assert.equal(state.energy,wallet+GAL.income[index]+b.lv*10+(b.bonusEnergy||0),'old rate at '+b.key);
+ const paid=state.energy;stamp+=3600000;earn();earn();
+ assert.equal(state.energy,paid+GAL.income[index+1],'new rate at '+b.key);
  assert.equal(currentIncome(),GAL.income[index+1]);
  if(index===4)assert.equal(state.galarSoup,3);
  if(index===20){assert.equal(state.hallOfFame.team.length,3);assert.match(hallRecordHtml(),/ガラル でんどういり/)}
@@ -121,7 +132,7 @@ for(const id of [888,889]){
 galarRide(10193);assert.equal(galarForm(own(898)),10193);
 galarRide(10194);assert.equal((await fighter(898,90,own(898).uid)).id,10194);
 resume();assert.equal(state.galarMax.length,18);assert.equal(sinnohStage(),27);
-const energy=state.energy;openAlola();assert.equal(state.energy,345);assert.equal(state.seen.length,0);
+const energy=state.energy;openAlola();assert.equal(state.energy,245+100*(1+2+2*GAL.story.length));assert.equal(state.seen.length,0);
 stamp+=2*3600000;openGalar();assert.equal(state.energy,energy+260);
 assert.equal(galarForm(own(898)),10194);assert.ok(own(888).crowned);
 assert.equal(sinnohNoticeCount(),0);

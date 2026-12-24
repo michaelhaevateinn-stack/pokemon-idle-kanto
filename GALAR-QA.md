@@ -1,4 +1,4 @@
-# ガラル編 v8.0.0-beta.3
+# ガラル編 v8.0.0-beta.4
 
 v7.17.38 の bc51db3 をベースにした試遊用ブランチです。本番配信はしていません。
 
@@ -7,6 +7,16 @@ v7.17.38 の bc51db3 をベースにした試遊用ブランチです。本番�
 - キョダイレイド14戦の勝利報酬はダイスープだけ。カブ戦で3個、修行で1個を追加し、18種に1個ずつ使えます。ホームの「もちもの」から使用します。
 - 剣と盾は勝利後に「もちもの」から装備。バドレックスの乗り換えは両馬の加入後、育成画面から。乗り換え時は技をおまかせに戻します。
 - 種族値とレベル技のデータは既存の開発用 PokéAPI CSV のバージョングループ20を使用。現行データの種族値を採用しています。使用可能な通常技と効果は既存の戦闘エンジンに従います。
+
+## beta.4 の変更と検証
+
+- 保存後１秒間ほかの端末からの更新も無視していたため、直後の編集が画面に届かない場合がありました。Firebase の保留中フラグで自端末の未確定の書き込みを区別します。２つのブラウザープロファイルで、短い間隔で交互に編集したときの反映を確認しました。戦闘中や未保存の変更がある間は従来通り外部の変更を適用しません。両端末が同時に編集したときの自動マージはありません。
+- ログアウト時に未保存の変更があれば送信を待ち、失敗した場合はログアウトを止めます。送信時はログイン中のユーザーと保存先の一致を確認します。セッション内に読み込んだ画像はログアウト時に解放します。
+- ガラルの育成画面から、進化可能なレベルまたはレベル上限まで、最大５レベル分をまとめて上げられます。費用は１段ずつ上げる場合と同額です。剣・盾の装備と乗り換え後の姿をホームや交代画面にも反映します。
+- 「おまかせ」の技を選択画面と実戦で統一しました。キョダイ技に必要なタイプと現在の選択状況を表示し、手動選択から「おまかせ」に戻せます。ウーラオスの２通りも表示します。図鑑108種と強化形態４通りについて11段階のレベルで1,232組を検査しました。
+- 「がぞうの せってい」で仲間108枠、トレーナー21枠、キョダイ技23枠、敵と別形態81枠のファイル名と登録状況を確認できます。背面・色違いなどの追加画像は個別の枚数として数えます。リポジトリと提供済みの関連アーカイブ６件を調べた範囲で、ガラルの正式画像や承認済みのBGMは確認できませんでした。試遊版は代替表示・無音です。試遊データの保存先は本番および beta.3 と別です。
+- 全27戦の前後で１時間ずつ時計を進め、勝利前後の時給、勝利報酬、再読込、地方移動時の収益の区別を確認しました。下記の６通りの通常収支も再実行し、beta.3 と同じ結果でした。
+- Chromium で通常版の46画面に加え、試遊版の19場面で横幅超過、画像の読み込み、未定義の数値などを検査。個別の場面はテスト用の進行状態も使います。別途、試遊版のタイトルから追加ポケエネを受け取り、御三家の選択、育成、ホップ戦、再読込、プレゼント受取、再読込までボタンで進め、外部通信がないことを確認しました。実機・他のブラウザーや全ての画面の組み合わせは未検証です。
 
 ## beta.3 の変更
 
@@ -62,6 +72,7 @@ node smoke-kalos.cjs
 node smoke-galar.cjs
 node smoke-galar-turns.cjs
 node smoke-galar-effects.cjs
+node smoke-galar-loadouts.cjs
 for starter in 810 813 816
 do
   node smoke-galar-economy.cjs "$starter"
@@ -72,14 +83,35 @@ GAL_TEST_DIR=/tmp/galar-qa python build-galar-preview.py
 CHROMIUM=/path/to/chromium GAL_TEST_DIR=/tmp/galar-qa python smoke-galar-preview.py
 CHROMIUM=/path/to/chromium GAL_TEST_DIR=/tmp/galar-qa python smoke-galar-stages.py
 CHROMIUM=/path/to/chromium GAL_TEST_DIR=/tmp/galar-qa python smoke-galar-browser.py
+CHROMIUM=/path/to/chromium GAL_TEST_DIR=/tmp/galar-qa python smoke-galar-screens.py
+CHROMIUM=/path/to/chromium GAL_TEST_DIR=/tmp/galar-qa python smoke-galar-entry.py
 ```
 
 - smoke-galar は一部の勝敗をテスト側で設定し、全種取得、進化、再受取防止、地方間移動、時給、形態、スープ、交代・道具を確認します。
 - smoke-galar-turns は仮想時計で育成資金をため、レベル上限まで育てた御三家で全50戦を実際の戦闘処理で進めます。通常プレイの所要時間や推奨レベルの難度は未評価です。
 - ブラウザー検証には Python の playwright と Chromium、旧版のコミット bc51db3 が必要です。新規プロファイルでゲームの URL にローカル版の index.html を返し、Firebase モジュールをテスト専用の保存処理に置換します。外部リクエストは遮断します。ホップ戦はテスト用に味方の攻撃力を上げ、レイドはテスト専用データで開始します。
 
+### Firebase エミュレーターによる追加検証
+
+ローカル専用のデモプロジェクトとテスト用の所有者ルールを使います。qa 内の設定は本番配信用ではありません。実行時に HTML 内の Firebase 接続先をテスト用に差し替え、認証と保存はループバックアドレスのみに制限します。静的な Google API スクリプトは初回に取得します。実際のアカウント情報は使いません。Node.js 24、Java 21、Python Playwright と Chromium で確認しました。
+
+```sh
+export ROOT="$PWD" GAL_EMULATOR_DIR="$(mktemp -d)" CHROMIUM=/path/to/chromium
+cp qa/firebase.json qa/firestore.rules "$GAL_EMULATOR_DIR/"
+(
+  cd "$GAL_EMULATOR_DIR" || exit 1
+  unset GOOGLE_APPLICATION_CREDENTIALS GCLOUD_PROJECT GOOGLE_CLOUD_PROJECT FIREBASE_TOKEN
+  export FIREBASE_EMULATORS_PATH="$PWD/cache" XDG_CONFIG_HOME="$PWD/config" CI=true
+  npm install --no-audit --no-fund firebase@11.10.0 firebase-tools@14.27.0 esbuild@0.25.12
+  node_modules/.bin/firebase emulators:exec --project demo-galar-beta4 --only auth,firestore 'cd "$ROOT" && python -u smoke-galar-emulator.py'
+)
+```
+
+Google プロバイダーの模擬ポップアップ、新規作成、ガラル開始と再読込、２プロファイルの往復反映、テスト枠からのプレゼント、編集直後のログアウトと復帰、別アカウントとの分離に成功しました。保存障害の再試行や失敗時のログアウト中止は模擬ストレージで確認しています。
+
 ## 本番配信前の確認事項
 
 - ガラルの画像は自作の代替アイコンです。提供された画像がそろってから差し替えと表示確認が必要です。音源は未登録でガラルは無音です。
 - キョダイ技は1戦1回の独自ルールです。PPのない戦闘でのキョダイゲンスイは、選んだ技を次のターンだけ封じます。交代時の設置ダメージでは最低1 HP残します。威力や効果に簡略化があります。
-- 実際の Google ログイン、複数端末でのクラウド同期、既存プレイヤーのセーブ、GitHub Pages への配信は試していません。
+- 隔離した検証用 Firebase プロジェクトに本番相当のルールと承認済みのテストアカウントを用意し、Google ログイン、ポップアップ制限時のリダイレクト、実機２台での交互保存・同時編集・切断復帰、別アカウントとの分離を確認してください。通常利用者のデータは使用していません。
+- 正式画像の差し替えと上記の確認が済むまでは開発ブランチで保持します。GitHub Pages の配信内容は v7.17.38 と同一です。

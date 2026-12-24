@@ -14,7 +14,7 @@ with sync_playwright() as pw:
   if r.request.url==entry:r.fulfill(status=200,body=HTML,content_type='text/html; charset=UTF-8')
   elif r.request.url.startswith('https://www.gstatic.com/firebasejs/'):
    js="""
-export const initializeApp=()=>({}),getAuth=()=>({}),getFirestore=()=>({}),GoogleAuthProvider=class{},doc=()=>({}),
+export const initializeApp=()=>({}),getAuth=()=>({currentUser:{uid:'fixture'}}),getFirestore=()=>({}),GoogleAuthProvider=class{},doc=()=>({}),
 signInWithPopup=()=>{},signInWithRedirect=()=>{},signOut=()=>{},getRedirectResult=async()=>{},
 getDoc=async()=>({exists:()=>true,data:()=>({save:JSON.parse(localStorage.getItem('qa')||'null')})}),
 setDoc=async(_,value)=>localStorage.setItem('qa',JSON.stringify(value.save)),

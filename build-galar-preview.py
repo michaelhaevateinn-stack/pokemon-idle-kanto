@@ -13,12 +13,12 @@ s=s.replace("function rememberLoginParty(){","function rememberLoginParty(){retu
 s=s.replace("if(!cloudReady||cloudApplying)return;\n cloudDirty=true;clearTimeout(cloudTimer);cloudTimer=setTimeout(syncSave,800);","if(!cloudReady||cloudApplying)return;\n savePreview();")
 s=s.replace('function renderTitle(){','function normalTitle(){')
 s=s.replace('function renderSettings(){','function normalSettings(){')
-s=s.replace('v8.0.0-beta.3','v8.0.0-beta.3 試遊版')
+s=s.replace('v8.0.0-beta.4','v8.0.0-beta.4 試遊版')
 s=s.replace("try{apiCache=JSON.parse(localStorage.getItem(CACHE)||'{}')}catch{}",'')
 s=s.replace("try{cryEnabled=localStorage.getItem('idle-cry-enabled')!=='0'}catch(e){}",'')
 s+="""
 <script>
-const previewKey='idle-adventure-galar-8-beta3-local-only';
+const previewKey='idle-adventure-galar-8-beta4-local-only';
 let previewMemory=false;
 function savePreview(){
  try{localStorage.setItem(previewKey,JSON.stringify(state));previewMemory=false}
@@ -31,7 +31,7 @@ function previewMax(){
 }
 function renderTitle(){
  const forms=GAL.maxIds.flatMap(id=>galarMaxFor({id}));
- return `<div class="title-world"><div class="title-emblem">⚔️</div><h1>ガラルちほう</h1><p>ポケモン放置冒険 · v8.0.0-beta.3</p><span class="title-bw2">オフライン 試遊版</span></div>
+ return `<div class="title-world"><div class="title-emblem">⚔️</div><h1>ガラルちほう</h1><p>ポケモン放置冒険 · v8.0.0-beta.4</p><span class="title-bw2">オフライン 試遊版</span></div>
  <div class="card"><h2>🏟️ スタジアムへ ようこそ！</h2><p>だい８しょうの ぼうけん。10にんの ジムリーダーと たたかって チャンピオンを めざそう！</p><p>ずかん ${galarDexCount()} / 108　しょうり ${sinnohStage()} / 27</p>
  <button class="btn wide" onclick="openGalar()">${state.starter?'ぼうけんを つづける':'ぼうけんを はじめる'} ▶</button></div>
  <div class="card"><h2>🎬 えんしゅつを みる</h2>
@@ -52,4 +52,4 @@ window.addEventListener('pagehide',savePreview);
 </script></body></html>
 """
 assert 'firebase-app.js' not in s and 'savePreview();' in s and 'function normalTitle()' in s
-(out/'Galar-v8-beta3-Offline.html').write_text(s,encoding='utf-8')
+(out/'Galar-v8-beta4-Offline.html').write_text(s,encoding='utf-8')
