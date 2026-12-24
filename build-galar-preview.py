@@ -52,4 +52,8 @@ window.addEventListener('pagehide',savePreview);
 </script></body></html>
 """
 assert 'firebase-app.js' not in s and 'savePreview();' in s and 'function normalTitle()' in s
-(out/'Galar-v8-beta5-Offline.html').write_text(s,encoding='utf-8')
+if os.getenv('GAL_PRIVATE_DIR'):
+    from private_galar import build_private
+    build_private(s,os.environ['GAL_PRIVATE_DIR'],out)
+else:
+    (out/'Galar-v8-beta5-Offline.html').write_text(s,encoding='utf-8')

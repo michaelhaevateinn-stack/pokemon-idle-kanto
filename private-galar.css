@@ -1,0 +1,30 @@
+/* Supplied full-size artwork and pixel trainer portraits have different scaling needs. */
+body img[src^="blob:"]:not(.gal-trainer){image-rendering:auto!important;object-fit:contain}
+body img.gal-trainer{image-rendering:pixelated!important;object-fit:contain!important}
+.gal-intro .gal-star img.gal-trainer{width:min(62vw,41vh,220px);height:min(62vw,41vh,220px)}
+.gal-cut .gal-star img{width:min(96vw,54vh);height:min(96vw,54vh)}
+.gal-cut .gal-star{inset:20% 0 26%}
+.gal-cut .gal-title strong{font-size:clamp(16px,min(6.8vw,4.4vh),39px)}
+@media(orientation:landscape) and (max-height:530px){
+ .gal-cut .gal-star img,.gal-intro .gal-star img.gal-trainer{height:48vh;width:48vh}
+}
+#private-mixer{display:flex;align-items:center;gap:10px;width:calc(100% - 26px);max-width:490px;margin:10px auto 0;padding:6px 8px 6px 13px;border-radius:18px;background:#133659;color:#fff;box-shadow:0 3px 0 #123c6433}
+#private-mixer button{font:inherit;font-size:12px;color:inherit;background:none;border:0;font-weight:800;padding:8px 0}
+#private-mixer #gal-track{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:left}
+#private-mixer #gal-track:before{content:'♫';color:#8cf1d0;margin-right:7px}
+#private-mixer #gal-volume{width:30%;min-width:65px;accent-color:#72e6cc}
+#private-mixer #gal-mute{background:#31557d;padding:8px 10px;border-radius:12px;min-width:54px}
+#gal-mute[aria-pressed="true"]{color:#ffdf7f}
+.title-world.private-title{padding:18px 12px 16px;overflow:hidden;position:relative;background:radial-gradient(ellipse 88% 66% at 50% 100%,#88dfb8,#65ace200),linear-gradient(140deg,#11335d,#0879ba 66%,#259ed9)}
+.private-title h1{font-size:clamp(26px,7.2vw,38px);line-height:1.15;margin:7px 0 3px;letter-spacing:.04em}
+.private-title p{font-size:13px;margin:6px 0 0;color:white}
+.gal-partners{display:flex;justify-content:center;align-items:flex-end;position:relative;margin:9px 0 0}
+.gal-partners:before{content:'';position:absolute;inset:77% 5% 0;border-radius:50%;background:#11426e42;box-shadow:0 0 0 4px #eaf8ff66}
+.gal-partners img.gal-icon{width:32%;height:auto;max-width:128px;position:relative;filter:drop-shadow(0 4px 4px #132a5466)}
+.gal-partners img.gal-icon:nth-child(2){width:36%;max-width:145px}
+.private-note{overflow-wrap:anywhere;font-size:12px;line-height:1.7;color:#31516e}
+.battle-sound-row{font-size:12px;color:#11365a;justify-content:flex-start}
+.battle-sound-row span{margin-left:auto;color:#2a4a60;text-align:right}
+#gal-fight-mute{color:#143b5c;padding:8px 10px;background:#fff;border:1px solid #76b0dc;border-radius:12px;font-size:12px;font-weight:750;white-space:nowrap}
+.battle-sound-row b{white-space:nowrap}
+@media(max-width:360px){.battle-sound-row span{display:none}}
