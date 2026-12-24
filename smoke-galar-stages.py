@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  errors=[];network=[]
  p.on("pageerror",lambda e:errors.append(str(e)))
  p.on("request",lambda r:network.append(r.url) if r.url.startswith("http") else None)
- p.goto((out/"Galar-v8-beta4-Offline.html").resolve().as_uri())
+ p.goto((out/"Galar-v8-beta5-Offline.html").resolve().as_uri())
  js=p.evaluate
  def shot(k):p.screenshot(path=str(out/(k+".png")))
  try:

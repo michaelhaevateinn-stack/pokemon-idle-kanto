@@ -4,7 +4,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 out=Path(os.getenv('GAL_TEST_DIR','.'))
-entry=(out/'Galar-v8-beta4-Offline.html').resolve().as_uri()
+entry=(out/'Galar-v8-beta5-Offline.html').resolve().as_uri()
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
  p=browser.new_page(viewport={'width':350,'height':804},locale='ja-JP',service_workers='block')

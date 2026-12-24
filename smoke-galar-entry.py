@@ -10,7 +10,7 @@ with sync_playwright() as w:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('request',lambda r:req.append(r.url) if r.url.startswith('http') else None)
  p.add_init_script("const original=setTimeout;window.setTimeout=(fn,ms,...args)=>original(fn,Math.min(55,ms),...args)")
- p.goto((out/'Galar-v8-beta4-Offline.html').resolve().as_uri())
+ p.goto((out/'Galar-v8-beta5-Offline.html').resolve().as_uri())
  def click(s):p.locator('[onclick^="'+s+'"]:visible').first.click()
  try:
   click('state.energy+=10000');click('openGalar');click('chooseSinnohStarter');click('pickSinnohStarter(813)')
