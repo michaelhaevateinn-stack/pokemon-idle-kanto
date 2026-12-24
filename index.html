@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=icon1"><link rel="icon" type="image/svg+xml" href="./home-icon.svg?v=icon1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123c51"><title>ポケモン放置冒険 v8.0.0-beta.1</title><style>
+<!doctype html><html lang="ja"><head><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=icon1"><link rel="icon" type="image/svg+xml" href="./home-icon.svg?v=icon1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123c51"><title>ポケモン放置冒険 v8.0.0-beta.2</title><style>
 .mega-roster-badge{display:block;max-width:100%;margin:5px auto 1px;padding:3px 5px;border-radius:8px;background:#eeeaff;color:#51427c;font-size:.65rem;font-weight:800;line-height:1.25;text-align:center;overflow-wrap:anywhere}
 .mega-roster-badge[data-mega-state="ready"]{background:#ffeec4;color:#6d3a00;border:1px solid #e9c168}
 .swap-incoming .mega-roster-badge{display:inline-block;text-align:left}
@@ -291,14 +291,56 @@ html,body,main,button,a,[role="button"],[onclick]{touch-action:manipulation}
 .gal-arena{background:radial-gradient(ellipse at 40% 140%,#068ab9 15%,transparent 74%),linear-gradient(145deg,#08163b,#8d245f);color:white;border:2px solid #b3d9fd}
 .gal-arena h2{display:block;width:fit-content;background:#ffdf80;color:#4b3212;margin:.45rem 0}
 .gal-wall{display:block;color:#902063}
-.gal-cut{position:fixed;inset:0;z-index:2600;background:radial-gradient(ellipse at 50% 72%,#ffceaa 1%,#d7216d 29%,#4b155b 55%,#140f36 90%);display:grid;place-items:center;overflow:hidden;pointer-events:none;text-align:center;color:white}
-.gal-cut:before,.gal-cut:after{content:'';position:absolute;inset:65% -25% -20%;border-radius:50% 50% 0 0;border-top:9px solid #ffdc94;background:radial-gradient(circle,#ffddc3 1.4px,transparent 1.6px) 0 0/13px 9px,#24133d;transform:rotate(-6deg)}
-.gal-cut:after{inset:81% -40% -30%;background:linear-gradient(#50216d,#140f36);transform:rotate(4deg)}
-.gal-cut>div{position:relative;z-index:1;display:grid;justify-items:center;gap:3vh;font-weight:900;font-size:clamp(18px,5vw,38px);text-shadow:1px 3px 7px #220a32}
-.gal-cut img{width:min(78vw,53vh);height:auto;filter:drop-shadow(0 0 15px #ffd0d2);animation:gal-rise .8s cubic-bezier(.14,.94,.25,1.18) both}
-.gal-cut strong{background:#271645e0;padding:12px 20px;border-block:3px solid #ffcce3;transform:skew(-7deg);font-size:clamp(23px,6.5vw,53px)}
-@keyframes gal-rise{from{transform:translateY(40%) scale(.13)}to{transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.gal-cut img{animation:none}}
+.gal-stage{position:fixed;inset:0;z-index:2600;overflow:hidden;isolation:isolate;text-align:center;color:white;cursor:pointer;user-select:none;background:radial-gradient(ellipse at 50% 63%,#fff4c7 0,#ff9399 17%,#f33172 36%,#811752 54%,#330e44 72%,#130d31);--beam:#ff76ce;font-weight:900}
+.gal-intro{background:radial-gradient(ellipse at 50% 63%,#fffae4 0,#60e4ff 27%,#3d70f7 47%,#2b2465 72%,#130d31);--beam:#85f5ff}
+.gal-final{background:radial-gradient(ellipse at 50% 63%,#fffbb1,#ff9c53 29%,#b05079 48%,#3d195e 70%,#160e30);--beam:#ffce73}
+.gal-stage button{position:absolute;bottom:max(2vh,env(safe-area-inset-bottom));right:4vw;border:none;color:white;background:#16103099;font:inherit;font-size:clamp(12px,2vh,16px);padding:.45em .9em;border-radius:20px;cursor:pointer}
+.gal-vortex{position:absolute;left:50%;top:33%;width:155vmax;height:155vmax;transform:translate(-50%,-50%) scaleY(.46);opacity:.82}
+.gal-vortex:after,.gal-vortex:before{position:absolute;content:"";inset:0;background:repeating-conic-gradient(from -3deg,transparent 0 8deg,#ffbed937 9deg,transparent 11deg 20deg);border-radius:50%;animation:gal-spin 16s linear infinite}
+.gal-vortex:after{inset:19%;border:4vmin solid var(--beam);border-width:1vh 0 3vh;box-shadow:0 0 20px var(--beam),inset 0 0 40px var(--beam);background:repeating-radial-gradient(ellipse,#65113900 0 41px,#210f3860 47px,#fff2 62px,transparent 74px);transform:rotate(-9deg);animation:none}
+.gal-arena-seats,.gal-turf{position:absolute;inset:57% -50% -30%;border-radius:50%;box-shadow:0 -4px 0 #fff,0 -8px 0 var(--beam),0 -12px 18px var(--beam);background:repeating-linear-gradient(0deg,#a35ffa66 0 1px,#210e49 2px 8px,transparent 9px 36px),radial-gradient(circle,#ffda8f 1px,transparent 2px) 0 0/15px 12px,radial-gradient(circle,#9cd6ff 1.3px,transparent 2px) 6px 2px/13px 8px,#321856}
+.gal-towers i{position:absolute;left:calc(50% + var(--dir)*40vw);top:47%;width:clamp(45px,13vw,135px);height:30vh;background:linear-gradient(90deg,transparent 44%,#291d47 45% 55%,transparent 56%);transform:translateX(-50%) rotate(calc(12deg * var(--dir)))}
+.gal-towers i:before,.gal-towers i:after{position:absolute;content:"";left:0;right:0;top:0}
+.gal-towers i:before{height:16%;border-radius:8%;background:radial-gradient(circle,white 0 34%,#fff8d966 43%,transparent 70%) 0 0/20% 33%,#624576;box-shadow:0 0 19px white}
+.gal-towers i:after{height:67vh;transform-origin:50% 4%;transform:rotate(calc(53deg * var(--dir)));background:linear-gradient(#fff8,transparent 90%);clip-path:polygon(0 0,100% 0,245% 100%,-145% 100%)}
+.gal-turf{inset:72% -30% -40%;background:radial-gradient(ellipse at 50% 15%,#fff5 7%,#fff7 7.5%,transparent 8% 16%,#fffc 16.4%,transparent 17%),linear-gradient(#361443,#16112f 40%)}
+.gal-score,.gal-title{position:absolute;inset:7% 0 auto;line-height:1.34;letter-spacing:.08em;text-shadow:0 2px 6px #220a32}
+.gal-score b{display:block;font-size:clamp(20px,min(8vw,5vh),56px);font-style:italic}
+.gal-stage small{font-weight:800;font-size:clamp(12px,min(4.6vw,2.4vh),25px);color:#fff}
+.gal-star{position:absolute;inset:20% 0 29%;display:grid;place-items:center;animation:gal-rise .73s cubic-bezier(.18,.82,.24,1.19) both}
+.gal-star img{position:absolute;width:min(105vw,65vh);height:min(105vw,65vh);image-rendering:auto;object-fit:contain;filter:drop-shadow(0 0 4px white) drop-shadow(0 0 18px var(--beam))}
+.gal-intro .gal-star img{width:min(77vw,49vh);height:min(77vw,49vh)}
+.gal-rings{position:absolute;inset:53% -10% 27%;border-radius:50%;border-bottom:1.2vh solid #fff;box-shadow:0 7px 0 var(--beam),0 19px 32px #f9348f;transform:rotate(-8deg);animation:gal-ring 1.35s ease-out both}
+.gal-title{inset:auto -3% 11%;background:#1b123ce8;transform:rotate(-3deg);padding:1.4vh 0 2vh;border-block:3px solid var(--battle-move-fill,#ffed8a);box-shadow:0 5px 0 var(--battle-move-border,#ee5179);animation:gal-slam .35s .22s ease-out both}
+.gal-title small{border-radius:12px;background:var(--battle-move-fill,#ffed8a);color:#171139;padding:2px .9em;text-shadow:none;letter-spacing:.02em}
+.gal-title strong{display:block;white-space:nowrap;font-size:min(7.6vw,6.7vh,64px);color:white;margin-top:.25em;letter-spacing:.01em;font-style:italic;text-shadow:2px 3px var(--battle-move-border,#bf4672)}
+.gal-crystal{position:absolute;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 6px #d938d6)}
+.gal-split{animation:gal-crack .25s 2 alternate}
+.gal-shards{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none}
+.gal-shards i{position:absolute;width:19%;height:27%;clip-path:polygon(4% 0,99% 17%,53% 99%);background:linear-gradient(60deg,#852cba 0 35%,#fff 36% 48%,#ed8cfa 49%);animation:gal-fracture .9s ease-out both}
+.gal-shards b{position:relative;color:white;background:#68248d;white-space:nowrap;border:2px solid #f8c8ff;padding:.3em .5em;border-radius:6px;transform:rotate(-8deg);animation:gal-slam .2s both}
+@keyframes gal-spin{to{transform:rotate(360deg)}}
+@keyframes gal-rise{from{transform:translateY(20%) scale(.16);opacity:.55}}
+@keyframes gal-slam{from{translate:90% 0;opacity:0}}
+@keyframes gal-ring{from{scale:.1}70%{scale:1.2}to{scale:1.6;opacity:.2}}
+@keyframes gal-crack{to{filter:brightness(2);opacity:.3;transform:scale(1.09)}}
+@keyframes gal-fracture{from{transform:rotate(var(--angle)) translateY(24px)}to{transform:rotate(var(--angle)) translateY(var(--range)) rotate(110deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gal-stage *,.gal-stage *:before,.gal-split,.gal-shards *{animation:none!important}}
+
+@media(min-aspect-ratio:3/4){
+ .gal-stage .gal-star img{width:51vh;height:51vh}
+ .gal-score{top:4%}
+ .gal-title{bottom:12%;transform:rotate(-1.5deg)}
+ .gal-stage .gal-star{inset:19% 0 31%}
+}
+.gal-art summary{cursor:pointer;font-size:15px;font-weight:800;padding:4px 0}
+.gal-art .small{line-height:1.6;margin:9px 0}.gal-catalog{max-height:230px;overflow:auto;overscroll-behavior:contain}
+.gal-catalog p{padding:6px 0;border-top:1px solid #bcd9ed;font-size:13px;overflow-wrap:anywhere}
+.gal-icon,.gal-trainer{object-fit:contain}
+.gal-art label{cursor:pointer}
+.gal-art label:focus-within{outline:3px solid #207df3}
+.gal-art #galInput{position:absolute;width:1px;height:1px;opacity:0}
+
 
 </style><style>.title-region.sinnoh{background:linear-gradient(145deg,#e7f4fc,#f5ebfa);border-color:#c7daed}.title-region.sinnoh .region-emoji{background:#dcecff}</style><style>.sinnoh-encounter-list{scroll-margin-top:12px}.sinnoh-encounter-row{display:grid;grid-template-columns:clamp(32px,12vw,56px) minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0}.sinnoh-encounter-copy{min-width:0}.sinnoh-encounter-copy .muted{line-height:1.35}.sinnoh-encounter-row .btn{white-space:nowrap}
 .sinnoh-encounter-row--bundle{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
@@ -555,21 +597,153 @@ const GAL=(()=>{
 })();
 
 
-// A local number and type emblem is used until artwork is supplied.
-function galarBadge(label,color='#263668',sub='GALAR',shiny=false){
- const ring=shiny?'#ffe873':'#f0f8ff';
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 100 100"><path fill="${color}" stroke="${ring}" stroke-width="3" d="M50 3 94 22 90 66 50 97 10 66 6 22Z"/><path fill="#fff" opacity=".16" d="M9 23 90 23 13 66Z"/><g font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="${ring}"><text x="50" y="33" font-size="12">${esc(sub)}</text><text x="50" y="63" font-size="${label.length>3?17:23}">${esc(label)}</text></g></svg>`;
- return 'data:image/svg+xml,'+encodeURIComponent(svg).replaceAll("'","%27");
+// Galar artwork is private to this page. Do not add image data to cloud snapshots.
+// Missing portraits use original, type-coloured mechanical mascots, not species art.
+const GAL_ART=new Map(), GAL_ICONS=new Map();
+const GAL_ART_IDS=Object.keys(GAL_DATA.pokemon);
+const GAL_PALETTE={
+ grass:['#48c887','#a0f34c','#0e695d'],fire:['#ff6043','#ffcc41','#b22546'],
+ water:['#339cf5','#6eecff','#3546b2'],electric:['#ffbd0b','#fff69a','#bc5c18'],
+ flying:['#879aec','#c8fbff','#47458e'],psychic:['#ed548f','#ffd99a','#7c2a8c'],
+ ice:['#5fd6ea','#eefeff','#236fa2'],fighting:['#db5741','#ffb069','#803152'],
+ poison:['#aa63dd','#fa9ef1','#5c3085'],ghost:['#6655bd','#a5ffff','#3e286d'],
+ steel:['#8fadc5','#dffaff','#394d73'],ground:['#dc9259','#ffe59d','#99532c'],
+ rock:['#b19972','#f6db95','#6f4d37'],bug:['#92bc38','#dfef67','#3f724b'],
+ dragon:['#5966eb','#ff8886','#3c2b9d'],fairy:['#ff97c4','#fff7cc','#ab4677'],
+ dark:['#685480','#fe948e','#302948'],normal:['#bf9786','#ffe7bf','#71475b']
+};
+const GAL_TRAINERS={'カセキけんきゅうか':'fossil','クララ':'klara','そだてやさん':'nursery'};
+for(const b of GAL.story)if(!b.wild)GAL_TRAINERS[b.name.split('（')[0]]??=b.key;
+const galarTrainerKey=who=>GAL_TRAINERS[who.split('（')[0]]||'guide';
+function galarSymbol(key,body){
+ if(!GAL_ICONS.has(key)){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 120 120">${body}</svg>`;
+  GAL_ICONS.set(key,'data:image/svg+xml,'+encodeURIComponent(svg).replaceAll("'","%27"));
+ }
+ return GAL_ICONS.get(key);
 }
-function galarSprite(id,shiny){
- const t=GAL_DATA.pokemon[id]?.types[0]||'normal';
- const color=OWNED_TYPE_COLORS[t]||'#263668';
- return galarBadge(String(GAL.numbers[id]||id).padStart(3,'0'),color,TYPE_JP[t],shiny);
+function galarCompanion(id,shiny=false){
+ const key='unit-'+id+(shiny?'-shine':'');
+ if(GAL_ICONS.has(key))return GAL_ICONS.get(key);
+ const [t,u]=GAL_DATA.pokemon[id]?.types||['normal'];
+ const [base,glint,depth]=GAL_PALETTE[t]||GAL_PALETTE.normal;
+ const c=shiny?'#f6cb47':base,h=shiny?'#fff8be':glint,d=shiny?'#ad5e2a':depth;
+ const seed=(GAL_ART_IDS.indexOf(String(id))+1)*73, accent=shiny?glint:GAL_PALETTE[u]?.[0]||['#fff2b4','#81f3ff','#ffc270','#fa9daf'][seed%4];
+ const ink='#192544', shape=seed%5;
+ const tier=GAL.parents[GAL.parents[id]]?2:GAL.parents[id]?1:0;
+ const crest=[
+  'M46 39 Q37 18 48 8 L61 25 76 11 74 39Z',
+  'M48 35 41 20 53 26 60 4 68 26 81 18 73 38Z',
+  'M54 34 Q44 11 64 6 L59 17 Q75 9 81 14 L65 35Z',
+  'M47 38 39 14 55 20 60 30 67 19 81 14 73 39Z',
+  'M46 34 Q44 10 60 8 Q75 8 75 34Z',
+  'M51 35 45 26 60 5 75 26 69 35Z'
+ ][seed%6];
+ const fins=[
+  'M38 44 14 20 13 47 31 63Z',
+  'M31 63 6 55 14 40 10 29 35 41Z',
+  'M34 60 Q-1 49 10 29 Q29 24 37 50Z',
+  'M35 49 22 18 17 44 5 45 32 63Z',
+  'M34 59 16 35 7 46 18 62Z',
+  'M31 47 10 28 7 47 15 56 24 58Z',
+  'M31 52 20 33 24 16 Q41 24 37 51Z'
+ ][seed%7];
+ const face=[
+  'M24 58 Q24 29 60 27 Q96 29 96 58 L92 77 Q86 95 60 96 Q33 95 28 77Z',
+  'M21 54 36 33 60 24 84 33 99 54 94 78 77 92 43 92 26 78Z',
+  'M22 55 Q24 25 60 27 Q96 25 98 55 L94 83 84 92 H36 L26 83Z',
+  'M24 51 Q32 23 60 24 Q88 23 96 51 L101 72 Q105 96 60 95 Q15 96 19 72Z',
+  'M23 60 30 37 60 24 90 37 97 60 Q96 96 60 96 Q24 96 23 60Z'
+ ][shape];
+ const lens=seed%3===0?'M38 57 L50 62 49 72 42 73Z':seed%3===1?'M40 70 Q44 53 50 70 Q44 65 40 70Z':'M40 62 Q46 55 49 62 V71 Q45 78 40 71Z';
+ const mirror=x=>x+`<g transform="translate(120 0) scale(-1 1)">${x}</g>`;
+ const foot=`<path d="M33 86 Q20 94 28 104 Q40 109 51 102 L50 89Z" fill="${d}"/><path d="M29 97 Q33 92 41 94" stroke="${h}" fill="none"/>`;
+ const wings=`<path d="${fins}" fill="${d}"/><path d="${fins}" fill="${accent}" stroke="none" transform="translate(5 10) scale(.78)"/>`;
+ const arms=`<path d="M27 70 Q16 67 13 79 L17 88 Q25 97 35 82Z" fill="${c}"/><path d="M18 79 22 75" stroke="${h}"/>`;
+ return galarSymbol(key,`<defs><linearGradient id="gem" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="${h}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>
+ <ellipse cx="60" cy="108" rx="39" ry="6" fill="${ink}" opacity=".18"/>
+ <g stroke="${ink}" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+ ${mirror(foot+wings)}
+ <path fill="${accent}" d="${crest}"/>
+ <path d="${face}" fill="url(#gem)"/>
+ <path d="M35 46 Q42 35 52 35" stroke="white" opacity=".7" stroke-width="5" fill="none"/>
+ <path d="M32 61 Q32 54 43 53 L60 56 77 53 Q88 54 88 61 L86 75 Q83 83 60 82 Q37 83 34 75Z" fill="${ink}"/>
+ ${mirror(`<path d="${lens}" fill="${h}" stroke="${h}" stroke-width="2"/>`)}
+ <path d="M56 72 Q60 ${shape===1?68:78} 64 72" fill="none" stroke="white" stroke-width="2.5"/>
+ ${mirror(arms)}
+ <path d="M60 34 68 43 60 51 52 43Z" fill="${accent}" stroke-width="2.8"/>
+ ${tier?mirror(`<path d="M27 60 19 53 22 74 29 69Z" fill="${h}"/>`):''}
+ ${tier===2?'<path d="M38 91 60 96 82 91 73 101 60 106 47 101Z" fill="#ffd556"/>':''}
+ </g>${shiny?'<path fill="#fff7a4" stroke="#df8519" d="M96 5 99 15 109 18 99 21 96 31 93 21 83 18 93 15Z"/>':''}`);
+}
+function galarJersey(key){
+ const cache='ref-'+key;if(GAL_ICONS.has(cache))return GAL_ICONS.get(cache);
+ const i=Object.values(GAL_TRAINERS).indexOf(key)+1;
+ const [c,h,d]=Object.values(GAL_PALETTE)[(i*5)%18],ink='#192544';
+ const mark=['M45 89 60 95 75 89 60 107Z','M51 89 H69 L63 95 H69 L51 110 56 99 50 99Z','M60 87 71 98 60 109 49 98Z','M46 92 55 95 60 87 65 95 74 92 70 103 50 103Z'][i%4];
+ const grille=i%2?'M39 47 48 52M81 47 72 52':'M40 49 48 49M80 49 72 49';
+ return galarSymbol(cache,`<circle cx="60" cy="60" r="54" fill="${c}" opacity=".13"/>
+ <g stroke="${ink}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M16 108 21 84 45 72 H75 L99 84 104 108 Q60 119 16 108" fill="${d}"/>
+ <path d="M20 85 37 80 46 110 16 107Z M100 85 83 80 74 110 104 107Z" fill="${c}"/>
+ <path d="M42 69 35 78 60 88 85 78 78 69" fill="white"/><path d="${mark}" fill="${h}" stroke-width="2"/>
+ <path d="M26 47 Q26 10 60 10 Q94 10 94 47 L89 65 70 78 H50 L31 65Z" fill="${c}"/>
+ <path fill="${h}" stroke-width="2" d="${i%3===0?'M43 16 56 34 H64 L77 16 Q60 6 43 16Z':i%3===1?'M51 12 55 35 H65 L69 12Z':'M43 18 56 36 H64 L77 18 60 25Z'}"/>
+ <path fill="${ink}" d="M26 39 Q60 29 94 39 L90 59 Q60 68 30 59Z"/><path d="${grille}" stroke="${h}" stroke-width="5"/>
+ <path d="M52 68 H68" stroke-width="3"/><path d="M20 42 H28 L31 60 H21Z M100 42 H92 L89 60 H99Z" fill="${h}"/>
+ <path d="M37 31 42 25" stroke="white" opacity=".8"/></g>`);
+}
+function galarSprite(id,shiny=false,kind=''){
+ const variant=(shiny?'shiny-':'')+id;
+ const key=kind&&kind+'-'+variant;
+ return (key&&GAL_ART.get(key))||GAL_ART.get(variant)||galarCompanion(id,shiny);
 }
 function galarPortrait(who){
- const label=who.split('（')[0].slice(0,4);
- return `<img src="${galarBadge(label,'#7e204c','TRAINER')}" alt="${esc(who)}">`;
+ const key=galarTrainerKey(who);
+ return `<img class="gal-trainer" width="86" height="92" src="${GAL_ART.get('trainer-'+key)||galarJersey(key)}" alt="${esc(who)}" onerror="this.onerror=null;this.src=galarJersey('${key}')">`;
 }
+function galarArtPanel(){
+ return `<details class="card gal-art"><summary>🎨 がぞうの せってい（${GAL_ART.size}まい）</summary>
+ <p class="small">がぞうが ないときは、オリジナルの ロボと ヘルメットを かわりに ひょうじするよ。</p>
+ <p class="small">自分で用意した PNG・JPEG・WebP を読み込めます。この画面を開いている間だけ有効です。セーブや外部への送信はしません。</p>
+ <label class="btn alt wide">画像をえらぶ<input id="galInput" type="file" accept="image/png,image/jpeg,image/webp" multiple onchange="galarReadArt(this)"></label>
+ <p class="small" role="status" id="galArtReport"></p>
+ <details><summary>ファイル名の いちらん</summary><p class="small">数字はゲーム内のID。前に shiny- で色違い、back- で後ろ姿、art- で大きな絵、max- でキョダイ技。例：810.png、max-812.png、back-shiny-810.png。ウーラオスは max-892.png でいちげき、max-10191.png でれんげき。</p>
+ <div class="gal-catalog">${GAL_ART_IDS.map(id=>`<p>${esc(name(+id))}　<b>${id}.png</b></p>`).join('')}
+ ${Object.entries(GAL_TRAINERS).map(([v,key])=>`<p>${esc(v)}　<b>trainer-${key}.png</b></p>`).join('')}</div></details></details>`;
+}
+function galarFileKey(filename){
+ const key=filename.toLowerCase().replace(/\.(png|jpe?g|webp)$/,'');
+ if(key===filename.toLowerCase())return null;
+ if(key.startsWith('trainer-'))return Object.values(GAL_TRAINERS).includes(key.slice(8))?key:null;
+ const match=/^(?:(?:art|back|max)-)?(?:shiny-)?([1-9]\d*)$/.exec(key);
+ return match&&(Object.hasOwn(GAL_DATA.pokemon,match[1])||/^max-(?:shiny-)?10191$/.test(key))?key:null;
+}
+async function galarReadArt(input){
+ if(!isGalar()||battle||!input.files.length)return;
+ const report=document.getElementById('galArtReport'),original=state;
+ let ok=0,skip=0;
+ input.disabled=true;
+ try{
+  for(const file of input.files){
+   const key=galarFileKey(file.name);
+   if(!key||file.size>4194304||!['image/png','image/jpeg','image/webp'].includes(file.type)){skip++;continue}
+   const addr=URL.createObjectURL(file);
+   try{
+    const image=new Image();image.src=addr;await image.decode();
+    if(!image.naturalWidth||image.naturalWidth*image.naturalHeight>4194304)throw Error('size');
+    if(!isGalar()||battle||state!==original){URL.revokeObjectURL(addr);return}
+    const old=GAL_ART.get(key);GAL_ART.set(key,addr);if(old)URL.revokeObjectURL(old);ok++;
+   }catch{URL.revokeObjectURL(addr);skip++}
+  }
+ }finally{input.disabled=false;input.value=''}
+ if(isGalar()&&!battle&&state===original&&report?.isConnected){
+  render();const panel=document.querySelector('.gal-art');
+  if(panel){panel.open=true;document.getElementById('galArtReport').textContent=ok+'まい よみこみ ／ '+skip+'まい スキップ（名前・形式・サイズを確認。１枚4MB、約400万画素まで）'}
+ }
+}
+
+
 function galarDexCount(){return GAL.dexIds.filter(sinnohSeen).length}
 function galarCount(id){
  return state.owned.filter(p=>p.id===id).length+(GAL.branch[id]||[]).filter(([to])=>sinnohSeen(to)).length;
@@ -580,7 +754,7 @@ function galarHome(){
  const action=!state.starter?'<button class="btn gold wide" onclick="showSinnohProfessor()">ダンデに あう</button>':b?`<p>${b.name} · おすすめ Lv.${b.lv}</p><button class="btn wide" onclick="changeTab('story')">ストーリーへ →</button>`:`<button class="btn wide" onclick="changeTab('events')">とくべつバトルと であいへ</button>`;
  return `<div class="hero"><div>⚡ ガラルの ポケエネ</div><strong style="font-size:34px">${money(state.energy)}</strong><p>⏱️ ${currentIncome()} / じかん</p></div>
  <div class="card gal-arena"><small>⚔️ ガラルちほう · ${sinnohStage()<21?'ジムチャレンジ':sinnohStage()<24?'よろいのことう':'かんむりのせつげん'}</small><h2>${b?.city||'ガラル クリア！'}</h2>${action}</div>
- ${sharedPartyCard()}${galarBag()}<div class="card"><h2>📖 ぼうけんの きろく</h2><p>🏅 ${sinnohBadges()} / 10　ずかん ${galarDexCount()} / 108</p>${state.hallOfFame?'<button class="btn gold wide" onclick="showHallOfFame()">🏆 でんどういりを みる</button>':''}</div>`;
+ ${sharedPartyCard()}${galarBag()}${galarArtPanel()}<div class="card"><h2>📖 ぼうけんの きろく</h2><p>🏅 ${sinnohBadges()} / 10　ずかん ${galarDexCount()} / 108</p>${state.hallOfFame?'<button class="btn gold wide" onclick="showHallOfFame()">🏆 でんどういりを みる</button>':''}</div>`;
 }
 function galarStory(){
  const b=sinnohCurrent(),n=sinnohStage(),gym=GAL.gyms.indexOf(b);
@@ -652,7 +826,7 @@ function galarRide(ride){
 }
 function galarTraining(p){
  const id=galarForm(p);
- const label=id!==p.id?`<div class="notice">${name(id)} ${ownedTypeRow(id)}</div>`:'';
+ const label=id!==p.id?`<div class="notice">${img(id,p.shiny)}<b>${name(id)}</b> ${ownedTypeRow(id)}</div>`:'';
  if(p.id===898)return label+(own(896)&&own(897)?`<p>のりかえると わざは おまかせに もどるよ。</p>${[[10193,'はくば'],[10194,'こくば'],[0,'おりる']].map(([k,t])=>`<button class="btn sm" ${(p.ride||0)===k?'disabled':''} onclick="galarRide(${k})">${t}</button>`).join(' ')}`:'<p>ブリザポスと レイスポスを なかまに すると のれるよ。</p>');
  if(p.id===888||p.id===889)return label+galarRelic(p);
  if(p.id===891&&sinnohStage()<23)return '<p>とうの しゅぎょうで かけじくを もらおう。</p>';
@@ -661,29 +835,29 @@ function galarTraining(p){
 }
 
 const GAL_MAX={
- 812:['キョダイコランダ','grass','とくべつな いりょくで こうげき！'],
- 815:['キョダイカキュウ','fire','とくべつな いりょくで こうげき！'],
- 818:['キョダイソゲキ','water','とくべつな いりょくで こうげき！'],
- 823:['キョダイフウゲキ','flying','あいての かべと まきびしを ふきとばす。'],
- 826:['キョダイテンドウ','psychic','５ターン、じゅうりょくで わざが あたりやすくなる。'],
- 834:['キョダイガンジン','water','つぎに でてくる あいてに いわで ダメージ。'],
+ 812:['キョダイコランダ','grass','もとの わざの いりょくに かかわらず、いりょく 160で こうげき！'],
+ 815:['キョダイカキュウ','fire','もとの わざの いりょくに かかわらず、いりょく 160で こうげき！'],
+ 818:['キョダイソゲキ','water','もとの わざの いりょくに かかわらず、いりょく 160で こうげき！'],
+ 823:['キョダイフウゲキ','flying','あいての かべと、りょうがわの しかけを ふきとばす。'],
+ 826:['キョダイテンドウ','psychic','５ターン、わざが あたりやすくなり、ひこうタイプにも じめんわざが あたる。'],
+ 834:['キョダイガンジン','water','あいてが でてくるたびに いわで ダメージ。HPは １いじょう のこる。'],
  839:['キョダイフンセキ','rock','いわタイプ いがいに ４ターン ダメージ。'],
- 841:['キョダイサンゲキ','grass','あいての かいひりつを さげる。'],
+ 841:['キョダイサンゲキ','grass','あいての かいひりつを １だんかい さげる。'],
  842:['キョダイカンロ','grass','なかまの じょうたい いじょうを なおす。'],
- 844:['キョダイサジン','ground','すなの うずで あいてを とじこめる。'],
- 849:['キョダイカンデン','electric','あいてを どくか まひに する。'],
- 851:['キョダイヒャッカ','fire','ほのおの うずで あいてを とじこめる。'],
+ 844:['キョダイサジン','ground','すなの うずで ４〜５ターン ダメージ。ゴーストいがいは こうたいできない。'],
+ 849:['キョダイカンデン','electric','どくか まひの どちらかを ねらう。タイプや じょうたいで きかないことも ある。'],
+ 851:['キョダイヒャッカ','fire','ほのおの うずで ４〜５ターン ダメージ。ゴーストいがいは こうたいできない。'],
  858:['キョダイテンバツ','fairy','あいてを こんらんさせる。'],
- 861:['キョダイスイマ','dark','ときどき つぎの ターンの おわりに ねむらせる。'],
+ 861:['キョダイスイマ','dark','２ぶんの１の かくりつで、つぎの ターンの おわりに ねむらせる。'],
  869:['キョダイダンエン','fairy','じぶんの HPを ６ぶんの１ かいふく。'],
- 879:['キョダイコウジン','steel','つぎに でてくる あいてに はがねで ダメージ。'],
- 884:['キョダイゲンスイ','dragon','あいてが えらんだ わざを つぎの ターン ふうじる。'],
+ 879:['キョダイコウジン','steel','あいてが でてくるたびに はがねで ダメージ。HPは １いじょう のこる。'],
+ 884:['キョダイゲンスイ','dragon','あいてが えらんだ わざを つぎの ターン ふうじる。キョダイわざは もとの わざを ふうじる。'],
  892:['キョダイイチゲキ','dark','まもりを つきぬける。'],
  10191:['キョダイレンゲキ','water','まもりを つきぬける。'],
  6:['キョダイゴクエン','fire','ほのおタイプ いがいに ４ターン ダメージ。'],
- 68:['キョダイシンゲキ','fighting','きゅうしょに あたりやすくなる。'],
- 94:['キョダイゲンエイ','ghost','あいてを にがさない。'],
- 131:['キョダイセンリツ','ice','５ターン、かべで ダメージを へらす。']
+ 68:['キョダイシンゲキ','fighting','こうたいするまで きゅうしょに あたる かくりつが ２ぶんの１に なる。'],
+ 94:['キョダイゲンエイ','ghost','ゴーストタイプ いがいは じぶんが いるあいだ こうたいできない。'],
+ 131:['キョダイセンリツ','ice','５ターン、きゅうしょ いがいの こうげきの ダメージを はんぶんに する。']
 };
 GAL.maxIds=GAL.dexIds.filter(id=>GAL_MAX[id]);
 function galarBattleMusic(b){
@@ -695,46 +869,52 @@ function galarBattleMusic(b){
 }
 function galarMaxFor(a){return a.id===892?[892,10191]:GAL_MAX[a.id]?[a.id]:[]}
 function galarMatches(m,k){return m.power>0&&m.category!=='status'&&m.type===GAL_MAX[k][1]}
+function galarReadyMove(p,m,k){
+ return galarMatches(m,k)&&!idleMoveOnCooldown(p,m)&&!idleSoundBlocked(p,m);
+}
 function galarMaxReason(b,a){
  if(b.playerMaxUsed)return 'この バトルでは もう つかったよ。';
  if(!GAL.maxIds.includes(a.id))return 'この ポケモンは キョダイわざを つかえないよ。';
  if(sinnohStage()<5)return 'カブに かつと かいほうできるよ。';
  if(!state.galarMax?.includes(a.id))return 'まだ かいほうしていないよ。もちものから ダイスープを のもう。';
  if(idleActionLocked(a))return 'いまは ほかの わざを つかっているよ。';
- if(!galarMaxFor(a).some(k=>idleBattleMoves(a).some(m=>galarMatches(m,k)&&!idleMoveOnCooldown(a,m))))return galarMaxFor(a).map(k=>TYPE_JP[GAL_MAX[k][1]]).join('・')+'タイプの こうげきわざが ひつようだよ。';
+ if(!galarMaxFor(a).some(k=>a.moves.some(m=>galarMatches(m,k))))return galarMaxFor(a).map(k=>TYPE_JP[GAL_MAX[k][1]]).join('・')+'タイプの こうげきわざが ひつようだよ。';
+ if(!galarMaxFor(a).some(k=>a.moves.some(m=>galarReadyMove(a,m,k))))return 'たいおうする わざが いまは つかえないよ。';
  return '';
 }
 function galarMaxControl(b,a){
  const reason=galarMaxReason(b,a);
  if(reason)return `<div class="small muted">⚡ キョダイわざ · ${reason}</div>`;
  return galarMaxFor(a).map(k=>{
-  const ok=idleBattleMoves(a).some(m=>galarMatches(m,k)&&!idleMoveOnCooldown(a,m));
-  return `<button class="btn ${b.maxPreview===k?'dark':'gold'} wide" ${b.busy||!ok?'disabled':''} onclick="toggleGalarMax(${k})">${b.maxPreview===k?'もとに もどす':'⚡ キョダイわざ · '+GAL_MAX[k][0]}${ok?'':'（'+TYPE_JP[GAL_MAX[k][1]]+'わざが ひつよう）'}</button>`;
+  const ok=a.moves.some(m=>galarReadyMove(a,m,k)), learned=a.moves.some(m=>galarMatches(m,k));
+  return `<button class="btn ${b.maxPreview===k?'dark':'gold'} wide" ${b.busy||!ok?'disabled':''} onclick="toggleGalarMax(${k})">${b.maxPreview===k?'もとに もどす':'⚡ キョダイわざ · '+GAL_MAX[k][0]}${ok?'':learned?'（いまは わざが つかえないよ）':'（'+TYPE_JP[GAL_MAX[k][1]]+'わざが ひつよう）'}</button>`;
  }).join('');
 }
 function toggleGalarMax(k){
  if(!battle||!isGalar()||battle.busy)return;
  const a=activeMon('allies');
- if(galarMaxReason(battle,a)||!galarMaxFor(a).includes(k)||!idleBattleMoves(a).some(m=>galarMatches(m,k)))return;
+ if(galarMaxReason(battle,a)||!galarMaxFor(a).includes(k)||!a.moves.some(m=>galarReadyMove(a,m,k)))return;
  battle.maxPreview=battle.maxPreview===k?null:k;render();
 }
 function galarConvert(k,m){
  if(!GAL_MAX[k]||!galarMatches(m,k))return null;
  const [name,type,description]=GAL_MAX[k];
  const power=[812,815,818].includes(k)?160:[892,10191].includes(k)?130:Math.min(150,Math.max(100,Math.floor(m.power/10)*10+50));
- return {name,type,power,category:m.category,priority:0,accuracy:100,slug:'galar-'+k,galarMax:k,description};
+ return {name,type,power,category:m.category,priority:0,accuracy:100,slug:'galar-'+k,baseSlug:m.slug,galarMax:k,description};
 }
 function galarPreview(b,a,m){
- return b.maxPreview&&galarMaxFor(a).includes(b.maxPreview)&&!galarMaxReason(b,a)?galarConvert(b.maxPreview,m):null;
+ return b.maxPreview&&galarMaxFor(a).includes(b.maxPreview)&&!galarMaxReason(b,a)&&galarReadyMove(a,m,b.maxPreview)?galarConvert(b.maxPreview,m):null;
 }
 function galarEnemyMove(b,e,normal){
  if(b.enemyMaxUsed||b.boss.maxId!==e.id||idleActionLocked(e))return normal;
- return e.moves.map(m=>galarConvert(e.id,m)).find(Boolean)||normal;
+ const m=e.moves.find(m=>galarReadyMove(e,m,e.id));
+ return m?galarConvert(e.id,m):normal;
 }
 function galarBattleSetup(b,enemies){
  const ace=enemies.at(-1);
  if(b.maxId&&ace.id===b.maxId&&!ace.moves.some(m=>galarMatches(m,b.maxId))){
-  const slug=GAL_DATA.pokemon[ace.id].moves.map(x=>x[0]).reverse().find(s=>galarMatches(GAL_DATA.moves[s],b.maxId));
+  const options=GAL_DATA.pokemon[ace.id].moves.filter(([slug])=>galarMatches(GAL_DATA.moves[slug],b.maxId));
+  const slug=(options.filter(([,lv])=>lv<=ace.lv).at(-1)||options[0])?.[0];
   const move=slug?GAL_DATA.moves[slug]:fallbackMove([GAL_MAX[b.maxId][1]]);
   ace.moves=[...ace.moves.slice(-3),{...move}];
  }
@@ -751,6 +931,7 @@ function galarHit(def,m,raw){
 }
 function galarMaxEffect(att,def,m){
  const b=battle,side=idleScreenSide(def),team=b[idleScreenSide(att)],log=s=>b.log.push(s);
+ if(def.hp<=0&&[841,844,849,851,858,861,884,94].includes(m.galarMax))return;
  switch(m.galarMax){
   case 823: if(b.screens)b.screens[side]={};b.galarHazards={};log('かべと しかけを ふきとばした！');break;
   case 826:b.gravityUntil=b.turn+4;log('じゅうりょくが つよくなった！');break;
@@ -761,42 +942,97 @@ function galarMaxEffect(att,def,m){
   case 841:applySharedStages(def,{evasion:-1});break;
   case 842:for(const p of team){p.status=null;p.statusTurns=0;p.toxicCounter=0}log('なかまの じょうたい いじょうを なおした！');break;
   case 844:case 851:def.trapped={name:m.name,turns:SharedMoveEffects.trapTurns(),source:att};log('うずに とじこめた！');break;
-  case 849:statusOn(def,Math.random()<.5?'poison':'paralysis');break;
+  case 849:if(!statusOn(def,Math.random()<.5?'poison':'paralysis'))log('じょうたい いじょうには ならなかった。');break;
   case 858:applySharedConfusion(def);break;
   case 861:if(!def.status&&Math.random()<.5){def.drowsy=b.turn+1;log(def.name+'は ねむくなった。')}break;
   case 869:{const n=Math.min(att.maxHp-att.hp,Math.floor(att.maxHp/6));att.hp+=n;log('HPが '+n+' かいふくした！');break}
-  case 884:{const slug=b.turnMoveChoices?.get(def)?.slug;if(slug){def.maxSealed=slug;def.maxSealTurn=b.turn+1;log('えらんだ わざが つぎの ターン つかえない！')}break}
+  case 884:{const selected=b.turnMoveChoices?.get(def),slug=selected?.baseSlug||selected?.slug;if(slug&&slug!=='struggle'){def.maxSealed=slug;def.maxSealTurn=b.turn+1;log('えらんだ わざが つぎの ターン つかえない！')}break}
   case 68:att.maxFocus=true;log('きゅうしょを ねらっている！');break;
-  case 94:def.spiritBoundBy=att;log('にげられなくなった！');break;
+  case 94:if(!SharedMoveEffects.trapBlocks(def.types)){log('ゴーストタイプは とじこめられない！');break}def.galarPhantasm=true;def.spiritBoundBy=att;log('にげられなくなった！');break;
   case 131:(b.screens??={allies:{},enemies:{}})[idleScreenSide(att)]['aurora-veil']=b.turn+4;log('オーロラベールを はった！');break;
  }
 }
 function galarTick(){
+ if(battle.galarTickTurn===battle.turn)return;
+ battle.galarTickTurn=battle.turn;
  for(const side of ['allies','enemies']){
   const p=activeMon(side),r=battle.maxResidual?.[side];
   if(!p||p.hp<=0)continue;
   if(r&&r.until>=battle.turn&&!p.types.includes(r.type)){
    p.hp=Math.max(0,p.hp-Math.floor(p.maxHp/6));battle.log.push(p.name+'は '+r.name+'で ダメージ！');
   }
-  if(p.drowsy===battle.turn&&p.hp>0)statusOn(p,'sleep');
+  if(p.drowsy===battle.turn&&p.hp>0){p.drowsy=null;statusOn(p,'sleep')}
  }
 }
 function galarEntry(p){
- p.drowsy=null;p.maxFocus=false;
+ p.drowsy=null;p.maxFocus=false;p.galarPhantasm=false;p.maxSealed=null;p.maxSealTurn=null;
  const type=battle.galarHazards?.[idleScreenSide(p)];
  if(type){
   const n=Math.min(p.hp-1,Math.floor(p.maxHp*eff({type},p)/8));
   if(n>0){p.hp-=n;battle.log.push('しかけで '+n+' ダメージ！')}
  }
 }
-async function galarCutIn(a,m,side){
+function galarStands(){
+ return `<div class="gal-vortex"></div><div class="gal-arena-seats"></div>
+ <div class="gal-towers">${[-1,1].map(x=>`<i style="--dir:${x}"></i>`).join('')}</div>
+ <div class="gal-turf"></div>`;
+}
+async function galarScene(mode,content,ms,tone=''){
  if(typeof document.createElement!=='function')return;
  const box=document.createElement('div');
- box.className='gal-cut';
- box.innerHTML=`<div><b>${side==='allies'?'いけ！':'あいての'} ${esc(a.name)}</b>${img(a.id,a.shiny)}<strong style="${idleMovePanelTone(m.type)}">${m.name}！</strong></div>`;
+ box.className='gal-stage '+mode;
+ box.setAttribute('role','status');
+ box.style.cssText=tone;
+ box.innerHTML=galarStands()+content+'<button type="button" aria-label="えんしゅつを とばす">タップで スキップ ▸</button>';
  document.body.appendChild(box);
- try{await battleWait(1450)}finally{box.remove()}
+ try{await Promise.race([battleWait(ms),new Promise(done=>box.onclick=done)])}
+ finally{box.remove()}
 }
+async function galarCutIn(a,m,side){
+ const id=a.id,shiny=!!a.shiny,variant=(shiny?'shiny-':'')+id;
+ const pic=GAL_ART.get('max-'+(shiny?'shiny-':'')+m.galarMax)||GAL_ART.get('max-'+variant)||galarSprite(id,shiny,'art');
+ await galarScene('gal-cut',`
+ <div class="gal-score"><small>${side==='allies'?'いけ！':'あいての'}　${esc(a.name)}</small><b>キョダイわざ</b></div>
+ <div class="gal-star"><img decoding="sync" src="${pic}" alt="${esc(a.name)}" onerror="rewardPortraitFallback(this,${id},${shiny})"></div>
+ <div class="gal-rings"></div>
+ <div class="gal-title"><small>${TYPE_JP[m.type]}　·　いりょく ${m.power}</small><strong>${esc(m.name)}！</strong></div>`,2100,idleMovePanelTone(m.type));
+}
+async function galarEntrance(b){
+ const gym=GAL.gyms.findIndex(g=>g.key===b.key);
+ if(gym<0&&b.key!=='leon')return;
+ await galarScene('gal-intro',`<div class="gal-score"><small>${esc(b.city)}</small><b>${gym<0?'チャンピオンせん':'だい'+(gym+1)+'ジム'}</b></div>
+ <div class="gal-star">${galarPortrait(b.name)}</div>
+ <div class="gal-title"><small>${gym<0?'ガラル チャンピオン':esc(b.type)+'タイプの ジムリーダー'}</small><strong>${esc(b.name)}　入場！</strong></div>`,1550);
+}
+function galarLast(b){return b.enemies.length>1&&b.enemies.filter(p=>p.hp>0).length===1}
+async function galarFinale(b,mon){
+ if(!galarLast(b)||b.galarAnnounced)return;
+ b.galarAnnounced=true;
+ await galarScene('gal-intro gal-final',`<div class="gal-score"><small>${esc(b.boss.city||"ガラル")} · じっきょう</small><b>のこり １ぴき！</b></div>
+ <div class="gal-star">${img(mon.id,mon.shiny)}</div>
+ <div class="gal-title"><small>さあ、しょうぶの ゆくえは…！</small><strong>${esc(mon.name)}！</strong></div>`,1300);
+}
+function galarShield(hp){
+ if(!hp)return '';
+ return `<svg class="gal-crystal" viewBox="0 0 120 120" aria-hidden="true">
+ <path d="M60 3 111 29V88L60 117 9 88V29Z" fill="#dc5fff29" stroke="#7a30a9" stroke-width="4"/>
+ <path d="M60 3 111 29V88L60 117 9 88V29Z M9 29 60 16 111 29 99 81 60 117 21 81Z M9 88 21 81 9 29 M111 88 99 81 111 29 M60 3V16" stroke="#fff5ff" fill="#dc57da48" fill-rule="evenodd" stroke-width="1.6"/>
+ <path class="gal-crack" visibility="${hp===1?'visible':'hidden'}" d="M37 15 52 39 45 50 70 62 52 78 60 89 52 113 M70 62 86 49 92 53 111 39" stroke="white" stroke-width="3" fill="none"/></svg>`;
+}
+async function galarBreak(hp){
+ const crystal=document.querySelector('#enemyFighter .gal-crystal');
+ if(!crystal?.parentElement)return;
+ const label=document.querySelector('#enemyStats .gal-wall');
+ if(label)label.textContent=hp?'ひびが はいった！ × '+hp:'バリア かいじょ！';
+ crystal.querySelector('.gal-crack').setAttribute('visibility','visible');
+ crystal.classList.add('gal-split');
+ if(hp)return;
+ const el=document.createElement('div');el.className='gal-shards';
+ el.innerHTML=Array.from({length:14},(_,i)=>`<i style="--angle:${i*360/14}deg;--range:${75+i%3*23}px"></i>`).join('')+'<b>バリア はかい！</b>';
+ crystal.parentElement.appendChild(el);
+ try{await battleWait(980)}finally{el.remove();crystal.remove()}
+}
+
 function galarReward(b){
  const count=b.raid||b.key==='training'?1:b.key==='kabu'?3:0;
  if(count){
@@ -1406,6 +1642,7 @@ function trainerImageFallback(el,bossName,firstPokemon,trainerKey){
 }
 // ポケモン画像が取得できない場合は別配信元の公式アートを表示。
 function pokemonImageFallback(el,id,shiny=false){
+ if(isGalar()){el.onerror=null;el.src=galarCompanion(id,shiny);return}
  if(el.dataset.fallbackDone)return;
  el.dataset.fallbackDone='1';el.onerror=null;
  el.src=rewardArtUrl(id,shiny);
@@ -1688,9 +1925,9 @@ function energySpend(amount,label=''){return `<p class="small">${esc(label)}：$
 
 function cost(n){return n+1}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function img(id,shiny=false){return `<img loading="lazy" src="${sprite(id,shiny)}" alt="${esc(name(id))}" onerror="pokemonImageFallback(this,${id},${shiny})">`}
-function rewardArtUrl(id,shiny=false){if(isGalar())return galarSprite(id,shiny);return 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+(shiny?'shiny/':'')+id+'.png'}
-function rewardPortraitFallback(el,id,shiny){el.onerror=null;el.src=sprite(id,shiny)}
+function img(id,shiny=false){if(isGalar())return `<img class="gal-icon" loading="lazy" width="88" height="88" src="${galarSprite(id,shiny)}" alt="${esc(name(id))}" onerror="pokemonImageFallback(this,${id},${!!shiny})">`;return `<img loading="lazy" src="${sprite(id,shiny)}" alt="${esc(name(id))}" onerror="pokemonImageFallback(this,${id},${shiny})">`}
+function rewardArtUrl(id,shiny=false){if(isGalar())return galarSprite(id,shiny,'art');return 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+(shiny?'shiny/':'')+id+'.png'}
+function rewardPortraitFallback(el,id,shiny){if(isGalar()){el.onerror=()=>pokemonImageFallback(el,id,shiny);el.src=galarSprite(id,shiny);return}el.onerror=null;el.src=sprite(id,shiny)}
 function rewardPortraits(pokemon){
  const entries=pokemon.filter(Boolean).slice(0,3);
  if(!entries.length)return '';
@@ -2139,9 +2376,9 @@ function renderTitle(){
  }).join('');
  return `<div class="title-world"><div class="title-emblem">⚡</div><div class="title-sub">POKÉMON IDLE ADVENTURE</div><h1>ポケモン放置冒険</h1><p>なつかしい ちほうで、きみだけの ぼうけんへ！</p><span class="title-bw2">だい8しょう ガラル編</span></div>
  <div class="card title-regions">${cards}</div>
- <div class="card"><button class="btn alt wide" onclick="changeTab('settings')">⚙️ せってい・セーブ・かんりしゃ</button><p class="small muted" style="text-align:center">${esc(state.player||'トレーナー')} · ${saveMode==='admin'?'🧪 テスト中':'☁️ ほんばん'} · v8.0.0-beta.1</p></div>`;
+ <div class="card"><button class="btn alt wide" onclick="changeTab('settings')">⚙️ せってい・セーブ・かんりしゃ</button><p class="small muted" style="text-align:center">${esc(state.player||'トレーナー')} · ${saveMode==='admin'?'🧪 テスト中':'☁️ ほんばん'} · v8.0.0-beta.2</p></div>`;
 }
-function render(){if(cloudReady&&!cloudApplying&&!battle&&(repairUnovaStarterEggLevels()||repairKalosEeveeGiftLevel()||repairAlolaStarterZ()))save();if(cloudReady&&!battle&&isStoryChapter())restoreSinnohChallengeRewards();document.body.dataset.scene=battle?'battle':tab;if(!cloudReady){$('#nav').classList.add('hidden');$('#app').innerHTML=cloudGate();return}earn();nav();let a=$('#app');if(!battle&&tab==='title'){a.innerHTML=renderTitle();return}rememberLoginParty();if(battle){a.innerHTML=renderBattle();return}if(state.step<3){a.innerHTML=renderIntro();return}a.innerHTML=`<header class="top"><div><h1>⚡ ポケモン放置冒険</h1><div class="muted">${esc(state.player)}のぼうけん · v8.0.0-beta.1 ${saveMode==='admin'?'🧪 テスト中':''}</div></div><span class="tag">${isAlola()?alolaIslandIndex()+Number(sinnohStage()>ALO.story.findIndex(s=>s.key==='alola-hapu')):activeRegionConfig().badges}/${isGalar()?'10 バッジ':isAlola()?'4 しま':'8 バッジ'}</span></header>`+({home:renderHome,eggs:renderEggs,team:renderTeam,story:renderStory,events:renderAdventure,dex:renderDex,settings:renderSettings}[tab]||renderHome)()+`<div class="footer">ポケモン放置冒険 · ${isGalar()?'だい8しょう ガラル':isAlola()?'だい7しょう アローラ':isKalos()?'だい6しょう カロス':isUnova()?'だい5しょう イッシュ':isSinnoh()?'だい4しょう シンオウ':isHoenn()?'だい3しょう ホウエン':isJohto()?'だい2しょう ジョウト':'だい1しょう カントー'} · v8.0.0-beta.1</div>`}
+function render(){if(cloudReady&&!cloudApplying&&!battle&&(repairUnovaStarterEggLevels()||repairKalosEeveeGiftLevel()||repairAlolaStarterZ()))save();if(cloudReady&&!battle&&isStoryChapter())restoreSinnohChallengeRewards();document.body.dataset.scene=battle?'battle':tab;if(!cloudReady){$('#nav').classList.add('hidden');$('#app').innerHTML=cloudGate();return}earn();nav();let a=$('#app');if(!battle&&tab==='title'){a.innerHTML=renderTitle();return}rememberLoginParty();if(battle){a.innerHTML=renderBattle();return}if(state.step<3){a.innerHTML=renderIntro();return}a.innerHTML=`<header class="top"><div><h1>⚡ ポケモン放置冒険</h1><div class="muted">${esc(state.player)}のぼうけん · v8.0.0-beta.2 ${saveMode==='admin'?'🧪 テスト中':''}</div></div><span class="tag">${isAlola()?alolaIslandIndex()+Number(sinnohStage()>ALO.story.findIndex(s=>s.key==='alola-hapu')):activeRegionConfig().badges}/${isGalar()?'10 バッジ':isAlola()?'4 しま':'8 バッジ'}</span></header>`+({home:renderHome,eggs:renderEggs,team:renderTeam,story:renderStory,events:renderAdventure,dex:renderDex,settings:renderSettings}[tab]||renderHome)()+`<div class="footer">ポケモン放置冒険 · ${isGalar()?'だい8しょう ガラル':isAlola()?'だい7しょう アローラ':isKalos()?'だい6しょう カロス':isUnova()?'だい5しょう イッシュ':isSinnoh()?'だい4しょう シンオウ':isHoenn()?'だい3しょう ホウエン':isJohto()?'だい2しょう ジョウト':'だい1しょう カントー'} · v8.0.0-beta.2</div>`}
 function renderIntro(){if(state.step===0)return `<div class="screen-center"><div class="hero" style="text-align:center"><div class="opening-symbol">◉</div><h1>ポケモンの世界へ<br>ようこそ！</h1><p class="intro">ここは ふしぎな いきもの<br>ポケモンたちが くらす せかい。<br>きみだけの ぼうけんが いま はじまる！</p><button class="btn gold wide" onclick="advance(1)">ぼうけんを はじめる →</button></div></div>`;
 if(state.step===1)return `<div class="screen-center"><div class="card intro"><div class="professor"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAASFBMVEUBAAAAAACESkq2t8tiY4i+fGLepHtzWk3u7/D/1b1sVnhwcGhSQDY0Li5PRTynh7jcyemhim1LS0R2aFt5b2P///+onaewsKhHTqfJAAAAAXRSTlMAQObYZgAAAkZJREFUeF7t1MmSGkEMhOFOqdbe2Mfv/6ZWUpgmxuFLlcKn+QmuHymaYHr2008L8wSvv6zlyjw4kyi2PMSFkK/oDPLexLc9GfsmJw9xSUbVWml6iKh1SeZRvMIFbN3v6bq4gPd0JxejLXQ5+YFo5+KR0iIeoDzwvNhASfAAU6osuYAsVkYxyuSREKs10nNJjIoiafDeeIhILAJDXpWDhM0TzCcMeKkmeXs6A3I6zxpC6AdjA83Q+SxJzue5BNVOMkY+1WieBjVwfnoEtYTe355UmSgE806nmQOLed1grA0MZTbPxNkmmtcnolr0CJp3triwH0y1JrwGUiNolJZ+MYnAvDcYDCr9oIiUYiA+QZqdYGhL/gFS7AbpNZAYwbGJ30FFYfAA6TVQCfaIGqDfQYV5naAq9xwnP1Noz8kU9R9gcQBP1gtE6TqZwTwUnal9glw5dQVMf4OhXdwbSiB2iPQGwKAa5mPi8ECC2DZgZg0MHuDX15e5pKTWGAZBq4EwMNbnH+8QeLlcVjBwoAdoZXtdUFRqrClhwAufoKokEYEDuL5ARVALDuDawKBuIFkvMOcMgnABKVHM2QMM+gZXn4UKehaQnUB6RmJa/4AhjIH5YhHMeGqBC3uDgYzgBE5k4yA9PzCb5wMyEMwELRCENQ2EvOY3mAEQ9wMz+SFwJfE24A8Oi/4ggU+QYfyZZPiDx81jIHMFb7fbDuAAYfVzuO27iTuOwTcLA/PIbdt2LN6tXhFb6+NIw6y9e2Lr+2fsBL0Cw/Tf+g2+Iy+e+98TJwAAAABJRU5ErkJggg==" alt="オーキド博士" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="professor-fallback" style="display:none">👨‍🔬</div></div><h2>オーキド博士</h2><p>はじめまして！ わしは オーキド。<br>みんなからは ポケモンはかせと よばれておる。</p><p>まずは きみの なまえを おしえてくれるかな？</p><input id="playerName" class="input" maxlength="12" placeholder="トレーナーのなまえ" value="${esc(state.player)}"><button class="btn wide" style="margin-top:12px" onclick="setPlayer()">これで いいよ！</button></div></div>`;
 return `<div class="screen-center"><div class="card"><h2>🌟 パートナーをえらぼう！</h2><p class="intro">この3匹から 1匹を えらぶんじゃ。<br>どのポケモンも Lv.10 から スタート！</p><div class="grid3">${[1,4,7].map(id=>`<button class="poke" onclick="chooseStarter(${id})">${img(id)}<div class="name">${name(id)}</div><div class="tiny">${{1:'くさ',4:'ほのお',7:'みず'}[id]}</div></button>`).join('')}</div></div></div>`}
@@ -2392,11 +2629,11 @@ function idleBeakContact(att,def,m){
 function idleSpiritBound(p){const source=p?.spiritBoundBy;return !!(source&&source.hp>0&&[activeMon('allies'),activeMon('enemies')].includes(source)&&SharedMoveEffects.trapBlocks(p.types))}
 function idleSpiritShackle(att,def,m){
  if(m.slug!=='spirit-shackle'||m.alolaZ||att.hp<=0||def.hp<=0||!SharedMoveEffects.trapBlocks(def.types)||idleSpiritBound(def))return false;
- def.spiritBoundBy=att;battle.log.push(def.name+'は かげを ぬわれて こうたいできなくなった！');return true;
+ if(isGalar())def.galarPhantasm=false;def.spiritBoundBy=att;battle.log.push(def.name+'は かげを ぬわれて こうたいできなくなった！');return true;
 }
 function idleSwitchLocked(p){return idleActionLocked(p)||idleTrapActive(p)&&SharedMoveEffects.trapBlocks(p.types)||idleSpiritBound(p)}
 const IDLE_REPEAT_FALLBACK=Object.freeze({slug:'struggle',name:'わるあがき',type:'typeless',power:50,category:'physical',priority:0,accuracy:null});
-function idleMoveOnCooldown(p,m){if(p.maxSealed===m.slug&&p.maxSealTurn===battle?.turn)return true;return SharedMoveEffects.fixedRules(m.slug).noConsecutive&&p.repeatMoveBlocked===m.slug}
+function idleMoveOnCooldown(p,m){if(p.maxSealed&&p.maxSealed===m.slug&&p.maxSealTurn===battle?.turn)return true;return SharedMoveEffects.fixedRules(m.slug).noConsecutive&&p.repeatMoveBlocked===m.slug}
 function idleBattleMoves(p){if(p.moves.length&&p.moves.every(m=>idleMoveOnCooldown(p,m)))return [IDLE_REPEAT_FALLBACK];if(p.moves.length&&p.moves.every(m=>idleSoundBlocked(p,m)||idleMoveOnCooldown(p,m)))return [...p.moves,IDLE_REPEAT_FALLBACK];return p.moves}
 function idleSelectedEnemyMove(p){
  return idleForcedMove(p,p.rampage?(p.moves.find(x=>x.slug===p.rampage.slug)||p.moves[0]):idleChooseEnemyMove(p));
@@ -2530,10 +2767,10 @@ async function editMoves(uid){
 }
 const MOVE_STAT_JP={attack:'こうげき',defense:'ぼうぎょ','special-attack':'とくこう','special-defense':'とくぼう',speed:'すばやさ',accuracy:'めいちゅう',evasion:'かいひ'};
 const MOVE_AILMENT_JP={burn:'やけど',paralysis:'まひ',poison:'どく',freeze:'こおり',sleep:'ねむり',confusion:'こんらん',flinch:'ひるみ'};
-function idleAccuracyLabel(m){return SharedMoveEffects.fixedRules(m.slug).neverMiss?'必中':m.accuracy==null?'—':m.accuracy+'%'}
+function idleAccuracyLabel(m){return m.galarMax||SharedMoveEffects.fixedRules(m.slug).neverMiss?'必中':m.accuracy==null?'—':m.accuracy+'%'}
 function idlePowerLabel(m){return m.slug==='magnitude'?'いりょく 10〜150':m.slug==='present'?'いりょく へんどう':idleOhko(m)?'いちげきひっさつ':isLevelDamageMove(m)?'レベルぶんの ダメージ':'いりょく '+(m.power||'—')}
 function moveExplanation(m){
- if(m.galarMax)return m.description;
+ if(m.galarMax)return m.description+([892,10191].includes(m.galarMax)?'':' 「まもる」には ダメージが ４ぶんの１に なり、ついかこうかは でないよ。');
  const {status,chance=100}=sharedRule(m.slug),label=MOVE_AILMENT_JP[status];
  const description=moveExplanationBase(!m.alolaZ&&m.category!=='status'&&label?{...m,ailment:status,effectChance:chance}:m);
  if(m.alolaZ||m.category==='status')return description;
@@ -2780,7 +3017,7 @@ async function openDex(id,shiny=false){
  }catch{let target=$('#dex-data');if(target)target.innerHTML='<p class="muted">くわしくデータを取得できなかったよ。通信状況をかくにんしてね。</p>'}
 }
 
-function renderSettings(){return `<div class="card"><button class="btn alt wide" onclick="openTitle()">← タイトルへ もどる</button><h2>⚙️ せってい</h2><p>プレイヤー：<b>${esc(state.player)}</b></p><p>ほぞん：☁️ Firebase（Googleログイン）</p><div class="notice"><b>${saveMode==='admin'?'🧪 かんりしゃテスト（べつデータ）':'🏠 いつものぼうけん（ほんばんデータ）'}</b><br>ふたつのセーブは べつべつに ほぞんされるよ。</div><p class="muted">${esc(cloudStatus)}</p><hr class="separator"><button class="btn alt wide" onclick="cloudLogout()">Googleから ログアウト</button><hr class="separator"><button class="btn alt wide" onclick="adminLogin()">🔑 かんりしゃモード：${saveMode==='admin'?'ON（テスト）':'OFF'}</button>${saveMode==='admin'?`<div class="card" style="background:#fff5e8"><h3>🧪 テストよう そうさ</h3><p class="small">このへんこうは テストデータだけに はんえいするよ。</p><div class="grid2"><button class="btn gold" onclick="adminSetProgress()">ジムの しんこうを へんこう</button><button class="btn gold" onclick="adminLevelTeam()">パーティーの レベルを へんこう</button></div><button class="btn gold wide" style="margin-top:10px" onclick="adminOpenJohto()">🌸 ジョウトへ すぐいく（テストだけ）</button><button class="btn alt wide" style="margin-top:10px" onclick="resetAdminProgress()">🔄 テストの しんこうを リセット</button><button class="btn gold wide" style="margin-top:10px" onclick="adminGiftEnergy()">🎁 大貴に ポケエネを プレゼント</button><p class="small">送り先は本番セーブの地方。テストデータのポケエネは減らないよ。</p></div>`:''}<hr class="separator"><button class="btn alt wide" onclick="exportSave()">💾 セーブデータをかきだす</button><button class="btn alt wide" style="margin-top:8px" onclick="importSave()">📂 セーブデータをよみこむ</button><hr class="separator"><button class="btn alt wide" onclick="resetGame()">さいしょから やりなおす</button></div><div class="card"><h2>📝 更新履歴（v8.0.0-beta.1）</h2><p class="small"><b>v8.0.0-beta.1：</b> ガラルちほうと キョダイレイドを ついかしたよ。</p><p class="small"><b>v7.17.38：</b> アローラ ゴローンは つながりのヒモで しんかするよ。</p><p class="small"><b>v7.17.37：</b> デンヂムシは かみなりのいしで クワガノンに しんかするよ。</p><p class="small"><b>v7.17.36：</b> ククイはかせは アローラの さいしゅうしんか 3びきで しょうぶ。せんようZワザも つかうよ。</p><p class="small"><b>v7.17.35：</b> シグナルビームの こんらんと、まひなどの ついかこうかの せつめいを なおしたよ。</p><p class="small"><b>v7.17.34：</b> コスモッグから ソルガレオに しんかするように したよ。</p><p class="small"><b>v7.17.30：</b> シンクロノイズの タイプじょうけんと サイコファングの かべを こわす こうかを ついか。</p><p class="small"><b>v7.17.29：</b> クチナシの ペルシアンを アローラの すがた（あくタイプ）に なおしたよ。</p><p class="small"><b>v7.17.28：</b> ベベノムの なかまに なったときの おはなしを なおしたよ。</p><p class="small"><b>v7.17.27：</b> アローラロコン・アローラサンドは こおりのいし（50ポケエネ）で しんかするよ。</p><p class="small"><b>v7.17.26：</b> グズマは 3びきで しょうぶするよ。</p><p class="small"><b>v7.17.14：</b> アローラリーグは Lv.55から 2ずつ つよくなるよ。</p><p class="small"><b>v7.17.13：</b> てした 2ひき、さいごに ぬしと しょうぶ。「ぬし」「てした」の マークも つけたよ。</p><p class="small"><b>v7.17.11：</b> アローラで かったあと、タマゴや であいの あんないを なおしたよ。</p><p class="small"><b>v7.17.5：</b> アローラの ホームを ほかの ちほうと そろえ、であいを しまめぐりの とちゅうに ふやしたよ。</p><p class="small"><b>v7.17.4：</b> アローラの タマゴを こわけにして、うまれる ポケモンと しょうぶの あいてが みえるように。ぬしと てしたは ひとつの しょうぶに。</p><p class="small"><b>v7.17.3：</b> うちおとすで じめんわざが あたるように。</p><p class="small"><b>v7.16.7：</b> カロスの タマゴを カロスで はじめて とうじょうした ポケモンに そろえた。</p><p class="small"><b>v7.16.6：</b> フライングプレスは かくとうと ひこうの あいしょうを つかう。</p><p class="small"><b>v7.16.5：</b> クノエでは ぼうけんで ニンフィアLv.35が なかまに。</p><p class="small"><b>v7.16.4：</b> バトル中に のこっている ポケモンの かずを ひょうじ。</p><p class="small"><b>v7.16.3：</b> カロスの しょうり画面で せりふと おはなしを わけた。</p><p class="small"><b>v7.16.2：</b> カロスの トレーナー画像を しゅうせい。</p><p class="small"><b>v7.16.1：</b> とくべつバトルで かったら、たたかった ときと おなじ レベルで なかまに なるよ。<br><b>v7.15.19：</b> イッシュの リーグまえの とくべつバトルを きょうか。たいせんと なかまの レベルは べつに ひょうじするよ。<br><b>v7.15.18：</b> イッシュの リーグに いくまえに、ビクティニたちと たたかって なかまに できるよ。<br><b>v7.15.17：</b> イッシュの リーグは Lv.50から 2ずつ あがるよ。チャンピオンの アイリスに かつと ほうちで 100ポケエネ／じかん！<br><b>v7.15.16：</b> キュレムに かつと「いでんしのくさび」が つかえるよ。BW2チャレンジの レベルと ほうしゅうも みなおしたよ。<br><b>v7.15.1：</b> イッシュの でんどういりの あと、ホミカ・シズイと しょうぶ！ そのさきで チャンピオンの アイリスが まっているよ。<br><b>v7.15.0：</b> シンオウで でんどういり すると、だい5しょう イッシュが かいほう。<br><b>v7.14.32：</b> ホウエンで なかまにした レックウザが、りゅうせいぐんと ガリョウテンセイを おぼえられる。<br><b>v7.14.31：</b> シンオウの スボミーは、だいすききのみセット（50ポケエネ）で ロゼリアに しんか。<br><b>v7.14.30：</b> ずかんの さいごは、ナナカマドはかせが シェイミへ あんない。<br><b>v7.14.29：</b> シャドーダイブで すがたを けし、つぎの ターンに まもるを やぶる。<br><b>v7.14.28：</b> とっておきと ゴッドバードの こうかを さいげん。<br><b>v7.14.26〜27：</b> シンオウの とくべつバトルで かつと、そのばで なかまに。うけとりまちも ひきつぐ。<br><b>v7.14.25：</b> ジョウトの ぼうけんを みやすく。<br><b>v7.14.24：</b> マナフィ・フィオネは そのばで なかまに。ロトムなど 5ひきは Lv.70、ダークライと アルセウスは Lv.75。<br><b>v7.14.23：</b> とんぼがえりが あたったあと、こうたい するか えらべるように。どの ちほうも、リーグいこうの しんこうで ほうちしゅうえきが さいだい 100 エネ/時に。<br><b>v7.14.22：</b> タマンタが Lv.40から マンタインに しんかできるように。<br><b>v7.14.21：</b> シンオウの バトルでは であいだけを かいほうし、「ぼうけん」で なかまに。オーバの ハガネールを ブーバーンに へんこう。<br><b>v7.14.20：</b> シンオウの してんのうと シロナを 3びきに そろえ、メガヤンマは「ぼうけん」で なかまに。<br><b>v7.14.19：</b> じんつうりきに 10%の ひるみを ついか。<br><b>v7.14.18：</b> リョウの ポケモンを 3びきに へんこう。<br><b>v7.14.17：</b> ディアルガ・パルキアを Lv.50に そろえた。<br><b>v7.14.16：</b> ドンカラスは アカギに かったあと「ぼうけん」で なかまに。ディアルガ・パルキアの タイプひょうじを 修正。<br><b>v7.14.15：</b> おにびの めいちゅうを 85%に そろえ、おにびと こおりのいぶきの せつめいを ついか。<br><b>v7.14.14：</b> アカギ戦を 3びきに へんこう。ギンガだんを タイプではなく しょぞくとして ひょうじ。<br><b>v7.14.13：</b> スズナ・デンジの ジム戦を 3びきに へんこう。野生戦の 登場と チビノーズの メッセージを 修正。<br><b>v7.14.12：</b> リオルの しんかを なつきしんか（だいすききのみセット・50ポケエネ）に へんこう。<br><b>v7.14.11：</b> シンオウの とくべつバトルで まけたあと、ぼうけんに もどるようにした。アルセウスに「さばきのつぶて」を追加。<br><b>v7.14.7：</b> 管理者のポケエネプレゼントで、本番セーブの送り先の地方をえらべるようにした。<br><b>v7.13.8：</b> ホウエンのストーリー背景と殿堂入り演出、特別バトルの表示・技を更新。レックウザとデオキシスのHPはLv.70の通常値に。<br><b>v7.13.7：</b> バトルの技パネル全体を技のタイプで色分け。相性表示はそのまま。<br><b>v7.13.6：</b> ジョウトのとくべつチャレンジ一覧に ポケモンのすがたを追加。</p><p class="small"><b>v7.13.4：</b> ワタルに勝ったときのジョウト殿堂入り演出と記録を追加。</p><p class="small"><b>v7.13.3：</b> バトルで4ばい弱点を「◎◎」、2ばい弱点を「◎」で表示。</p><p class="small"><b>v7.13.2：</b> デリバードが「プレゼント」を おぼえて つかえるように修正。</p><p class="small"><b>v7.13.1：</b> おいうちが こうたいまえに あたるように変更。あかいギャラドス戦の画像と表示を修正。</p><p class="small"><b>v7.13：</b> スピードスター・つばめがえしなどの必中技を修正。命中率の表示も「必中」に変更。<br><b>v7.12：</b> トリックフラワー・じゃどくのくさり・デカハンマーの効果をバトルDXと共通化。ポケモンの習得技は変更なし。<br><b>v7.11：</b> 「ロケットずつき」を修正。1ターン目にぼうぎょを上げ、2ターン目に攻撃。<br><b>v7.10：</b> 「もえつきる」を追加。命中すると、交代するまで使ったポケモンのほのおタイプがなくなる。<br><b>v7.9：</b> すてみタックルなどの 反動を 整数の割合で 表示。対戦DXと 処理を 統一。</p><p class="small"><b>v7.8：</b> ボックス・パーティー・入れ替え画面に、ポケモンのタイプを表示。<br><b>v7.7：</b> わざの いりょくが あがる じょうけんと、れんぞくわざの めいちゅうを しゅうせい。<br><b>v7.6：</b> しばり・2ターンわざ・あとから あたるわざ・ころがる・アシストパワー・一撃必殺に対応。<br><b>v7.5：</b>いばる・ふいうち・やどりぎのタネの効果を調整。</p><p class="small"><b>v7.4：</b>既存の技の初回条件・相性・溜め・反動・HPによる威力変化などを調整。</p><p class="small"><b>v7.3：</b>バトルDXと共通の技効果。自分の能力変化、もうどく、まもる、HP回復を調整。</p><p class="small"><b>v7.2：</b>はなびらのまいをORASの動きに調整。ジョウトのネイティ・ネイティオがナイトヘッド／あやしいひかりを使用可能に。はかせの初登場画像を見直し。</p><p class="small"><b>v7.1：</b>なかま加入・タマゴふ化の画面でポケモンの画像を大きく中央に表示。複数の仲間も画面幅に合わせて表示。</p><p class="small"><b>v7.0：</b>ジョウトのチャンピオンに勝つとホウエンを解放。初回のジョウトは100ポケエネから開始。ホウエンの技候補はORAS準拠。図鑑の入手条件と進化を見やすく表示。</p><p class="small"><b>v6.68：</b>ジョウトのごさんけイベントを通常は「ごさんけ」とだけ表示し、開くと未入手のパートナーだけを選べるように修正。</p><p class="small"><b>v6.67：</b>ジョウトの技候補が表示されない問題を修正。ジョウトではハートゴールド・ソウルシルバーのレベルアップ習得表を使用。カントーの技候補は変更なし。</p><p class="small"><b>v6.66：</b>地方別の表示設定を共通化。初回のテスト・本番セーブ枠作成時に初期化済みデータを確実に読み込むよう修正。構文・進行データの回帰チェックを追加。</p><p class="small"><b>v6.66：</b>特別バトル敗北後も「ぼうけん」に戻るよう地方共通の敗北処理を修正。ジョウト進行値の上限を明示し、セーブ・地方切替の静的回帰点検を実施。</p><p class="small"><b>v6.66：</b>両地方の画面構造とジョウト進行・勝利報酬を点検。ジョウトの特別バトル勝利時にもLv×10の報酬を付与し、勝利後は「ぼうけん」に戻る。ホーム画面の余分な閉じタグを削除し、進行値の範囲外を防止。</p><p class="small"><b>v6.66：</b>敗北時の報酬・メッセージを地方共通化。トレーナー画像のURL生成と代替画像の処理を共通化。<br><b>v6.36：</b>両地方のジム紹介カード・バッジ一覧・タマゴ一覧の並びとコンプリート表示を同一関数へ統合。地方別のデータとボタン動作は維持。</p><p class="small"><b>v6.66：</b>カントー・ジョウトのパーティー表示、冒険記録、バッジ一覧、勝利演出を共通コンポーネント化。ジョウト勝利時もバッジ獲得・放置収益アップ・タマゴ解禁を案内。</p><h2 style="display:none"></h2><p class="small"><b>v6.66：</b>ジョウト図鑑をカントーと同じ共通画面に統一。未入手シルエット・絞り込み・詳細・進捗バーを追加。</p><h2 style="display:none"></h2><p class="small"><b>v6.66：</b>ジョウトのタマゴ表示をカントーと同じ4段階レア度・入手状況・コンプリート表示に統一。</p><hr class="separator"><p class="small"><b>v6.66：</b>ジョウト100種の日本語名を追加。ホーム・ストーリー・ジムバッジ・手持ち表示・トレーナーの戦闘前後会話をカントーの共通デザインに統一。</p><hr class="separator"><p class="small"><b>v6.66：</b>ジョウト全トレーナーの立ち絵を複数世代の画像で再試行し、ポケモン画像は公式アートへフォールバック。戦闘画面にも適用。</p><hr class="separator"><p class="small"><b>v6.27：</b>管理者テストの進行だけをリセットするボタンを追加。ジョウトのジムリーダー画像を地方別に設定し、ハヤトの立ち絵・ポケモン画像の表示を改善。</p><hr class="separator"><p class="small"><b>v6.66：</b>カントーずかん150種類達成でミュウが受取可能になった際、ぼうけんの通知件数に1件加算。受取後は消え、ほかのイベント件数と合算。</p><hr class="separator"><p class="small"><b>v6.66：</b>あく・はがねタイプの相性表が欠けていた問題を修正。かみくだく等のあく技がエスパーに2倍となるよう改善。</p><hr class="separator"><p class="small"><b>v6.21：</b>げきりん・あばれるは2〜3ターン同じ技を自動使用し、その間は技変更・交代不可。終了後は混乱し、混乱中は1/3で自傷。敵味方共通。</p><hr class="separator"><p class="small"><b>v6.20：</b>ゆめくいは相手がねむり状態のときだけ成功するよう修正。与えたダメージの50%を回復する効果は維持し、技説明にも条件を明記。</p><hr class="separator"><p class="small"><b>v6.21：</b>まひ中は行動順計算のすばやさを半分に、やけど中は物理技の攻撃力を半分に補正。従来のまひ25%行動不能・やけど毎ターン最大HP1/16ダメージは維持。敵味方共通。</p><hr class="separator"><p class="small"><b>v6.21：</b>カントーのロケット団サカキ・四天王・グリーン・ブルー撃破で放置ポケエネ効率が50→55→60→65→70→80→100/時まで上昇。勝利画面にも効率アップを表示。ジョウトは地方別の従来効率を維持。</p><hr class="separator"><p class="small"><b>v6.16：</b>ジョウトのあかいギャラドスを「ぼうけん」の特別チャレンジに移動。ミカン撃破後に通知件数へ追加し、バトル勝利で仲間になることを明記。既存のストーリー進行データは維持。</p><hr class="separator"><p class="small"><b>v6.15：</b>カンナ・キクコ・ブルーのトレーナー画像参照を修正。画像が読み込めない場合は手持ちポケモン画像に切り替えるよう改善。</p><hr class="separator"><p class="small"><b>v6.13：</b>アクアジェットなどの先制技に優先度を説明表示。古い技キャッシュにも優先度を補正し、ふいうちの成功条件を追加。</p><hr class="separator"><p class="small"><b>v6.12：</b>ずつき・かみつく・いわなだれ等のひるみ確率と、かみくだくの防御ダウンを技説明・戦闘処理で統一。古い技キャッシュにも対応。</p><hr class="separator"><p class="small"><b>v6.9：</b>あいてのポケモンを倒した後、次の相手が出る際に手持ちの交代か続行を選択できるように変更。交代時の追加攻撃はなし。</p><hr class="separator"><p class="small"><b>v6.8：</b>ひるみ技の確率と先制時のみの行動阻止、ほのおのうず等の4〜5ターン継続ダメージ・交代解除、かみくだく等の能力変化追加効果を反映。</p><hr class="separator"><p class="small"><b>v6.7：</b>みだれひっかき等の連続攻撃（2〜5回）、とっしん等の反動ダメージ、じばく・だいばくはつの自分ひんしを実装。技説明とHP演出にも反映。</p><hr class="separator"><p class="small"><b>v6.7：</b>管理者テストモードではカントー殿堂入り前でもジョウトを選択可能に。設定画面に「ジョウトへ すぐいく」ボタンを追加。通常セーブの解放条件は変更なし。</p><hr class="separator"><p class="small"><b>v6.7：</b>マリル→マリルリ（Lv18）、ヒマナッツ→キマワリ（たいようのいし・50ポケエネ）を追加。ジョウトの冒険イベント通知を受取条件・受取済みフラグと連動するよう修正。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウトの特別な出会い5件を会話イベントとして実装。御三家は選択・残り1匹の配布に対応。</p><p class="small"><b>v6.7：</b>両地方の8個目ジムクリア後はセキエイこうげん、チャンピオン撃破後は殿堂入り記念の背景へ変更。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウトで御三家選択、地方別パーティー・進行、共通ポケエネ、ジム・シルバー・四天王・伝説戦、仮タマゴ・イベントを遊べる試作版として実装。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウト戦闘の確定仕様（全トレーナー3匹、シルバー固定Lv25、特別戦の再挑戦・仲間化、8匹の優先技）を設計データとプレビューに反映。実戦接続は今後。</p><hr class="separator"><p class="small"><b>v5.8：</b>ジョウトのジム・シルバー・四天王・ワタルの戦闘前後セリフと、伝説イベントの演出文を設計データ・確認画面に追加。</p><hr class="separator"><p class="small"><b>v5.8：</b>シルバーをLv25、ベイリーフ・マグマラシ・アリゲイツの3匹に変更（設計プレビュー）。</p><hr class="separator"><p class="small"><b>v5.6：</b>ジョウトのジム手持ち3組を調整。シルバーの登場位置、赤いギャラドス・三犬・ルギア・ホウオウ・セレビィの出現条件を設計データとプレビューに追加。まだ実戦未対応。</p><hr class="separator"><p class="small"><b>v5.6：</b>ジョウト編の骨子を追加。御三家、ジム8人、四天王・チャンピオン、タマゴ9種類、イベント案をプレビュー表示。実プレイ・地方切替はまだ未実装。</p><hr class="separator"><p class="small"><b>v5.6：</b>タイトル画面と地方選択を追加。ジョウトは殿堂入り後に解放（冒険本編は今後実装）。設定をタイトル画面から開く方式に変更。カントーの既存データは維持。</p><hr class="separator"><p class="small"><b>v5.3：</b>管理者テスト画面から本番データにポケエネをプレゼントできる機能を追加。</p><hr class="separator"><p class="small"><b>v5.3：</b>草原・青空・街の雰囲気を取り入れたゲーム風の背景に刷新。画面ごとの色分け、半透明パネル、立体的なボタンに変更。ゲーム進行とセーブ仕様は維持。</p><hr class="separator"><p class="small"><b>v5.3：</b>タマゴから生まれるポケモンのレベルを次のジムに合わせて変更（Lv.10〜45）。</p><hr class="separator"><p class="small"><b>v5.3：</b>すいとる・メガドレイン・ギガドレインなどの攻撃技にHP吸収効果を追加。</p><hr class="separator"><p class="small"><b>v5.3：</b>ぼうけんで受け取れるポケモンのレベルを次のジム・ボスに合わせて調整。</p><hr class="separator"><p class="small"><b>v5.3：</b>ねこだましの優先度+3、登場後最初の攻撃時だけ成功、命中時100%ひるみを実装。通常のひるみも相手が行動前のときだけ有効に修正。</p><hr class="separator">
+function renderSettings(){return `<div class="card"><button class="btn alt wide" onclick="openTitle()">← タイトルへ もどる</button><h2>⚙️ せってい</h2><p>プレイヤー：<b>${esc(state.player)}</b></p><p>ほぞん：☁️ Firebase（Googleログイン）</p><div class="notice"><b>${saveMode==='admin'?'🧪 かんりしゃテスト（べつデータ）':'🏠 いつものぼうけん（ほんばんデータ）'}</b><br>ふたつのセーブは べつべつに ほぞんされるよ。</div><p class="muted">${esc(cloudStatus)}</p><hr class="separator"><button class="btn alt wide" onclick="cloudLogout()">Googleから ログアウト</button><hr class="separator"><button class="btn alt wide" onclick="adminLogin()">🔑 かんりしゃモード：${saveMode==='admin'?'ON（テスト）':'OFF'}</button>${saveMode==='admin'?`<div class="card" style="background:#fff5e8"><h3>🧪 テストよう そうさ</h3><p class="small">このへんこうは テストデータだけに はんえいするよ。</p><div class="grid2"><button class="btn gold" onclick="adminSetProgress()">ジムの しんこうを へんこう</button><button class="btn gold" onclick="adminLevelTeam()">パーティーの レベルを へんこう</button></div><button class="btn gold wide" style="margin-top:10px" onclick="adminOpenJohto()">🌸 ジョウトへ すぐいく（テストだけ）</button><button class="btn alt wide" style="margin-top:10px" onclick="resetAdminProgress()">🔄 テストの しんこうを リセット</button><button class="btn gold wide" style="margin-top:10px" onclick="adminGiftEnergy()">🎁 大貴に ポケエネを プレゼント</button><p class="small">送り先は本番セーブの地方。テストデータのポケエネは減らないよ。</p></div>`:''}<hr class="separator"><button class="btn alt wide" onclick="exportSave()">💾 セーブデータをかきだす</button><button class="btn alt wide" style="margin-top:8px" onclick="importSave()">📂 セーブデータをよみこむ</button><hr class="separator"><button class="btn alt wide" onclick="resetGame()">さいしょから やりなおす</button></div><div class="card"><h2>📝 更新履歴（v8.0.0-beta.2）</h2><p class="small"><b>v8.0.0-beta.2：</b> ガラルの にゅうじょう・キョダイわざ・バリアの えんしゅつを こうしん。がぞうは ホームで えらべるよ。</p><p class="small"><b>v8.0.0-beta.1：</b> ガラルちほうと キョダイレイドを ついかしたよ。</p><p class="small"><b>v7.17.38：</b> アローラ ゴローンは つながりのヒモで しんかするよ。</p><p class="small"><b>v7.17.37：</b> デンヂムシは かみなりのいしで クワガノンに しんかするよ。</p><p class="small"><b>v7.17.36：</b> ククイはかせは アローラの さいしゅうしんか 3びきで しょうぶ。せんようZワザも つかうよ。</p><p class="small"><b>v7.17.35：</b> シグナルビームの こんらんと、まひなどの ついかこうかの せつめいを なおしたよ。</p><p class="small"><b>v7.17.34：</b> コスモッグから ソルガレオに しんかするように したよ。</p><p class="small"><b>v7.17.30：</b> シンクロノイズの タイプじょうけんと サイコファングの かべを こわす こうかを ついか。</p><p class="small"><b>v7.17.29：</b> クチナシの ペルシアンを アローラの すがた（あくタイプ）に なおしたよ。</p><p class="small"><b>v7.17.28：</b> ベベノムの なかまに なったときの おはなしを なおしたよ。</p><p class="small"><b>v7.17.27：</b> アローラロコン・アローラサンドは こおりのいし（50ポケエネ）で しんかするよ。</p><p class="small"><b>v7.17.26：</b> グズマは 3びきで しょうぶするよ。</p><p class="small"><b>v7.17.14：</b> アローラリーグは Lv.55から 2ずつ つよくなるよ。</p><p class="small"><b>v7.17.13：</b> てした 2ひき、さいごに ぬしと しょうぶ。「ぬし」「てした」の マークも つけたよ。</p><p class="small"><b>v7.17.11：</b> アローラで かったあと、タマゴや であいの あんないを なおしたよ。</p><p class="small"><b>v7.17.5：</b> アローラの ホームを ほかの ちほうと そろえ、であいを しまめぐりの とちゅうに ふやしたよ。</p><p class="small"><b>v7.17.4：</b> アローラの タマゴを こわけにして、うまれる ポケモンと しょうぶの あいてが みえるように。ぬしと てしたは ひとつの しょうぶに。</p><p class="small"><b>v7.17.3：</b> うちおとすで じめんわざが あたるように。</p><p class="small"><b>v7.16.7：</b> カロスの タマゴを カロスで はじめて とうじょうした ポケモンに そろえた。</p><p class="small"><b>v7.16.6：</b> フライングプレスは かくとうと ひこうの あいしょうを つかう。</p><p class="small"><b>v7.16.5：</b> クノエでは ぼうけんで ニンフィアLv.35が なかまに。</p><p class="small"><b>v7.16.4：</b> バトル中に のこっている ポケモンの かずを ひょうじ。</p><p class="small"><b>v7.16.3：</b> カロスの しょうり画面で せりふと おはなしを わけた。</p><p class="small"><b>v7.16.2：</b> カロスの トレーナー画像を しゅうせい。</p><p class="small"><b>v7.16.1：</b> とくべつバトルで かったら、たたかった ときと おなじ レベルで なかまに なるよ。<br><b>v7.15.19：</b> イッシュの リーグまえの とくべつバトルを きょうか。たいせんと なかまの レベルは べつに ひょうじするよ。<br><b>v7.15.18：</b> イッシュの リーグに いくまえに、ビクティニたちと たたかって なかまに できるよ。<br><b>v7.15.17：</b> イッシュの リーグは Lv.50から 2ずつ あがるよ。チャンピオンの アイリスに かつと ほうちで 100ポケエネ／じかん！<br><b>v7.15.16：</b> キュレムに かつと「いでんしのくさび」が つかえるよ。BW2チャレンジの レベルと ほうしゅうも みなおしたよ。<br><b>v7.15.1：</b> イッシュの でんどういりの あと、ホミカ・シズイと しょうぶ！ そのさきで チャンピオンの アイリスが まっているよ。<br><b>v7.15.0：</b> シンオウで でんどういり すると、だい5しょう イッシュが かいほう。<br><b>v7.14.32：</b> ホウエンで なかまにした レックウザが、りゅうせいぐんと ガリョウテンセイを おぼえられる。<br><b>v7.14.31：</b> シンオウの スボミーは、だいすききのみセット（50ポケエネ）で ロゼリアに しんか。<br><b>v7.14.30：</b> ずかんの さいごは、ナナカマドはかせが シェイミへ あんない。<br><b>v7.14.29：</b> シャドーダイブで すがたを けし、つぎの ターンに まもるを やぶる。<br><b>v7.14.28：</b> とっておきと ゴッドバードの こうかを さいげん。<br><b>v7.14.26〜27：</b> シンオウの とくべつバトルで かつと、そのばで なかまに。うけとりまちも ひきつぐ。<br><b>v7.14.25：</b> ジョウトの ぼうけんを みやすく。<br><b>v7.14.24：</b> マナフィ・フィオネは そのばで なかまに。ロトムなど 5ひきは Lv.70、ダークライと アルセウスは Lv.75。<br><b>v7.14.23：</b> とんぼがえりが あたったあと、こうたい するか えらべるように。どの ちほうも、リーグいこうの しんこうで ほうちしゅうえきが さいだい 100 エネ/時に。<br><b>v7.14.22：</b> タマンタが Lv.40から マンタインに しんかできるように。<br><b>v7.14.21：</b> シンオウの バトルでは であいだけを かいほうし、「ぼうけん」で なかまに。オーバの ハガネールを ブーバーンに へんこう。<br><b>v7.14.20：</b> シンオウの してんのうと シロナを 3びきに そろえ、メガヤンマは「ぼうけん」で なかまに。<br><b>v7.14.19：</b> じんつうりきに 10%の ひるみを ついか。<br><b>v7.14.18：</b> リョウの ポケモンを 3びきに へんこう。<br><b>v7.14.17：</b> ディアルガ・パルキアを Lv.50に そろえた。<br><b>v7.14.16：</b> ドンカラスは アカギに かったあと「ぼうけん」で なかまに。ディアルガ・パルキアの タイプひょうじを 修正。<br><b>v7.14.15：</b> おにびの めいちゅうを 85%に そろえ、おにびと こおりのいぶきの せつめいを ついか。<br><b>v7.14.14：</b> アカギ戦を 3びきに へんこう。ギンガだんを タイプではなく しょぞくとして ひょうじ。<br><b>v7.14.13：</b> スズナ・デンジの ジム戦を 3びきに へんこう。野生戦の 登場と チビノーズの メッセージを 修正。<br><b>v7.14.12：</b> リオルの しんかを なつきしんか（だいすききのみセット・50ポケエネ）に へんこう。<br><b>v7.14.11：</b> シンオウの とくべつバトルで まけたあと、ぼうけんに もどるようにした。アルセウスに「さばきのつぶて」を追加。<br><b>v7.14.7：</b> 管理者のポケエネプレゼントで、本番セーブの送り先の地方をえらべるようにした。<br><b>v7.13.8：</b> ホウエンのストーリー背景と殿堂入り演出、特別バトルの表示・技を更新。レックウザとデオキシスのHPはLv.70の通常値に。<br><b>v7.13.7：</b> バトルの技パネル全体を技のタイプで色分け。相性表示はそのまま。<br><b>v7.13.6：</b> ジョウトのとくべつチャレンジ一覧に ポケモンのすがたを追加。</p><p class="small"><b>v7.13.4：</b> ワタルに勝ったときのジョウト殿堂入り演出と記録を追加。</p><p class="small"><b>v7.13.3：</b> バトルで4ばい弱点を「◎◎」、2ばい弱点を「◎」で表示。</p><p class="small"><b>v7.13.2：</b> デリバードが「プレゼント」を おぼえて つかえるように修正。</p><p class="small"><b>v7.13.1：</b> おいうちが こうたいまえに あたるように変更。あかいギャラドス戦の画像と表示を修正。</p><p class="small"><b>v7.13：</b> スピードスター・つばめがえしなどの必中技を修正。命中率の表示も「必中」に変更。<br><b>v7.12：</b> トリックフラワー・じゃどくのくさり・デカハンマーの効果をバトルDXと共通化。ポケモンの習得技は変更なし。<br><b>v7.11：</b> 「ロケットずつき」を修正。1ターン目にぼうぎょを上げ、2ターン目に攻撃。<br><b>v7.10：</b> 「もえつきる」を追加。命中すると、交代するまで使ったポケモンのほのおタイプがなくなる。<br><b>v7.9：</b> すてみタックルなどの 反動を 整数の割合で 表示。対戦DXと 処理を 統一。</p><p class="small"><b>v7.8：</b> ボックス・パーティー・入れ替え画面に、ポケモンのタイプを表示。<br><b>v7.7：</b> わざの いりょくが あがる じょうけんと、れんぞくわざの めいちゅうを しゅうせい。<br><b>v7.6：</b> しばり・2ターンわざ・あとから あたるわざ・ころがる・アシストパワー・一撃必殺に対応。<br><b>v7.5：</b>いばる・ふいうち・やどりぎのタネの効果を調整。</p><p class="small"><b>v7.4：</b>既存の技の初回条件・相性・溜め・反動・HPによる威力変化などを調整。</p><p class="small"><b>v7.3：</b>バトルDXと共通の技効果。自分の能力変化、もうどく、まもる、HP回復を調整。</p><p class="small"><b>v7.2：</b>はなびらのまいをORASの動きに調整。ジョウトのネイティ・ネイティオがナイトヘッド／あやしいひかりを使用可能に。はかせの初登場画像を見直し。</p><p class="small"><b>v7.1：</b>なかま加入・タマゴふ化の画面でポケモンの画像を大きく中央に表示。複数の仲間も画面幅に合わせて表示。</p><p class="small"><b>v7.0：</b>ジョウトのチャンピオンに勝つとホウエンを解放。初回のジョウトは100ポケエネから開始。ホウエンの技候補はORAS準拠。図鑑の入手条件と進化を見やすく表示。</p><p class="small"><b>v6.68：</b>ジョウトのごさんけイベントを通常は「ごさんけ」とだけ表示し、開くと未入手のパートナーだけを選べるように修正。</p><p class="small"><b>v6.67：</b>ジョウトの技候補が表示されない問題を修正。ジョウトではハートゴールド・ソウルシルバーのレベルアップ習得表を使用。カントーの技候補は変更なし。</p><p class="small"><b>v6.66：</b>地方別の表示設定を共通化。初回のテスト・本番セーブ枠作成時に初期化済みデータを確実に読み込むよう修正。構文・進行データの回帰チェックを追加。</p><p class="small"><b>v6.66：</b>特別バトル敗北後も「ぼうけん」に戻るよう地方共通の敗北処理を修正。ジョウト進行値の上限を明示し、セーブ・地方切替の静的回帰点検を実施。</p><p class="small"><b>v6.66：</b>両地方の画面構造とジョウト進行・勝利報酬を点検。ジョウトの特別バトル勝利時にもLv×10の報酬を付与し、勝利後は「ぼうけん」に戻る。ホーム画面の余分な閉じタグを削除し、進行値の範囲外を防止。</p><p class="small"><b>v6.66：</b>敗北時の報酬・メッセージを地方共通化。トレーナー画像のURL生成と代替画像の処理を共通化。<br><b>v6.36：</b>両地方のジム紹介カード・バッジ一覧・タマゴ一覧の並びとコンプリート表示を同一関数へ統合。地方別のデータとボタン動作は維持。</p><p class="small"><b>v6.66：</b>カントー・ジョウトのパーティー表示、冒険記録、バッジ一覧、勝利演出を共通コンポーネント化。ジョウト勝利時もバッジ獲得・放置収益アップ・タマゴ解禁を案内。</p><h2 style="display:none"></h2><p class="small"><b>v6.66：</b>ジョウト図鑑をカントーと同じ共通画面に統一。未入手シルエット・絞り込み・詳細・進捗バーを追加。</p><h2 style="display:none"></h2><p class="small"><b>v6.66：</b>ジョウトのタマゴ表示をカントーと同じ4段階レア度・入手状況・コンプリート表示に統一。</p><hr class="separator"><p class="small"><b>v6.66：</b>ジョウト100種の日本語名を追加。ホーム・ストーリー・ジムバッジ・手持ち表示・トレーナーの戦闘前後会話をカントーの共通デザインに統一。</p><hr class="separator"><p class="small"><b>v6.66：</b>ジョウト全トレーナーの立ち絵を複数世代の画像で再試行し、ポケモン画像は公式アートへフォールバック。戦闘画面にも適用。</p><hr class="separator"><p class="small"><b>v6.27：</b>管理者テストの進行だけをリセットするボタンを追加。ジョウトのジムリーダー画像を地方別に設定し、ハヤトの立ち絵・ポケモン画像の表示を改善。</p><hr class="separator"><p class="small"><b>v6.66：</b>カントーずかん150種類達成でミュウが受取可能になった際、ぼうけんの通知件数に1件加算。受取後は消え、ほかのイベント件数と合算。</p><hr class="separator"><p class="small"><b>v6.66：</b>あく・はがねタイプの相性表が欠けていた問題を修正。かみくだく等のあく技がエスパーに2倍となるよう改善。</p><hr class="separator"><p class="small"><b>v6.21：</b>げきりん・あばれるは2〜3ターン同じ技を自動使用し、その間は技変更・交代不可。終了後は混乱し、混乱中は1/3で自傷。敵味方共通。</p><hr class="separator"><p class="small"><b>v6.20：</b>ゆめくいは相手がねむり状態のときだけ成功するよう修正。与えたダメージの50%を回復する効果は維持し、技説明にも条件を明記。</p><hr class="separator"><p class="small"><b>v6.21：</b>まひ中は行動順計算のすばやさを半分に、やけど中は物理技の攻撃力を半分に補正。従来のまひ25%行動不能・やけど毎ターン最大HP1/16ダメージは維持。敵味方共通。</p><hr class="separator"><p class="small"><b>v6.21：</b>カントーのロケット団サカキ・四天王・グリーン・ブルー撃破で放置ポケエネ効率が50→55→60→65→70→80→100/時まで上昇。勝利画面にも効率アップを表示。ジョウトは地方別の従来効率を維持。</p><hr class="separator"><p class="small"><b>v6.16：</b>ジョウトのあかいギャラドスを「ぼうけん」の特別チャレンジに移動。ミカン撃破後に通知件数へ追加し、バトル勝利で仲間になることを明記。既存のストーリー進行データは維持。</p><hr class="separator"><p class="small"><b>v6.15：</b>カンナ・キクコ・ブルーのトレーナー画像参照を修正。画像が読み込めない場合は手持ちポケモン画像に切り替えるよう改善。</p><hr class="separator"><p class="small"><b>v6.13：</b>アクアジェットなどの先制技に優先度を説明表示。古い技キャッシュにも優先度を補正し、ふいうちの成功条件を追加。</p><hr class="separator"><p class="small"><b>v6.12：</b>ずつき・かみつく・いわなだれ等のひるみ確率と、かみくだくの防御ダウンを技説明・戦闘処理で統一。古い技キャッシュにも対応。</p><hr class="separator"><p class="small"><b>v6.9：</b>あいてのポケモンを倒した後、次の相手が出る際に手持ちの交代か続行を選択できるように変更。交代時の追加攻撃はなし。</p><hr class="separator"><p class="small"><b>v6.8：</b>ひるみ技の確率と先制時のみの行動阻止、ほのおのうず等の4〜5ターン継続ダメージ・交代解除、かみくだく等の能力変化追加効果を反映。</p><hr class="separator"><p class="small"><b>v6.7：</b>みだれひっかき等の連続攻撃（2〜5回）、とっしん等の反動ダメージ、じばく・だいばくはつの自分ひんしを実装。技説明とHP演出にも反映。</p><hr class="separator"><p class="small"><b>v6.7：</b>管理者テストモードではカントー殿堂入り前でもジョウトを選択可能に。設定画面に「ジョウトへ すぐいく」ボタンを追加。通常セーブの解放条件は変更なし。</p><hr class="separator"><p class="small"><b>v6.7：</b>マリル→マリルリ（Lv18）、ヒマナッツ→キマワリ（たいようのいし・50ポケエネ）を追加。ジョウトの冒険イベント通知を受取条件・受取済みフラグと連動するよう修正。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウトの特別な出会い5件を会話イベントとして実装。御三家は選択・残り1匹の配布に対応。</p><p class="small"><b>v6.7：</b>両地方の8個目ジムクリア後はセキエイこうげん、チャンピオン撃破後は殿堂入り記念の背景へ変更。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウトで御三家選択、地方別パーティー・進行、共通ポケエネ、ジム・シルバー・四天王・伝説戦、仮タマゴ・イベントを遊べる試作版として実装。</p><hr class="separator"><p class="small"><b>v6.7：</b>ジョウト戦闘の確定仕様（全トレーナー3匹、シルバー固定Lv25、特別戦の再挑戦・仲間化、8匹の優先技）を設計データとプレビューに反映。実戦接続は今後。</p><hr class="separator"><p class="small"><b>v5.8：</b>ジョウトのジム・シルバー・四天王・ワタルの戦闘前後セリフと、伝説イベントの演出文を設計データ・確認画面に追加。</p><hr class="separator"><p class="small"><b>v5.8：</b>シルバーをLv25、ベイリーフ・マグマラシ・アリゲイツの3匹に変更（設計プレビュー）。</p><hr class="separator"><p class="small"><b>v5.6：</b>ジョウトのジム手持ち3組を調整。シルバーの登場位置、赤いギャラドス・三犬・ルギア・ホウオウ・セレビィの出現条件を設計データとプレビューに追加。まだ実戦未対応。</p><hr class="separator"><p class="small"><b>v5.6：</b>ジョウト編の骨子を追加。御三家、ジム8人、四天王・チャンピオン、タマゴ9種類、イベント案をプレビュー表示。実プレイ・地方切替はまだ未実装。</p><hr class="separator"><p class="small"><b>v5.6：</b>タイトル画面と地方選択を追加。ジョウトは殿堂入り後に解放（冒険本編は今後実装）。設定をタイトル画面から開く方式に変更。カントーの既存データは維持。</p><hr class="separator"><p class="small"><b>v5.3：</b>管理者テスト画面から本番データにポケエネをプレゼントできる機能を追加。</p><hr class="separator"><p class="small"><b>v5.3：</b>草原・青空・街の雰囲気を取り入れたゲーム風の背景に刷新。画面ごとの色分け、半透明パネル、立体的なボタンに変更。ゲーム進行とセーブ仕様は維持。</p><hr class="separator"><p class="small"><b>v5.3：</b>タマゴから生まれるポケモンのレベルを次のジムに合わせて変更（Lv.10〜45）。</p><hr class="separator"><p class="small"><b>v5.3：</b>すいとる・メガドレイン・ギガドレインなどの攻撃技にHP吸収効果を追加。</p><hr class="separator"><p class="small"><b>v5.3：</b>ぼうけんで受け取れるポケモンのレベルを次のジム・ボスに合わせて調整。</p><hr class="separator"><p class="small"><b>v5.3：</b>ねこだましの優先度+3、登場後最初の攻撃時だけ成功、命中時100%ひるみを実装。通常のひるみも相手が行動前のときだけ有効に修正。</p><hr class="separator">
 <p class="small"><b>v3.8：</b>攻撃技の追加効果（まひ・やけど・こおり・どく・ねむり・ひるみ）を確率で発動するよう修正。</p><hr class="separator"><p class="small"><b>v4.2：</b>倒れたときに次のポケモンを選べるよう変更。<br>すべてのタマゴの価格を10ポケエネに統一。</p>
 <hr class="separator"><p class="small"><b>v3.7：</b>ボックスから直接パーティーを入れ替えるボタンを追加。更新履歴を漢字表記に変更。</p>
 <hr class="separator"><p class="small"><b>v3.6：</b>進化演出が終了しない問題を修正。鳴き声の処理とスキップボタンを改善。</p>
@@ -3069,17 +3306,17 @@ function renderBattle(){
  let b=battle,a=activeMon('allies'),e=activeMon('enemies');
  if(isAlola()){primeAlolaPortrait(a);primeAlolaPortrait(e);}
  const identity=battleIdentity(b,e);
- const back=isGalar()?sprite(a.id,a.shiny):`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/${a.shiny?'shiny/':''}${a.id}.png`;
- const playerImg=`<img src="${back}" alt="${esc(a.name)}" onerror="this.src='${sprite(a.id,a.shiny)}'">`;
+ const back=isGalar()?galarSprite(a.id,a.shiny,'back'):`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/${a.shiny?'shiny/':''}${a.id}.png`;
+ const playerImg=isGalar()?`<img src="${back}" alt="${esc(a.name)}" onerror="rewardPortraitFallback(this,${a.id},${!!a.shiny})">`:`<img src="${back}" alt="${esc(a.name)}" onerror="this.src='${sprite(a.id,a.shiny)}'">`;
  return `<header class="top"><h1>⚔️ ${isAlola()?esc(alolaBossName(b.boss)):b.boss.name}戦</h1><span class="tag">ターン ${b.turn}</span></header>
  <div class="battle-trainer-strip" ${identity.backdrop?`style="background-image:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.74)),url('${identity.backdrop}');background-size:cover;background-position:center"`:''}>${identity.portrait}<div><strong>${esc(identity.title)}</strong><span class="muted">${esc(identity.details)}</span></div></div>
  <div class="battle-arena" id="battleArena">
-  <div class="battle-field-row enemy-row"><div class="battle-stats" id="enemyStats">${alolaTotemRole(isAlola()&&b.boss.totem,b.ei,b.enemies.length)} <b>${e.name} Lv.${e.lv}</b>${hpHtml(e)}${idleScreenHtml(e)}${e.barrier?'<strong class="gal-wall">🛡️ バリア × '+e.barrier+'</strong>':''}<div class="muted">あいて のこり ${b.enemies.filter(p=>p.hp>0).length}/${b.enemies.length}匹</div>${compactBattleStats(e,['defense','special-defense'])}</div><div class="battle-fighter enemy" id="enemyFighter" ${alolaTotemIsLead(isAlola()&&b.boss.totem,b.ei,b.enemies.length)?`style="transform:scale(1.10);filter:drop-shadow(0 0 9px #e9bf46)"`:""}>${img(e.id,e.shiny)}</div></div>
+  <div class="battle-field-row enemy-row"><div class="battle-stats" id="enemyStats">${alolaTotemRole(isAlola()&&b.boss.totem,b.ei,b.enemies.length)} <b>${e.name} Lv.${e.lv}</b>${hpHtml(e)}${idleScreenHtml(e)}${e.barrier?'<strong class="gal-wall">🛡️ バリア × '+e.barrier+'</strong><small>ダメージ ¼ · キョダイわざで ２まい はかい</small>':''}<div class="muted">あいて のこり ${b.enemies.filter(p=>p.hp>0).length}/${b.enemies.length}匹</div>${compactBattleStats(e,['defense','special-defense'])}</div><div class="battle-fighter enemy" id="enemyFighter" ${alolaTotemIsLead(isAlola()&&b.boss.totem,b.ei,b.enemies.length)?`style="transform:scale(1.10);filter:drop-shadow(0 0 9px #e9bf46)"`:""}>${img(e.id,e.shiny)}${isGalar()?galarShield(e.barrier):""}</div></div>
   <div class="battle-field-row player-row"><div class="battle-fighter player" id="allyFighter">${playerImg}</div><div class="battle-stats" id="allyStats"><b>${a.name} Lv.${a.lv}</b>${hpHtml(a)}${idleScreenHtml(a)}<div class="muted">みかた のこり ${b.allies.filter(p=>p.hp>0).length}/${b.allies.length}匹</div>${compactBattleStats(a,['attack','special-attack'])}</div></div>
  </div>
  ${alolaZControl(b,a)}<div class="battle-feed" id="battleFeed" role="status" aria-live="polite">${esc(b.log[b.log.length-1]||'わざをえらぼう！')}</div><div class="battle-sound-row">${isGalar()?galarBattleMusic(b.boss):`<label><input type="checkbox" ${cryEnabled?'checked':''} onchange="setBattleCry(this.checked)"> 🔊 ポケモンの なきごえ</label>`}<span>こうげき・HPの えんしゅつ ON</span></div>
- ${kalosMegaReady(b,a)?'<button class="btn gold wide" onclick="megaEvolveKalos()">✨ メガシンカ！</button>':''}${b.movePivot?`<button class="btn wide" onclick="showMovePivotPicker()">🔄 ${esc(b.movePivot.moveName)}の こうたいを えらぶ</button>`:''}${b.awaitingReplacement?'<button class="btn wide" onclick="showFaintedSwitchPicker()">🔄 つぎの ポケモンを えらぶ</button>':''}${b.awaitingVictorySwitch?'<button class="btn wide" onclick="showVictorySwitchPicker()">🔄 こうたいを えらぶ</button>':''}<div class="card" style="margin-top:12px"><h2>⚡ ${a.rampage||a.rollout?'こうげきが つづいている！':'わざをえらぼう！'}</h2><div class="grid2 battle-moves">${idleBattleMoves(a).map((m,i)=>`<div class="battle-move-card" style="${idleMovePanelTone(m.type)}"><button class="battle-move-attack" ${b.busy||a.recharging||idleMoveOnCooldown(a,m)||idleSoundBlocked(a,alolaZDisplay(b,a,m)||m)||a.rollout&&m.slug!==a.rollout.move.slug||a.chargedMove&&m.slug!==a.chargedMove.slug||a.rampage&&m.slug!==a.rampage.slug?'disabled':''} onclick="playerAttack(${i})"><b>${esc(alolaZDisplay(b,a,m)?.name||m.name)}</b>${alolaZDisplay(b,a,m)?`<small>もと：${esc(m.name)} · ${m.category==='status'?'ついかこうか':`いりょく ${m.power} → ${alolaZDisplay(b,a,m).power}`}</small>`:alolaZMoveHint(b,a,m)}${idleSoundBlocked(a,alolaZDisplay(b,a,m)||m)?'<small class="muted">おとわざ ふうじちゅう</small>':''}<small>${m.type==='typeless'?'タイプなし':TYPE_JP[m.type]||m.type} · ${battleCategoryMark(m)}</small><small>${idlePowerLabel(alolaZDisplay(b,a,m)||m)} ／ めいちゅう ${idleAccuracyLabel(alolaZDisplay(b,a,m)||m)}</small>${(m.power>0||m.slug==='magnitude'||isLevelDamageMove(m)||idleOhko(m))?`<small class="effectiveness ${battleEffectClass(alolaZDisplay(b,a,m)||m,e)}">${battleEffectLabel(alolaZDisplay(b,a,m)||m,e)}</small>`:''}</button><button class="battle-move-info" onclick="showBattleMoveInfo(${i})" aria-label="${esc(m.name)}のせつめい">ⓘ せつめい</button></div>`).join('')}</div><button class="btn battle-potion wide" ${b.potionUsed||b.busy||idleActionLocked(a)?'disabled':''} onclick="openBattlePotion()">🧴 かいふくのくすり ${b.potionUsed?'（つかったよ）':'（あと1こ）'}<small>HPと じょうたいを ぜんかいふく</small></button>
- <hr class="separator"><h3>🔄 ポケモンを交代</h3>${idleSpiritBound(a)?'<p class="small muted">かげぬいで こうたいできない！</p>':''}<div class="battle-party" style="margin-top:9px">${b.allies.map((p,i)=>`<button class="poke ${i===b.ai?'selected':''} ${p.hp<=0?'locked':''}" ${p.hp<=0||i===b.ai||b.busy||idleSwitchLocked(a)?'disabled':''} onclick="switchPoke(${i})">${img(p.id,p.shiny)}<div class="name">${p.name}${isAlola()?alolaSignatureIndicator(p):''}</div><div class="tiny">HP ${p.hp}/${p.maxHp}</div></button>`).join('')}</div>
+ ${kalosMegaReady(b,a)?'<button class="btn gold wide" onclick="megaEvolveKalos()">✨ メガシンカ！</button>':''}${b.movePivot?`<button class="btn wide" onclick="showMovePivotPicker()">🔄 ${esc(b.movePivot.moveName)}の こうたいを えらぶ</button>`:''}${b.awaitingReplacement?'<button class="btn wide" onclick="showFaintedSwitchPicker()">🔄 つぎの ポケモンを えらぶ</button>':''}${b.awaitingVictorySwitch?'<button class="btn wide" onclick="showVictorySwitchPicker()">🔄 こうたいを えらぶ</button>':''}<div class="card" style="margin-top:12px"><h2>⚡ ${a.rampage||a.rollout?'こうげきが つづいている！':'わざをえらぼう！'}</h2><div class="grid2 battle-moves">${idleBattleMoves(a).map((m,i)=>`<div class="battle-move-card" style="${idleMovePanelTone(m.type)}"><button class="battle-move-attack" ${b.busy||a.recharging||idleMoveOnCooldown(a,m)||idleSoundBlocked(a,alolaZDisplay(b,a,m)||m)||a.rollout&&m.slug!==a.rollout.move.slug||a.chargedMove&&m.slug!==a.chargedMove.slug||a.rampage&&m.slug!==a.rampage.slug?'disabled':''} onclick="playerAttack(${i})"><b>${esc(alolaZDisplay(b,a,m)?.name||m.name)}</b>${alolaZDisplay(b,a,m)?`<small>もと：${esc(m.name)} · ${m.category==='status'?'ついかこうか':`いりょく ${m.power} → ${alolaZDisplay(b,a,m).power}`}</small>`:alolaZMoveHint(b,a,m)}${a.maxSealed===m.slug&&a.maxSealTurn===b.turn?'<small>この ターンは ふうじちゅう</small>':''}${idleSoundBlocked(a,alolaZDisplay(b,a,m)||m)?'<small class="muted">おとわざ ふうじちゅう</small>':''}<small>${m.type==='typeless'?'タイプなし':TYPE_JP[m.type]||m.type} · ${battleCategoryMark(m)}</small><small>${idlePowerLabel(alolaZDisplay(b,a,m)||m)} ／ めいちゅう ${idleAccuracyLabel(alolaZDisplay(b,a,m)||m)}</small>${(m.power>0||m.slug==='magnitude'||isLevelDamageMove(m)||idleOhko(m))?`<small class="effectiveness ${battleEffectClass(alolaZDisplay(b,a,m)||m,e)}">${battleEffectLabel(alolaZDisplay(b,a,m)||m,e)}</small>`:''}</button><button class="battle-move-info" onclick="showBattleMoveInfo(${i})" aria-label="${esc(m.name)}のせつめい">ⓘ せつめい</button></div>`).join('')}</div><button class="btn battle-potion wide" ${b.potionUsed||b.busy||idleActionLocked(a)?'disabled':''} onclick="openBattlePotion()">🧴 かいふくのくすり ${b.potionUsed?'（つかったよ）':'（あと1こ）'}<small>HPと じょうたいを ぜんかいふく</small></button>
+ <hr class="separator"><h3>🔄 ポケモンを交代</h3>${idleSpiritBound(a)?'<p class="small muted">'+(a.galarPhantasm?'キョダイゲンエイ':'かげぬい')+'で こうたいできない！</p>':''}<div class="battle-party" style="margin-top:9px">${b.allies.map((p,i)=>`<button class="poke ${i===b.ai?'selected':''} ${p.hp<=0?'locked':''}" ${p.hp<=0||i===b.ai||b.busy||idleSwitchLocked(a)?'disabled':''} onclick="switchPoke(${i})">${img(p.id,p.shiny)}<div class="name">${p.name}${isAlola()?alolaSignatureIndicator(p):''}</div><div class="tiny">HP ${p.hp}/${p.maxHp}</div></button>`).join('')}</div>
  <details style="margin-top:12px"><summary class="small">📜 バトルログを見る</summary><div class="log" id="battleLog">${b.log.slice(-15).map(x=>`<div>${esc(x)}</div>`).join('')}</div></details>
  <button class="btn alt wide" style="margin-top:13px" onclick="retreat()">バトルをやめる（ペナルティなし）</button></div>`;
 }
@@ -3107,11 +3344,12 @@ function animateBattleHp(side,from,to,max){
 function pokemonOnlyEncounter(boss){
  return !!(boss.wild||boss===SNORLAX_BOSS||LEGEND_BOSSES.includes(boss)||JOHTO_SPECIAL_BATTLES.includes(boss)||HOENN_SPECIAL.includes(boss)||(isAlola()&&alolaStoryPokemon(boss)));
 }
-function enemyEntryMessage(b,mon){if(isGalar()&&b.enemies.length>1&&b.ei===b.enemies.length-1)return 'さあ、さいごの １ぴき！ '+mon.name+'の とうじょうだ！';if(isAlola()&&b.boss.totem)return `${alolaTotemIsLead(true,b.ei,b.enemies.length)?'ぬし':'てした'}の ${mon.name}が あらわれた！`;return pokemonOnlyEncounter(b.boss)?`${mon.name}が あらわれた！`:`${b.boss.name}は ${mon.name}を くりだした！`;}
+function enemyEntryMessage(b,mon){if(isGalar()&&galarLast(b))return 'さあ、さいごの １ぴき！ '+mon.name+'の とうじょうだ！';if(isAlola()&&b.boss.totem)return `${alolaTotemIsLead(true,b.ei,b.enemies.length)?'ぬし':'てした'}の ${mon.name}が あらわれた！`;return pokemonOnlyEncounter(b.boss)?`${mon.name}が あらわれた！`:`${b.boss.name}は ${mon.name}を くりだした！`;}
 function battleOpeningMessage(boss,mon){if(isGalar()&&boss.city?.includes('スタジアム'))return 'だいかんせい！ '+boss.name+'の にゅうじょうだ！';return pokemonOnlyEncounter(boss)?`${mon.name}が あらわれた！`:`${boss.name}が しょうぶを しかけてきた！`;}
 async function battleIntro(b){
  if(battle!==b)return;const seq=++battleSequence;
  b.busy=true;render();
+ if(isGalar()){await galarEntrance(b.boss);if(battle!==b||seq!==battleSequence)return}
  if(isAlola()&&b.boss.totem){battleMessage('てした 2ひきの あとに、ぬしが でてくるよ！');await battleWait(850);}
  else if(!pokemonOnlyEncounter(b.boss)){battleMessage(battleOpeningMessage(b.boss,activeMon('enemies')));await battleWait(850);}
  for(const [side,mon] of [['enemies',activeMon('enemies')],['allies',activeMon('allies')]]){
@@ -3124,13 +3362,19 @@ async function battleIntro(b){
 async function animatedAttack(att,def,move,b){
  if(battle!==b)return false;
  const side=b.allies.includes(def)?'allies':'enemies';
- const old=def.hp,oldAttHp=att.hp,logStart=b.log.length;
+ const old=def.hp,oldAttHp=att.hp,oldBarrier=def.barrier,logStart=b.log.length;
  battleMessage(att.recharging?att.name+'は はんどうで うごけない！':`${att.name}の ${move.name}！`);await battleWait(480);
  if(battle!==b)return false;
  att.rampageAction=false;const pivotHit=attack(att,def,move);
+ if(move.galarMax&&b.galarCast===move){
+  b.galarCast=null;
+  await galarCutIn(att,move,side==='enemies'?'allies':'enemies');
+  if(battle!==b)return false;
+ }
  if(!sharedRule(move.slug).rampage&&att.rampageAction&&att.rampage&&att.rampage.slug===move.slug){att.rampage.remaining--;if(att.rampage.remaining<=0){att.rampage=null;if(att.hp>0){att.confusionTurns=SharedMoveEffects.turns('confusion');b.log.push(`${att.name}は あばれつかれて こんらんした！`)}}}
  updateBattleStageDisplays();
  const entries=b.log.slice(logStart),hit=old-def.hp;
+ if(oldBarrier>def.barrier){await galarBreak(def.barrier);if(battle!==b)return false}
  if(hit>0)battleHitEffect(side,hit);
  if(hit!==0)animateBattleHp(side,old,def.hp,def.maxHp);
  if(att.hp!==oldAttHp){const attSide=b.allies.includes(att)?'allies':'enemies';if(att.hp<oldAttHp)battleHitEffect(attSide,oldAttHp-att.hp);animateBattleHp(attSide,oldAttHp,att.hp,att.maxHp)}
@@ -3169,8 +3413,12 @@ async function resolveMovePivot(b,att,def,move){
 async function animatedSwitchCheck(b){
  if(battle!==b)return true;
  const oldEnemy=b.ei,oldAlly=b.ai;
+ // A KO can open the replacement dialog before animatedTurnEnd. Resolve
+ // the surviving side's pending Max effects once, before anyone switches.
+ if(isGalar()&&(activeMon('allies').hp<=0||activeMon('enemies').hp<=0)&&
+    nextAlive(b.allies)>=0&&nextAlive(b.enemies)>=0)galarTick();
  if(endCheck())return true;
- if(b.ei!==oldEnemy){render();battleMessage(enemyEntryMessage(b,activeMon('enemies')));playBattleCry(activeMon('enemies'));await battleWait(1050)}
+ if(b.ei!==oldEnemy){render();if(isGalar()){await galarFinale(b,activeMon('enemies'));if(battle!==b)return true}battleMessage(enemyEntryMessage(b,activeMon('enemies')));playBattleCry(activeMon('enemies'));await battleWait(1050)}
  if(b.awaitingVictorySwitch){b.busy=true;render();showVictorySwitchPicker();return true;}
  if(b.awaitingReplacement){
   b.busy=true;render();
@@ -3230,7 +3478,6 @@ async function useBattlePotion(i){
  if(isGalar()){
   const b=battle;b.maxPreview=null;
   const em=galarEnemyMove(b,enemy,idleSelectedEnemyMove(enemy));
-  if(em.galarMax){b.enemyMaxUsed=true;await galarCutIn(enemy,em,'enemies');if(battle!==b)return}
   await animatedAttack(enemy,a,em,b);if(battle!==b)return;
   enemy.actedThisTurn=true;
   if(enemy.hp<=0||a.hp<=0)idleResolveDelayed();
@@ -3445,6 +3692,7 @@ function idleMagnitudeRoll(){
  return {level:4+i,power:IDLE_MAGNITUDE_POWERS[i]};
 }
 function attack(att,def,m){
+ const chosenMove=m;
  const firstAction=!att.activeActions;att.activeActions=(att.activeActions||0)+1;
  if(att.smackDownInterruptedTurn===battle.turn){att.smackDownInterruptedTurn=null;return}
  const furyChain=att.furyCutterHits||0;att.furyCutterHits=0;
@@ -3472,6 +3720,11 @@ function attack(att,def,m){
  }
  if(m.slug==='burn-up'&&att.status==='freeze'){att.status=null;att.statusTurns=0;battle.log.push(att.name+'の こおりが とけた！')}
  if(idleMoveOnCooldown(att,m)){battle.log.push(att.name+'の '+m.name+'！ れんぞくでは つかえない！');return}
+ if(m.galarMax){
+  const flag=battle.allies.includes(att)?'playerMaxUsed':'enemyMaxUsed';
+  if(battle[flag])return;
+  battle[flag]=true;battle.galarCast=chosenMove;
+ }
  att.repeatMoveBlocked=special.noConsecutive?m.slug:null;
  if(advanced.semi&&!charged){
   att.chargedMove=m;att.semiInvulnerable=advanced.semi;
@@ -3550,7 +3803,10 @@ function attack(att,def,m){
   idleBeakContact(att,def,m);
  }
  if(total>0){
-  if(m.galarMax)galarMaxEffect(att,def,m);
+  if(m.galarMax){
+   if(def.protecting&&![892,10191].includes(m.galarMax))battle.log.push('まもって ダメージを へらした！');
+   else galarMaxEffect(att,def,m);
+  }
   idleSpiritShackle(att,def,m);
   idleThroatChop(def,m);
   // Sparkling Aria cures the hit target's burn, without boosting power or transferring the effect to Z-Moves.
@@ -3655,10 +3911,7 @@ async function playAttackTurn(i){
   if(battle!==b)return;
   const def=activeMon(target);
   if(activeMon(side)!==att||att.hp<=0||def.hp<=0)break;
-  if(move.galarMax&&!att.recharging){
-   if(side==='allies')b.playerMaxUsed=true;else b.enemyMaxUsed=true;
-   await galarCutIn(att,move,side);if(battle!==b)return;
-  }
+
   if(move.alolaZ&&!att.recharging){if(side==='allies')b.playerZUsed=true;else b.enemyZUsed=true;await alolaCutIn(att,move,side);}
   await animatedAttack(att,def,move,b);
   if(battle!==b)return;
@@ -3693,7 +3946,6 @@ async function switchPoke(i){
  if(battle!==b)return;
  if(!intercept&&em){
   const a=activeMon('allies');
-  if(em.galarMax){b.enemyMaxUsed=true;await galarCutIn(e,em,'enemies');if(battle!==b)return}
   await animatedAttack(e,a,em,b);e.actedThisTurn=true;
   if(e.hp<=0||a.hp<=0)idleResolveDelayed();
   if(await animatedSwitchCheck(b))return;

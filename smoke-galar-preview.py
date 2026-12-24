@@ -1,0 +1,68 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import os
+out=Path(os.getenv('GAL_TEST_DIR','.'))
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
+ p=b.new_page(viewport={'width':375,'height':810})
+ p.set_default_timeout(2300);errors=[];req=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('request',lambda r:req.append(r.url) if r.url.startswith('http') else None)
+ p.goto((out/'Galar-v8-beta2-Offline.html').resolve().as_uri())
+ def click(s):p.locator('button[onclick^="'+s+'"]').first.click()
+ def shot(s):p.screenshot(path=str(out/(s+'.png')))
+ def first(id):p.evaluate("openPoke(own("+str(id)+").uid)")
+ def close():p.evaluate("closeModal()")
+ def evolve(id,to):
+  first(id);shot('branch'+str(id)+'-'+str(to))
+  p.locator('button[onclick^="evolve"][onclick$=",'+str(to)+')"]').click()
+  p.locator('#evolutionDone').click()
+  assert p.evaluate('!!own('+str(to)+')')
+ try:
+  shot('demo')
+  p.emulate_media(reduced_motion='reduce')
+  p.set_viewport_size({'width':320,'height':568})
+  click('previewMax')
+  assert p.locator('.gal-star').evaluate("el=>getComputedStyle(el).animationName==='none'")
+  shot('small-cut');p.locator('.gal-cut button').click()
+  p.set_viewport_size({'width':844,'height':390})
+  click('previewMax');shot('landscape-cut');p.locator('.gal-cut button').click()
+  p.emulate_media(reduced_motion='no-preference')
+  p.set_viewport_size({'width':375,'height':810})
+  assert p.locator('#preview-max option').count()==19
+  click('galarEntrance');p.locator('.gal-intro button').click()
+  for k,label in [('812','キョダイコランダ'),('892','キョダイイチゲキ'),('10191','キョダイレンゲキ')]:
+   p.select_option('#preview-max',k);click('previewMax')
+   assert label in p.locator('.gal-title').inner_text()
+   p.locator('.gal-cut button').click()
+  assert p.evaluate('!state.starter&&state.energy<101&&!state.galarMax.length')
+  click('openGalar');click('chooseSinnohStarter');click('pickSinnohStarter(813)')
+  p.reload();click('openGalar');assert p.evaluate('state.starter===813')
+  p.locator('[data-tab="story"]').click();click('startSinnohBattle');click('beginGymBattle')
+  p.wait_for_function('battle&&battle.enemies.length===2')
+  p.reload();click('openGalar')
+  p.locator('.gal-art summary').first.click()
+  p.locator('#galInput').set_input_files([{'name':'813.png','mimeType':'image/png','buffer':Path('apple-touch-icon.png').read_bytes()}])
+  p.wait_for_function("GAL_ART.has('813')&&document.querySelector('.gal-icon[src^=blob]')?.naturalWidth>0")
+  p.reload();click('openGalar');assert p.evaluate('!GAL_ART.size')
+  print('PASS file trial, intro, Max previews, save/reload, first battle, temporary local artwork')
+  p.evaluate('state.galarStage=5;state.energy=2000;state.galarSoup=3;Math.random=()=>0;hatchSinnoh(3);closeModal()')
+  assert p.evaluate('galarCount(840)===1&&!!own(840)')
+  evolve(840,842);p.evaluate('hatchSinnoh(3);closeModal()');evolve(840,841)
+  p.evaluate("state.galarStage=22;changeTab('events')")
+  click('openSinnohGift(10)');shot('slowpoke');click('claimSinnohGift(10,10164)');close()
+  evolve(10164,10165);evolve(10164,10172)
+  p.evaluate("state.galarStage=27;add(898,90,false);add(896,85,false);add(897,85,false);changeTab('team')")
+  first(898);click('galarRide(10193)');shot('white')
+  click('galarRide(10194)');shot('black');close()
+  p.reload();click('openGalar')
+  assert p.evaluate('galarForm(own(898))===10194&&[841,842,10165,10172].every(id=>!!own(id))')
+  p.evaluate("changeTab('dex');openDex(10164)")
+  p.wait_for_function("document.querySelector('#dex-data')?.textContent?.includes('ヤドキング')")
+  shot('branchdex')
+  print('PASS both split evolutions, gift, order-independent hatching, both ride buttons, form persistence and branch dex UI',errors,req)
+  assert not errors and not req
+ except Exception:
+  print(errors,req,p.locator('#modalContent').inner_text()[:260])
+  shot('moreissue');raise
+ finally:b.close()
