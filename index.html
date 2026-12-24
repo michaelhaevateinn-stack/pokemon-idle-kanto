@@ -911,7 +911,7 @@ function galarStory(){
  <small>１じかんの ポケエネ　${currentIncome()} → ${GAL.income[n+1]}</small></div>
  <button class="btn wide" onclick="startSinnohBattle()">⚔️ ちょうせんする！</button>${galarGuide(b)}</div>`:
  '<div class="card"><h2>🏆 ガラル クリア！</h2><button class="btn wide" onclick="showHallOfFame()">でんどういりを みる</button></div>';
- return intro+sharedStoryRoute(GAL.story.map(x=>x.name),n,sinnohBadges(),0,'ガラル','ふたつの スタジアムでは、２にんの リーダーに いどもう！')+sharedBadgeCollection(GAL.gyms,sinnohBadges());
+ return intro+sharedStoryRoute(GAL.story.map(x=>x.name),n,sinnohBadges(),0,'ガラル','ふたつの スタジアムでは、それぞれ ふたりの ジムリーダーに いどもう！')+sharedBadgeCollection(GAL.gyms,sinnohBadges());
 }
 function galarDexHint(id){
  if(GAL.starters.includes(id))return 'たびだちに えらぶか、ホップと ビートに かったあと「ぼうけん」で うけとろう。';
