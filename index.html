@@ -558,7 +558,7 @@ const GAL=(()=>{
 // A local number and type emblem is used until artwork is supplied.
 function galarBadge(label,color='#263668',sub='GALAR',shiny=false){
  const ring=shiny?'#ffe873':'#f0f8ff';
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="${color}" stroke="${ring}" stroke-width="3" d="M50 3 94 22 90 66 50 97 10 66 6 22Z"/><path fill="#fff" opacity=".16" d="M9 23 90 23 13 66Z"/><g font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="${ring}"><text x="50" y="33" font-size="12">${esc(sub)}</text><text x="50" y="63" font-size="${label.length>3?17:23}">${esc(label)}</text></g></svg>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 100 100"><path fill="${color}" stroke="${ring}" stroke-width="3" d="M50 3 94 22 90 66 50 97 10 66 6 22Z"/><path fill="#fff" opacity=".16" d="M9 23 90 23 13 66Z"/><g font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="${ring}"><text x="50" y="33" font-size="12">${esc(sub)}</text><text x="50" y="63" font-size="${label.length>3?17:23}">${esc(label)}</text></g></svg>`;
  return 'data:image/svg+xml,'+encodeURIComponent(svg).replaceAll("'","%27");
 }
 function galarSprite(id,shiny){
