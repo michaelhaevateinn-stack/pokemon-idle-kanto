@@ -214,7 +214,14 @@ function palFallback(el,id,shiny){
  el.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mark);
 }
 function palDialogue(b,when){
- const line=esc(when==='after'?b.afterLine:b.before);
+ const after=when==='after',raw=after?b.afterLine:b.before;
+ // The defeated Titan is the opponent, but Arven is the speaker after every Titan battle.
+ const arven=after&&b.titan?String(raw||'').match(/^(.*?)ペパー「(.*)」$/u):null;
+ if(arven){
+  const narration=arven[1].trim();
+  return `<div class="gym-dialogue pal-dialogue">${palTrainer('ペパー','arven-s')}<div class="gym-dialogue-text"><b>ペパー</b>${narration?'<p>'+esc(narration)+'</p>':''}<p>「${esc(arven[2])}」</p></div></div>`;
+ }
+ const line=esc(raw);
  const portrait=b.wild?(b.team?.length===3?'':rewardPortraits([{id:b.id}])):palTrainer(b.name,b.trainerKey);
  return `<div class="gym-dialogue pal-dialogue">${portrait}<div class="gym-dialogue-text"><b>${esc(b.name)}</b><p>${b.wild?line:'「'+line+'」'}</p></div></div>`;
 }
