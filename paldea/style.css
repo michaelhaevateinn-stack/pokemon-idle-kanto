@@ -1,0 +1,100 @@
+/* Chapter 9 — crystal facets and the crater rim. All rules are local to the chapter. */
+.title-world+.title-regions .title-region.paldea{border-color:#c8b4e9;background:linear-gradient(117deg,#fff1dd,#fff8f7 40%,#edeaff)}
+.title-region.paldea .region-version.violet{color:#4e3392;background:#e8dcff;border-color:#bfabea}
+.pal-map.hero,.pal-picture{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(circle at 82% 27%,#fff5c9 0 5%,#ffdc8988 5.2% 8%,transparent 8.3%),linear-gradient(125deg,#532b91,#ae4075 57%,#f49959);text-shadow:0 1px 3px #39194e66}
+.pal-map.hero{padding:17px 20px 29px}
+.pal-map.hero strong{font-size:34px;margin-right:14px}
+.pal-map.hero span{font-size:13px;font-weight:700}
+.pal-horizon,.pal-horizon:before,.pal-horizon:after{position:absolute;z-index:-1;pointer-events:none;inset:0;content:""}
+.pal-horizon:before{background:#633471aa;clip-path:polygon(0 73%,13% 59%,36% 80%,51% 66%,61% 73%,77% 41%,86% 60%,100% 46%,100% 100%,0 100%)}
+.pal-horizon:after{background:linear-gradient(165deg,#7960be,#20294f);clip-path:polygon(0 83%,17% 80%,34% 88%,53% 72%,68% 82%,76% 68%,79% 68%,79% 54%,80% 54%,81% 45%,82% 54%,83% 54%,83% 68%,85% 68%,85% 59%,87% 59%,87% 70%,90% 70%,100% 66%,100% 100%,0 100%)}
+.card.pal-target{border-top:4px solid #7555b4;background:linear-gradient(163deg,#f5f0ff,white 40%)}
+.pal-target h2{margin:10px 0}
+.pal-route{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;margin-top:13px;font-size:12px;color:#443374}
+.pal-route b,.pal-types b,.pal-lineup small{padding:4px 6px;border-radius:7px;background:#f0eaff;color:#4d2882}
+.pal-route b:first-child{color:#704304;background:#fff3c3}
+.pal-route b:last-child{color:#842b44;background:#ffe4ef}
+.pal-person,.pal-initial{flex:none;width:clamp(60px,19vw,84px);height:86px;display:grid;place-items:center}
+.pal-person>*,.pal-initial{grid-area:1/1}
+.pal-initial{color:white;font-size:28px;font-weight:900;background:linear-gradient(140deg,#ca476d 0 40%,#8248c6 40% 60%,#403895 60%);clip-path:polygon(50% 4%,98% 26%,91% 74%,50% 96%,9% 74%,2% 26%)}
+.pal-initial[hidden]{display:none}
+.pal-person img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.gym-dialogue.pal-dialogue{display:flex;gap:10px;align-items:center;margin:10px 0 15px}
+.pal-dialogue>.reward-portraits{width:29%;flex:none;margin:0}
+.pal-dialogue>.reward-portraits img{max-width:100%;height:88px;object-fit:contain}
+.pal-dialogue>.gym-dialogue-text{margin:0;min-width:0}
+.pal-dialogue p{margin:4px 0;line-height:1.55;overflow-wrap:anywhere}
+.pal-lineup small{font-size:10px;font-weight:bold;max-width:100%;padding:3px}
+.alola-totem-team.pal-solo{grid-template-columns:1fr}
+.alola-totem-team.pal-solo>.poke{grid-template-columns:minmax(0,1fr) 1fr;align-items:center}
+.alola-totem-team.pal-solo>.poke img{grid-row:1/4;width:100%;height:118px}
+.pal-types{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;margin-top:10px}
+.pal-masks .poke{min-width:0;line-height:1.35;padding:6px}
+.pal-masks .poke img{display:block;width:min(100%,80px);height:68px;margin:auto}
+.pal-tera{background:#f9f8ff;border-radius:16px;padding:9px 10px;margin:9px 0;border:1px solid #dce1f6;text-align:center;color:#413184}
+.pal-tera .btn{background:linear-gradient(115deg,#85417c,#5341ba 54%,#0a6995);color:#fff;padding:11px;box-shadow:0 3px 0 #473888}
+.pal-tera .btn:disabled{background:#565d7f;opacity:.78}
+.pal-tera.on{background:#e4faff;border-color:#7950da}
+.pal-tera small{display:block;line-height:1.4;margin-top:6px}
+.pal-tera small+small{color:#8a3449}
+.pal-factor{background:#6432a0;padding:4px;border-radius:6px;color:white!important;font-weight:900}
+[data-region=paldea] .battle-move-attack:has(.pal-factor){outline:3px solid #8055c5}
+[data-region=paldea] .battle-move-attack:disabled{opacity:.68}
+[data-region=paldea] .battle-fighter img{image-rendering:auto;object-fit:contain}
+[data-region=paldea] .battle-arena.pal-big{background:radial-gradient(ellipse at 77% 28%,#ffe999,#d59981 34%,#745198 70%,#343968);border-color:#ffdf88}
+.pal-big .enemy-row{min-height:176px}
+.pal-big .battle-fighter.enemy img{width:110%;max-width:none;height:170px!important;filter:drop-shadow(0 0 12px #fff4c4)}
+.pal-big #enemyStats .progress{height:16px;border:2px solid #a65d3d}
+.pal-boss-label{font-weight:900;color:#91373e}
+.pal-big:has(.player.battle-hit){animation:palThud .34s ease-out}
+.pal-picture{text-align:center;border-radius:18px;padding:24px 8px 18px;font-size:14px}
+.pal-picture h2{color:#fff;margin-top:12px}
+.pal-picture>strong{color:#fff2af}
+.pal-friends{display:flex;margin:24px 0 14px;align-items:flex-end}
+.pal-friends img{width:36%;height:auto;filter:drop-shadow(0 6px 4px #1f2159aa)}
+.pal-friends img:first-child{order:2;width:28%}
+.pal-friends img:last-child{order:3}
+.pal-scene{--edge:#212257;--halo:#00c5e4;--shine:#fff;position:fixed;z-index:99999;inset:0;overflow:hidden;isolation:isolate;color:#fff;text-align:center;border:0;display:grid;place-items:center;width:100%;height:100%;margin:0;padding:0;cursor:pointer;background:radial-gradient(ellipse at 50% 44%,var(--shine),var(--halo) 24%,var(--edge) 72%);font-family:inherit}
+.pal-scene>*{grid-area:1/1}
+.pal-scene .pal-rays{position:absolute;width:190vmax;height:190vmax;background:repeating-conic-gradient(#fff0 0deg 6deg,#ffffff52 7deg 10deg,#e6fcff14 10deg 14deg);animation:palRotate 7s linear infinite}
+.pal-sigil{color:#fff8;font-size:min(120vw,88vh);line-height:1;animation:palBurst 1s both}
+.pal-scene-art{position:absolute;inset:7% 5% 26%;display:flex;align-items:center;justify-content:center;animation:palBurst .55s ease-out both}
+.pal-scene-art img{width:min(85vw,57vh);height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #12044988)}
+.pal-caption{position:absolute;bottom:10%;width:100%;background:linear-gradient(101deg,#0b153588,#0b1535f0,#0b153588);border-block:2px solid #fff9;padding:1.8vh 5px;animation:palSlide .4s ease-out both}
+.pal-caption b{font-size:clamp(20px,min(8vw,5vh),46px);display:block;letter-spacing:.06em;color:#fff9c8}
+.pal-caption small{display:block;font-weight:bold;font-size:clamp(12px,min(4vw,3.5vh),24px)}
+.pal-scene>small{position:absolute;bottom:3%;font-size:12px}
+.pal-burst .pal-sigil,.pal-crystal .pal-sigil{width:min(94vw,75vh);aspect-ratio:1;background:conic-gradient(#5ffdff,#fefbd7,#f48bc4,#7167f5,#9cf2da,#5ffdff);clip-path:polygon(50% 0,60% 30%,88% 12%,70% 40%,100% 50%,70% 60%,88% 88%,60% 70%,50% 100%,40% 70%,12% 88%,30% 60%,0 50%,30% 40%,12% 12%,40% 30%)}
+.pal-seal{--edge:#19152f;--halo:#76396f;--shine:#ffc162}
+.pal-seal .pal-gate{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#27314e 0 9%,#4c617e 9% 10%);border:10px solid #b19761;animation:palSeal 1.1s both}
+.pal-seal .pal-scene-art{animation:palReveal 1.7s both}
+.pal-past,.pal-titan{--edge:#502136;--halo:#e66427;--shine:#ffec87}
+.pal-future{--edge:#25135b;--halo:#4568fd}
+.pal-forest{--edge:#162e44;--halo:#159f71;--shine:#fce969}
+.pal-mobile{--edge:#20173a;--halo:#b02961;--shine:#ffdf76}
+.pal-past .pal-rays,.pal-future .pal-rays{background:repeating-radial-gradient(circle,transparent 0 32px,#fff4 34px 35px);animation:palZoom 1.7s both}
+.pal-titan .pal-scene-art{animation:palBurst .7s both,palThud .4s .7s}
+@keyframes palRotate{to{transform:rotate(60deg)}}
+@keyframes palBurst{0%{transform:scale(.18);opacity:0}75%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes palZoom{from{transform:scale(.3)}to{transform:scale(1.4)}}
+@keyframes palSlide{from{transform:translateX(-55%);opacity:0}}
+@keyframes palThud{20%,60%{transform:translateY(5px)}40%,80%{transform:translateY(-4px)}}
+@keyframes palReveal{0%,38%{filter:brightness(0);transform:scale(.65)}85%,100%{filter:none;transform:scale(1)}}
+@keyframes palSeal{0%,35%{clip-path:polygon(0 0,50% 0,50% 100%,50% 100%,50% 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(0 0,0 0,0 100%,100% 100%,100% 0,100% 0,100% 100%,0 100%)}}
+@media(max-width:365px){
+ .pal-route{font-size:10px}.pal-route b{padding:4px}
+ .pal-target .gal-prize{font-size:12px}
+ .pal-dialogue .gym-dialogue-text{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.pal-scene *,.pal-big{animation:none!important}.pal-scene .pal-gate{display:none}}
+
+/* Keep labels on one line on the smallest mobile layouts. */
+[data-region=paldea] .top .tag{flex-shrink:0;white-space:nowrap}
+[data-region=paldea] .battle-trainer-strip>div{min-width:0}
+[data-region=paldea] .battle-trainer-strip strong{overflow-wrap:anywhere;text-wrap:balance}
+@media(max-width:365px){
+ [data-region=paldea] header.top h1{font-size:clamp(16px,5.6vw,20px)}
+ [data-region=paldea] header.top .muted{font-size:10px}
+ [data-region=paldea] .nav button{font-size:9px;letter-spacing:-.15px;white-space:nowrap;padding-inline:0}
+ [data-region=paldea] .nav-inner{padding-inline:3px;gap:1px}
+}
