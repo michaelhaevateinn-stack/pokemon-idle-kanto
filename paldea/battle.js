@@ -199,7 +199,7 @@ function palResidual(){
   if(p.syrup>0){p.syrup--;applySharedStages(p,{speed:-1})}
   if(p.salt){
    const amount=Math.max(1,Math.floor(p.maxHp/(p.types.some(t=>['water','steel'].includes(t))?4:8)));
-   p.hp=Math.max(p.hp-amount,0);battle.log.push(p.name+'は しおづけで ダメージを うけた！');
+   idleTakeDamage(p,amount);battle.log.push(p.name+'は しおづけで ダメージを うけた！');
   }
  }
 }
