@@ -211,7 +211,7 @@ function palMovePower(att,m){
  return m.power;
 }
 
-const PAL_TRACK_NAMES=Object.freeze({field:'Roadtrip',normal:'Golden Battletrain',gym:'Thunderking Arena',star:'Star Igniters Team Base',win:'Music Jingles'});
+const PAL_TRACK_NAMES=Object.freeze({field:'Roadtrip',normal:'Golden Battletrain',gym:'Thunderking Arena',star:'Star Igniters Team Base',win:'Victory Jingle'});
 function palMusic(b){
  if(b.star||b.n===22)return 'star';
  if(b.wild||PAL.gyms.includes(b)||b.n>=23)return 'gym';
