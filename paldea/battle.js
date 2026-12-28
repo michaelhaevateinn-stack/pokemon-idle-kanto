@@ -217,13 +217,14 @@ function palMusic(b){
  if(b.wild||PAL.gyms.includes(b)||b.n>=23)return 'gym';
  return 'normal';
 }
-async function palScene(mode,title,subtitle,id,shiny=false){
+async function palScene(mode,title,subtitle,id,shiny=false,trainer=null){
  if(!document.createElement)return;
  const scene=document.createElement('button');
  scene.type='button';
  scene.className='pal-scene pal-'+mode;
  scene.setAttribute('aria-label',title+' · タップで スキップ');
- scene.innerHTML=`<span class="pal-rays"></span><span class="pal-gate"></span><span class="pal-sigil">✦</span><span class="pal-scene-art">${img(id,shiny)}</span><span class="pal-caption"><b>${esc(title)}</b><small>${esc(subtitle)}</small></span><small>タップで スキップ ▸</small>`;
+ const art=trainer?`<img src="${esc(trainerSpriteUrl(trainer.trainerKey))}" alt="${esc(trainer.name)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>${esc(trainer.name)}</span>`:img(id,shiny);
+ scene.innerHTML=`<span class="pal-rays"></span><span class="pal-gate"></span><span class="pal-sigil">✦</span><span class="pal-scene-art">${art}</span><span class="pal-caption"><b>${esc(title)}</b><small>${esc(subtitle)}</small></span><small>タップで スキップ ▸</small>`;
  document.body.appendChild(scene);
  try{await Promise.race([battleWait(mode==='seal'?2050:1550),new Promise(done=>scene.onclick=done)])}
  finally{scene.remove()}
@@ -232,7 +233,7 @@ async function palEntrance(b){
  const boss=b.boss,id=b.enemies[0].id;
  if(boss.shrine)return palScene('seal','ふういんが とけた！',boss.name+'が めざめた！',id);
  if(boss.titan)return palScene('titan',boss.name,'ぬし '+name(id)+'が あらわれた！',id);
- if(boss.n===29||boss.n===30)return palScene(boss.n===29?'past':'future','エリアゼロ',boss.n===29?'こだいの あしおと':'みらいからの しんごう',boss.team.at(-1));
+ if(boss.n===29||boss.n===30)return palScene(boss.n===29?'past':'future','エリアゼロ',boss.n===29?'こだいの あしおと':'みらいからの しんごう',null,false,boss);
  if(boss.crystalRaid||boss.n===40)return palScene('crystal',boss.n===40?'ゼロのだいくうどう':'けっしょうの レイド',name(id),id);
  if(boss.n===34||boss.n===41)return palScene('forest',boss.city,boss.name+'と しょうぶ！',id);
 }
